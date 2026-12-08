@@ -320,7 +320,7 @@ export default function BoostListingModal({
 
                                     <div>
                                         <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-blue-100">
-                                            KARMASS Promotion
+                                            EMEVEND Promotion
                                         </p>
 
                                         <h2
@@ -538,7 +538,7 @@ export default function BoostListingModal({
                                 />
 
                                 <p className="text-[11px] leading-5 text-slate-500">
-                                    After successful payment, KARMASS will
+                                    After successful payment, EMEVEND will
                                     verify your transaction. Your boost
                                     will become active once approved.
                                 </p>

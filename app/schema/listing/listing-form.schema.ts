@@ -91,6 +91,15 @@ export const listingFormSchema = z
             "Variant cannot exceed 150 characters.",
         ),
 
+        vinChassisNumber: optionalText(
+            80,
+            "VIN / chassis number cannot exceed 80 characters.",
+        ),
+
+        registeredVehicle: z.enum(["YES", "NO", ""]),
+
+        keyFeatures: z.array(z.string().trim().min(1).max(120)).max(40),
+
         /*
          * VEHICLE SPECIFICATIONS
          */
@@ -225,11 +234,13 @@ export const listingFormSchema = z
         state: z
             .string()
             .trim()
+            .min(1, "State is required.")
             .max(100, "State cannot exceed 100 characters."),
 
         city: z
             .string()
             .trim()
+            .min(1, "Local government area is required.")
             .max(100, "City cannot exceed 100 characters."),
     })
         .refine(

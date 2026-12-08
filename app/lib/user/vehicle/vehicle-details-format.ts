@@ -87,7 +87,7 @@ export function getVehicleTitle(
                 value !== undefined &&
                 String(value).trim().length > 0,
         )
-        .join(" ") || "Vehicle details unavailable";
+        .join(" ") || listing.title || "Product details unavailable";
 }
 
 export function getErrorMessage(error: unknown): string {

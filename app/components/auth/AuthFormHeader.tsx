@@ -11,8 +11,8 @@ export function AuthFormHeader({
         <header className="mb-9">
             <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-[#6941C6]">
                 {isRegister
-                    ? "Become part of KARMASS"
-                    : "Your KARMASS account"}
+                    ? "Become part of EMEVEND"
+                    : "Your EMEVEND account"}
             </p>
 
             <h2 className="text-3xl font-medium tracking-[-0.055em] text-[#20211E] sm:text-4xl">

@@ -17,7 +17,7 @@ import {
 const ADMIN_BENEFITS = [
     "Manage vehicle listings and marketplace activity",
     "Review users, dealers, and account activity",
-    "Keep the KARMASS marketplace running smoothly",
+    "Keep the EMEVEND marketplace running smoothly",
 ];
 
 export default function AdminLoginPage() {
@@ -111,7 +111,7 @@ export default function AdminLoginPage() {
 
                                 <p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">
                                     Your workspace for managing the
-                                    KARMASS automotive marketplace,
+                                    EMEVEND automotive marketplace,
                                     supporting our community, and
                                     keeping everyday operations on track.
                                 </p>
@@ -225,7 +225,7 @@ export default function AdminLoginPage() {
                                     </p>
 
                                     <h2 className="mt-2.5 text-[29px] font-bold tracking-[-0.045em] text-[#172033] sm:text-[33px]">
-                                        Sign in to KARMASS
+                                        Sign in to EMEVEND
                                     </h2>
 
                                     <p className="mt-3 text-sm leading-6 text-slate-500">
@@ -268,7 +268,7 @@ export default function AdminLoginPage() {
                     className="flex flex-col items-center justify-between gap-3 pb-1 text-center sm:flex-row sm:text-left"
                 >
                     <p className="text-[11px] text-slate-500">
-                        © <CurrentYear /> KARMASS. All rights reserved.
+                        © <CurrentYear /> EMEVEND. All rights reserved.
                     </p>
 
                     <div className="flex items-center gap-1.5 text-[11px] text-slate-500">

@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 
 
 export const metadata: Metadata = {
-    title: "Recently Deleted | KARMASS",
+    title: "Recently Deleted | EMEVEND",
     description:
-        "Review and restore your recently deleted KARMASS vehicle listings.",
+        "Review and restore your recently deleted EMEVEND vehicle listings.",
     robots: {
         index: false,
         follow: false,

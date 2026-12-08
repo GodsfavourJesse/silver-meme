@@ -174,7 +174,7 @@ export default function SubscriptionHistoryPage() {
                         </h1>
 
                         <p className="mt-2 text-sm leading-6 text-gray-500">
-                            View your KARMASS payments and transaction
+                            View your EMEVEND payments and transaction
                             references.
                         </p>
                     </div>

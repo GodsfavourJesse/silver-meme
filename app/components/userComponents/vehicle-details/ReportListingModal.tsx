@@ -70,7 +70,7 @@ export function ReportListingModal({
             eyebrow="Marketplace safety"
             eyebrowClassName="text-red-600"
             title="Report this listing"
-            description="Help us keep KARMASS safe by telling us what is wrong with this listing."
+            description="Help us keep EMEVEND safe by telling us what is wrong with this listing."
             closeLabel="Close report form"
             onClose={onClose}
         >
@@ -87,7 +87,7 @@ export function ReportListingModal({
 
                     <p className="mt-1 text-xs leading-5 text-red-700/90">
                         Please provide accurate information. Reports are
-                        reviewed by the KARMASS team.
+                        reviewed by the EMEVEND team.
                     </p>
                 </div>
             </div>

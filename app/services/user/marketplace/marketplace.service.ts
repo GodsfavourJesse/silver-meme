@@ -3,6 +3,7 @@ import { apiRequest } from "@/app/lib/api/api-client";
 import type {
     MarketplaceSearchParams,
     MarketplaceSearchResponse,
+    PublicSellerProfileResponse,
 } from "@/app/types/user/marketplace.types";
 import type {
     FavoriteListResponse,
@@ -56,6 +57,12 @@ function buildQueryString<T extends object>(
             continue;
         }
 
+        if (key === "attributes" && value && typeof value === "object") {
+            for (const [attribute, attributeValue] of Object.entries(value)) {
+                if (attributeValue !== "") searchParams.set(`attr_${attribute}`, String(attributeValue));
+            }
+            continue;
+        }
         searchParams.set(key, String(value));
     }
 
@@ -80,6 +87,10 @@ export async function searchMarketplace(
             method: "GET",
         },
     );
+}
+
+export async function getPublicSellerProfile(sellerId: string): Promise<PublicSellerProfileResponse> {
+    return apiRequest<PublicSellerProfileResponse>(`/marketplace/sellers/${encodeURIComponent(sellerId)}`, { method: "GET" });
 }
 
 /**

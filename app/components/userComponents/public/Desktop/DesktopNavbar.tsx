@@ -6,8 +6,8 @@ import { useState } from "react";
 import { PublicAccountLink } from "@/app/components/auth/PublicAccountLink";
 
 const navigationLinks = [
-    { label: "Buy a car", href: "/marketplace" },
-    { label: "Sell a car", href: "/login" },
+    { label: "Buy a product", href: "/marketplace" },
+    { label: "Sell your product", href: "/login" },
     { label: "Dealers", href: "/dealers" },
 ];
 
@@ -19,18 +19,18 @@ export function DesktopNavbar() {
             <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
                 <Link
                     href="/"
-                    aria-label="KARMASS home"
+                    aria-label="EMEVEND home"
                     className="group flex min-w-0 items-center gap-2.5"
                 >
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[16px] font-semibold tracking-[-0.08em] text-[#1491FF] transition-colors group-hover:bg-blue-50">
-                        K.
+                        E.
                     </span>
                     <span className="min-w-0">
                         <span className="block text-[15px] font-semibold leading-5 tracking-[0.15em] text-white">
-                            KARMASS
+                            EMEVEND
                         </span>
                         <span className="mt-0.5 block text-[8px] font-medium uppercase tracking-[0.17em] text-white/80">
-                            Find your drive
+                            Buy and Sell with Confidence
                         </span>
                     </span>
                 </Link>

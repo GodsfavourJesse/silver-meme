@@ -148,7 +148,7 @@ export function DashboardView() {
 
                                 <div className="min-w-0">
                                     <p className="text-sm font-semibold text-slate-900">
-                                        KARMASS Admin
+                                        EMEVEND Admin
                                     </p>
 
                                     <p className="mt-0.5 text-xs text-slate-500">
@@ -191,7 +191,7 @@ export function DashboardView() {
 
                                 <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-500 sm:text-[15px]">
                                     Here&apos;s what&apos;s happening across
-                                    KARMASS. Keep track of vehicle listings,
+                                    EMEVEND. Keep track of vehicle listings,
                                     users, revenue, and the activity that needs
                                     your attention.
                                 </p>
@@ -358,7 +358,7 @@ export function DashboardView() {
                         {/* Dashboard footer */}
                         <footer className="flex flex-col gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                             <p>
-                                © <CurrentYear /> KARMASS
+                                © <CurrentYear /> EMEVEND
                                 Administration
                             </p>
 
@@ -431,7 +431,7 @@ export function DashboardView() {
                                 id="admin-logout-title"
                                 className="mt-5 text-lg font-bold tracking-tight text-slate-900 sm:text-xl"
                             >
-                                Log out of KARMASS?
+                                Log out of EMEVEND?
                             </h2>
 
                             <p

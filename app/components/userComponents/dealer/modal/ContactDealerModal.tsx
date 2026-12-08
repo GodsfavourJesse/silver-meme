@@ -121,7 +121,7 @@ export default function ContactDealerModal({
 
                 <div className="mt-5 pr-5">
                     <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#1491FF]">
-                        KARMASS MESSAGING
+                        EMEVEND MESSAGING
                     </p>
 
                     <h2
@@ -139,7 +139,7 @@ export default function ContactDealerModal({
                     >
                         {isGuest ? (
                             <>
-                                Sign in or create a KARMASS account to
+                                Sign in or create a EMEVEND account to
                                 message{" "}
                                 <span className="font-bold text-gray-800">
                                     {dealerName}
@@ -174,7 +174,7 @@ export default function ContactDealerModal({
 
                             <p className="mt-1 text-[11px] leading-5 text-gray-500">
                                 Keep your vehicle enquiries and replies
-                                inside KARMASS.
+                                inside EMEVEND.
                             </p>
                         </div>
                     </div>
@@ -249,7 +249,7 @@ export default function ContactDealerModal({
                 )}
 
                 <p className="mt-5 text-center text-[10px] leading-5 text-gray-400">
-                    KARMASS · Cars, made easier.
+                    EMEVEND · Cars, made easier.
                 </p>
             </div>
         </div>

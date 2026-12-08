@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 
 import MyListingsDashboard from "@/app/components/userComponents/listings/dashboard/MyListingsDashboard";
 import MobileMyListingsDashboard from "@/app/components/userComponents/listings/dashboard/MobileMyListingsDashboard";
+import { MyListingsDashboardProvider } from "@/app/components/userComponents/listings/context/my-listings-dashboard-provider";
 
 export const metadata: Metadata = {
-    title: "My Listings | KARMASS",
+    title: "My Listings | EMEVEND",
     description:
-        "Manage your KARMASS vehicle listings, track review status, and update your marketplace vehicles.",
+        "Manage your EMEVEND vehicle listings, track review status, and update your marketplace vehicles.",
     robots: {
         index: false,
         follow: false,
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function MyListingsPage() {
     return (
-        <main>
+        <MyListingsDashboardProvider>
             <div className="hidden lg:block">
                 <MyListingsDashboard />
             </div>
@@ -23,6 +24,6 @@ export default function MyListingsPage() {
             <div className="lg:hidden">
                 <MobileMyListingsDashboard />
             </div>
-        </main>
+        </MyListingsDashboardProvider>
     );
 }

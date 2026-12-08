@@ -94,7 +94,7 @@ const PRIVACY_OPTIONS: PrivacyOption[] = [
     {
         key: "allowDirectMessages",
         title: "Allow direct messages",
-        description: "Let other users contact you through KARMASS.",
+        description: "Let other users contact you through EMEVEND.",
     },
     {
         key: "showOnlineStatus",
@@ -109,7 +109,7 @@ const PRIVACY_OPTIONS: PrivacyOption[] = [
     {
         key: "allowMarketingSms",
         title: "Marketing SMS",
-        description: "Receive promotional text messages from KARMASS.",
+        description: "Receive promotional text messages from EMEVEND.",
     },
 ];
 
@@ -161,7 +161,7 @@ function getDisplayName(
 ): string {
     return [firstName?.trim(), lastName?.trim()]
         .filter(Boolean)
-        .join(" ") || "KARMASS member";
+        .join(" ") || "EMEVEND member";
 }
 
 function formatDate(value?: string | null): string {
@@ -610,7 +610,7 @@ function ListingCreditsCard({
 
                 <CreditSourceRow
                     title="Admin adjustments"
-                    description="Additional credits granted by KARMASS."
+                    description="Additional credits granted by EMEVEND."
                     {...credits.adjustment}
                     color="#F59E0B"
                 />
@@ -752,7 +752,7 @@ function CurrentSubscriptionCard({
                     </h2>
 
                     <p className="mt-1.5 text-sm text-slate-500">
-                        Your active KARMASS subscription details.
+                        Your active EMEVEND subscription details.
                     </p>
                 </div>
 
@@ -1301,7 +1301,7 @@ export default function SettingsProfileContent({
                                 className="text-xs font-bold uppercase tracking-[0.13em]"
                                 style={{ color: BRAND }}
                             >
-                                YOUR KARMASS ACCOUNT
+                                YOUR EMEVEND ACCOUNT
                             </p>
 
                             <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-950 sm:text-3xl">
@@ -1310,7 +1310,7 @@ export default function SettingsProfileContent({
 
                             <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
                                 Manage your personal details and decide how
-                                you want to use KARMASS.
+                                you want to use EMEVEND.
                             </p>
                         </div>
 
@@ -1324,7 +1324,7 @@ export default function SettingsProfileContent({
                                     </p>
 
                                     <p className="max-w-56 truncate text-xs text-slate-500">
-                                        {user.email || user.phone || "KARMASS member"}
+                                        {user.email || user.phone || "EMEVEND member"}
                                     </p>
                                 </div>
                             </div>
@@ -1346,7 +1346,7 @@ export default function SettingsProfileContent({
                             </p>
 
                             <p className="mt-1 truncate text-xs text-slate-500">
-                                {user.email || user.phone || "KARMASS member"}
+                                {user.email || user.phone || "EMEVEND member"}
                             </p>
 
                             <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
@@ -1575,7 +1575,7 @@ export default function SettingsProfileContent({
                                 <SectionHeading
                                     eyebrow="Account overview"
                                     title="Account information"
-                                    description="Review the details associated with your KARMASS account."
+                                    description="Review the details associated with your EMEVEND account."
                                 />
 
                                 {profileQuery.isLoading ? (
@@ -1620,7 +1620,7 @@ export default function SettingsProfileContent({
                                         <AccountRow
                                             icon={Clock3}
                                             title="Member since"
-                                            description="When you joined KARMASS"
+                                            description="When you joined EMEVEND"
                                             value={formatDate(user.createdAt)}
                                         />
                                     </div>
@@ -1763,7 +1763,7 @@ export default function SettingsProfileContent({
                                     <p className="text-xs leading-5 text-slate-500">
                                         Your preferences are saved to your account.
                                         Visibility may also depend on how each feature
-                                        is supported across KARMASS.
+                                        is supported across EMEVEND.
                                     </p>
                                 </div>
                             </Panel>

@@ -30,15 +30,15 @@ export function AuthExperience({
                     <header className="z-20 flex shrink-0 items-center justify-between border-b border-slate-100 bg-white px-5 py-4 sm:px-8 lg:hidden">
                         <Link
                             href="/"
-                            aria-label="KARMASS home"
+                            aria-label="EMEVEND home"
                             className="inline-flex items-center gap-3"
                         >
                             <span className="flex size-9 items-center justify-center rounded-xl bg-[#1491FF] text-sm font-bold tracking-[-0.08em] text-white shadow-sm shadow-blue-200">
-                                K.
+                                E.
                             </span>
 
                             <span className="text-base font-bold tracking-[0.16em] text-slate-950">
-                                KARMASS
+                                EMEVEND
                             </span>
                         </Link>
 
@@ -52,7 +52,7 @@ export function AuthExperience({
                         <p className="text-xs text-slate-500">
                             {isRegister
                                 ? "Already a member?"
-                                : "New to KARMASS?"}
+                                : "New to EMEVEND?"}
                         </p>
 
                         <Link
@@ -84,7 +84,7 @@ export function AuthExperience({
                             {/* Footer */}
                             <footer className="mt-8 shrink-0 border-t border-slate-100 py-5 text-center text-[11px] text-slate-400">
                                 <p>
-                                    © <CurrentYear /> KARMASS.
+                                    © <CurrentYear /> EMEVEND.
                                     All rights reserved.
                                 </p>
                             </footer>

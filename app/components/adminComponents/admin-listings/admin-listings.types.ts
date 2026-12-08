@@ -10,6 +10,7 @@ export interface ListingImage {
 }
 
 export interface PendingListing {
+  category: { id: string; slug: string; name: string };
   listing: {
     id: string; title: string; description: string; price: string | number;
     currency: string; status: string; condition?: string; mileage?: number | null;

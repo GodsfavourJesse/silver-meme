@@ -119,7 +119,7 @@ export function DesktopMarketplace() {
 
                         <Link
                             href="/"
-                            aria-label="KARMASS home"
+                            aria-label="EMEVEND home"
                             className="group flex min-w-0 items-center gap-2.5"
                         >
                             <span className="
@@ -131,16 +131,16 @@ export function DesktopMarketplace() {
                                 shadow-[0_5px_14px_rgba(0,65,130,0.16)]
                                 transition-transform group-hover:scale-[1.03]
                             ">
-                                K.
+                                E.
                             </span>
 
                             <span className="min-w-0">
                                 <span className="block text-[14px] font-extrabold leading-5 tracking-[0.13em] text-white">
-                                    KARMASS
+                                    EMEVEND
                                 </span>
 
                                 <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.16em] text-white/75">
-                                    Find your drive
+                                    Buy and Seel with Confidence
                                 </span>
                             </span>
                         </Link>
@@ -156,7 +156,7 @@ export function DesktopMarketplace() {
                                 active:scale-[0.98]
                             "
                         >
-                            Sell a car
+                            Sell an item
                         </PublicAccountLink>
                     </div>
 
@@ -171,7 +171,7 @@ export function DesktopMarketplace() {
                             aria-label={
                                 activeFilterCount > 0
                                     ? `Open filters, ${activeFilterCount} active`
-                                    : "Open vehicle filters"
+                                : "Open marketplace filters"
                             }
                             aria-haspopup="dialog"
                             aria-expanded={filtersOpen}
@@ -227,8 +227,8 @@ export function DesktopMarketplace() {
                                 onChange={(event) =>
                                     setQuery(event.target.value)
                                 }
-                                placeholder="Make, model or location"
-                                aria-label="Search vehicles"
+                                placeholder="Products, Properties or vehicles"
+                                aria-label="Search marketplace listings"
                                 autoComplete="off"
                                 enterKeyHint="search"
                                 className="
@@ -292,7 +292,7 @@ export function DesktopMarketplace() {
                                 <div className="min-w-0">
                                     <div className="flex flex-wrap items-center gap-2">
                                         <h2 className="text-base font-semibold tracking-tight text-slate-950 sm:text-lg">
-                                            Explore vehicles
+                                            Explore Listings
                                         </h2>
 
                                         {!loading && !error && (
@@ -307,13 +307,13 @@ export function DesktopMarketplace() {
                                         className="mt-1 text-xs text-slate-500"
                                     >
                                         {loading
-                                            ? "Finding vehicles..."
+                                            ? "Finding Listings..."
                                             : error
                                               ? "Unable to update results."
                                               : `${totalVehicles.toLocaleString("en-NG")} ${
                                                     totalVehicles === 1
-                                                        ? "car"
-                                                        : "cars"
+                                                        ? "Listing"
+                                                        : "Listings"
                                                 } available`}
                                     </p>
                                 </div>
@@ -401,7 +401,7 @@ export function DesktopMarketplace() {
                 <footer className="mt-12 border-t border-slate-200 pt-5 sm:mt-16 sm:pt-6">
                     <div className="flex flex-col gap-3 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                         <p>
-                            © <CurrentYear /> KARMASS. Find your
+                            © <CurrentYear /> EMEVEND. Find your
                             next drive.
                         </p>
 

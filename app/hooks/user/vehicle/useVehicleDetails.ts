@@ -46,7 +46,8 @@ export function useVehicleDetails(listingId: string) {
              */
             try {
                 const searchResponse = await searchMarketplace({
-                    makeId: vehicle.make.id,
+                    ...(vehicle.category?.slug ? { category: vehicle.category.slug } : {}),
+                    ...(vehicle.make?.id ? { makeId: vehicle.make.id } : {}),
                     limit: 8,
                     page: 1,
                     sort: "relevance",

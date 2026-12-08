@@ -6,8 +6,8 @@ import { useParams } from "next/navigation";
 import PublicDealerProfileClient from "./PublicDealerProfileClient";
 
 function DealerProfileRouteContent() {
-    const params = useParams<{ dealerId: string }>();
-    const dealerId = params?.dealerId;
+    const params = useParams<{ dealersId: string }>();
+    const dealerId = params?.dealersId;
 
     if (!dealerId || typeof dealerId !== "string") {
         return <DealerProfileLoading />;

@@ -5,8 +5,8 @@ import { AdminShell } from "@/app/components/adminComponents/admin-shell";
 
 export const metadata: Metadata = {
     title: {
-        default: "Admin console | KARMASS",
-        template: "%s | KARMASS Admin",
+        default: "Admin console | EMEVEND",
+        template: "%s | EMEVEND Admin",
     },
     robots: {
         index: false,

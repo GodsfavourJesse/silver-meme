@@ -254,7 +254,7 @@ export function RegistrationForm() {
             }
 
             setServerError(
-                "We couldn't connect to KARMASS. Check your internet connection and try again.",
+                "We couldn't connect to EMEVEND. Check your internet connection and try again.",
             );
         }
     };
@@ -263,7 +263,7 @@ export function RegistrationForm() {
         <>
             <KarmassLoadingOverlay
                 open={isSubmitting}
-                message="Creating your KARMASS account"
+                message="Creating your EMEVEND account"
                 detail="We are securely setting up your profile. This will only take a moment."
             />
             <motion.form
@@ -330,7 +330,7 @@ export function RegistrationForm() {
                 </AnimatePresence>
 
                 {/* <p className="max-w-md text-sm leading-6 text-slate-500">
-                    Join KARMASS to discover cars, connect with sellers,
+                    Join EMEVEND to discover cars, connect with sellers,
                     and find the right vehicle for your next journey.
                 </p> */}
             </motion.div>
@@ -895,7 +895,7 @@ export function RegistrationForm() {
 
                     <p className="text-xs leading-5 text-slate-600">
                         Your information is used to create and protect
-                        your KARMASS account. We take your privacy
+                        your EMEVEND account. We take your privacy
                         seriously.
                     </p>
                 </div>

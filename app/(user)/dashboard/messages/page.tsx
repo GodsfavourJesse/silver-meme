@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { MessagesInbox } from "@/app/components/userComponents/messaging/MessagingInbox";
 
 export const metadata: Metadata = {
-    title: "Messages | KARMASS",
+    title: "Messages | EMEVEND",
     description:
-        "Manage your conversations with buyers and sellers on KARMASS.",
+        "Manage your conversations with buyers and sellers on EMEVEND.",
 };
 
 function MessagesLoading() {

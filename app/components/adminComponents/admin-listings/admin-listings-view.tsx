@@ -42,6 +42,7 @@ export function AdminListingsView() {
             [
                 item.listing.title,
                 item.listing.id,
+                item.category.name,
                 item.seller?.email,
                 vehicleLabelForSearch(item),
             ].some((value) =>

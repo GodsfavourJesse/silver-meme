@@ -30,7 +30,7 @@ export function getNotificationCategory(type: NotificationType): {
     if (type.startsWith("DEALER_")) {
         return { label: "Dealer update", icon: ShieldCheck, color: "bg-cyan-50 text-cyan-700 ring-cyan-100" };
     }
-    return { label: "KARMASS update", icon: Bell, color: "bg-slate-100 text-slate-600 ring-slate-200" };
+    return { label: "EMEVEND update", icon: Bell, color: "bg-slate-100 text-slate-600 ring-slate-200" };
 }
 
 export function getNotificationRelatedHref(

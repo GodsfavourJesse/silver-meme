@@ -45,7 +45,7 @@ export function AuthBrandVisual({
                 aria-hidden="true"
             />
 
-            {/* KARMASS blue ambient lighting */}
+            {/* EMEVEND blue ambient lighting */}
             <div
                 className="pointer-events-none absolute -left-40 top-[24%] size-[440px] rounded-full bg-[#1491FF]/15 blur-[120px]"
                 aria-hidden="true"
@@ -74,16 +74,16 @@ export function AuthBrandVisual({
             <header className="relative z-10 flex shrink-0 items-center justify-between px-10 pt-8 xl:px-14 xl:pt-10 2xl:px-16">
                 <Link
                     href="/"
-                    aria-label="KARMASS home"
+                    aria-label="EMEVEND home"
                     className="group inline-flex items-center gap-3.5"
                 >
                     <span className="relative flex size-11 items-center justify-center overflow-hidden rounded-xl border border-white/25 bg-white/[0.08] text-base font-bold tracking-[-0.08em] text-white shadow-lg shadow-black/10 backdrop-blur-md transition-all duration-300 group-hover:border-[#1491FF]/70 group-hover:bg-[#1491FF]/15">
-                        <span className="relative z-10">K.</span>
+                        <span className="relative z-10">E.</span>
                     </span>
 
                     <span>
                         <span className="block text-[17px] font-bold tracking-[0.2em] text-white">
-                            KARMASS
+                            EMEVEND
                         </span>
 
                         <span className="mt-0.5 block text-[9px] font-medium uppercase tracking-[0.2em] text-white/50">
@@ -117,7 +117,7 @@ export function AuthBrandVisual({
                     <span className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#8CCBFF]">
                         {isRegister
                             ? "A better way to find your next car"
-                            : "Welcome back to KARMASS"}
+                            : "Welcome back to EMEVEND"}
                     </span>
                 </div>
 
@@ -200,7 +200,7 @@ export function AuthBrandVisual({
                         aria-label={
                             isRegister
                                 ? "Already a member? Sign in"
-                                : "Create a KARMASS account"
+                                : "Create a EMEVEND account"
                         }
                     >
                         <ArrowUpRight

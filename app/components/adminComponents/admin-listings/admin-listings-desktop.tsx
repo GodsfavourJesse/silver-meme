@@ -19,6 +19,7 @@ import {
     imageStatus,
     imageUrl,
     vehicleLabel,
+    listingCategoryLabel,
 } from "./admin-listings.utils";
 
 import {
@@ -60,7 +61,7 @@ function QueueItem({
                     </h3>
 
                     <p className="mt-1.5 truncate text-xs text-slate-500">
-                        {vehicleLabel(item) || "Vehicle details unavailable"}
+                        {listingCategoryLabel(item)}
                     </p>
                 </div>
 
@@ -223,8 +224,7 @@ function ListingDetails({
                             </h2>
 
                             <p className="mt-1 text-sm text-slate-500">
-                                {vehicleLabel(item) ||
-                                    "Vehicle details unavailable"}
+                                {listingCategoryLabel(item)}
                             </p>
                         </div>
 

@@ -247,10 +247,21 @@ export interface SellerListingsResponse {
     success: boolean;
     data: {
         summary: ListingSummary;
+        categorySummaries: ListingCategorySummary[];
         items: SellerListingItem[];
         pagination: ListingPagination;
     };
     message?: string;
+}
+
+export interface ListingCategorySummary {
+    slug: string;
+    name: string;
+    total: number;
+    live: number;
+    pending: number;
+    draft: number;
+    rejected: number;
 }
 
 export interface ListingMutationResponse {
@@ -268,6 +279,7 @@ export interface ListingDashboardParams {
     page?: number;
     limit?: number;
     status?: ListingStatus;
+    category?: string;
 
     // Explicitly request deleted listings.
     includeDeleted?: boolean;

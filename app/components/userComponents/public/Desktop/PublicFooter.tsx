@@ -2,17 +2,13 @@
 
 import Link from "next/link";
 import {
-    ArrowUpRight,
-    // Facebook,
-    // Instagram,
-    // Linkedin,
-    Mail,
     MapPin,
     MoveUpRight,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CurrentYear } from "@/app/utils/current-year";
 import { PublicAccountLink } from "@/app/components/auth/PublicAccountLink";
+import { HomeSocialLinks } from "../HomeSocialLinks";
 
 const BRAND = "#1491FF";
 
@@ -20,8 +16,8 @@ const footerLinks = [
     {
         heading: "Marketplace",
         links: [
-            { label: "Browse vehicles", href: "/marketplace" },
-            { label: "Sell your car", href: "/register" },
+            { label: "Browse listings", href: "/marketplace" },
+            { label: "Sell your product", href: "/register" },
             { label: "Find dealers", href: "/dealers" },
         ],
     },
@@ -38,24 +34,6 @@ const footerLinks = [
             { label: "Help centre", href: "/support" },
             { label: "Contact us", href: "/support" },
         ],
-    },
-];
-
-const socialLinks = [
-    {
-        label: "Facebook",
-        href: "https://www.facebook.com/",
-        // icon: Facebook,
-    },
-    {
-        label: "Instagram",
-        href: "https://www.instagram.com/",
-        // icon: Instagram,
-    },
-    {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/",
-        // icon: Linkedin,
     },
 ];
 
@@ -117,7 +95,7 @@ export function PublicFooter() {
                         >
                             <Link
                                 href="/"
-                                aria-label="KARMASS home"
+                                aria-label="EMEVEND home"
                                 className="group flex min-w-0 items-center gap-2.5"
                             >
                                 <span
@@ -132,24 +110,24 @@ export function PublicFooter() {
                                         group-hover:border-[#1491FF]
                                     "
                                 >
-                                    K.
+                                    E.
                                 </span>
 
                                 <span className="min-w-0">
-                                    <span className="block text-[15px] font-semibold leading-5 tracking-[0.15em] text-[#20201F]">
-                                        KARMASS
+                                    <span className="block text-[15px] font-semibold leading-5 tracking-[0.15em] text-[#20201F] uppercase">
+                                        EMEVEND
                                     </span>
 
                                     <span className="mt-0.5 block text-[8px] font-medium uppercase tracking-[0.17em] text-[#8491A3]">
-                                        Find your drive
+                                        Buy and sell with confidende
                                     </span>
                                 </span>
                             </Link>
 
                             <p className="mt-5 max-w-sm text-sm leading-7 text-slate-500">
-                                Find your next car with confidence.
-                                Explore vehicles, connect with dealers,
-                                and make your next move with KARMASS.
+                                Find your next product with confidence.
+                                Explore product listings, connect with dealers,
+                                and make your next move with EMEVEND.
                             </p>
 
                             <div className="mt-5 flex items-center gap-2 text-sm text-slate-500">
@@ -158,43 +136,12 @@ export function PublicFooter() {
                                     className="shrink-0"
                                     style={{ color: BRAND }}
                                 />
-                                <span>Connecting car buyers across Nigeria</span>
+                                <span>Connecting buyers and sellers across Nigeria</span>
                             </div>
 
                             {/* Social links */}
-                            <div className="mt-6 flex items-center gap-2.5">
-                                {socialLinks.map((social) => {
-                                    // const Icon = social.icon;
-
-                                    return (
-                                        <a
-                                            key={social.label}
-                                            href={social.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            aria-label={social.label}
-                                            className="group flex size-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-200 hover:border-[#1491FF] hover:bg-[#1491FF]/5 hover:text-[#1491FF]"
-                                        >
-                                            {/* <Icon
-                                                size={17}
-                                                strokeWidth={1.8}
-                                                className="transition-transform duration-200 group-hover:scale-110"
-                                            /> */}
-                                        </a>
-                                    );
-                                })}
-
-                                <a
-                                    href="mailto:support@karmass.com"
-                                    aria-label="Email KARMASS support"
-                                    className="group flex size-10 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition-all duration-200 hover:border-[#1491FF] hover:bg-[#1491FF]/5 hover:text-[#1491FF]"
-                                >
-                                    <Mail
-                                        size={17}
-                                        strokeWidth={1.8}
-                                        className="transition-transform duration-200 group-hover:scale-110"
-                                    />
-                                </a>
+                            <div className="mt-6">
+                                <HomeSocialLinks />
                             </div>
                         </motion.div>
 
@@ -244,7 +191,7 @@ export function PublicFooter() {
                     <div className="border-t border-slate-200 py-6">
                         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                             <p className="text-xs leading-5 text-slate-500">
-                                © <CurrentYear /> KARMASS. All rights
+                                © <CurrentYear /> EMEVEND. All rights
                                 reserved.
                             </p>
 

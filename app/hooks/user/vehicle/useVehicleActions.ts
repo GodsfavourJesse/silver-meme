@@ -102,7 +102,7 @@ export function useVehicleActions({
             if (typeof navigator.share === "function") {
                 await navigator.share({
                     title,
-                    text: `View this vehicle on KARMASS: ${title}`,
+                    text: `View this vehicle on EMEVEND: ${title}`,
                     url,
                 });
 

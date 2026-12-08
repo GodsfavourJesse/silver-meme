@@ -380,7 +380,7 @@ export default function DealerProfileSettingsMobile({
 
                             <p className="mt-1 text-[12px] leading-5 text-gray-500">
                                 {profile.verified
-                                    ? "Your dealership is verified on KARMASS."
+                                    ? "Your dealership is verified on EMEVEND."
                                     : "Your public dealership identity."}
                             </p>
                         </div>
@@ -631,7 +631,7 @@ export default function DealerProfileSettingsMobile({
                         </p>
 
                         <p className="mt-1 text-[11px] leading-5 text-gray-500">
-                            Contact the KARMASS support team.
+                            Contact the EMEVEND support team.
                         </p>
                     </div>
 
@@ -644,7 +644,7 @@ export default function DealerProfileSettingsMobile({
                 {/* Footer */}
                 <footer className="flex items-center justify-center gap-2 pt-1 text-[10px] font-medium text-gray-400">
                     <BadgeCheck size={14} />
-                    KARMASS Dealer Hub
+                    EMEVEND Dealer Hub
                 </footer>
             </motion.div>
 

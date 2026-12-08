@@ -8,11 +8,11 @@ const rules = [
   },
   {
     title: "Avoid duplicate or reused images",
-    body: "KARMASS checks for exact and visually similar images across the marketplace. If a photo matches an existing listing, replace it with a new photo you took yourself or have permission to use.",
+    body: "EMEVEND checks for exact and visually similar images across the marketplace. If a photo matches an existing listing, replace it with a new photo you took yourself or have permission to use.",
   },
   {
     title: "Keep photos clean and readable",
-    body: "Do not add promotional banners, contact details, pricing stickers, or other overlays that obscure the vehicle. Watermark detection depends on the checks enabled by KARMASS and may not identify every watermark.",
+    body: "Do not add promotional banners, contact details, pricing stickers, or other overlays that obscure the vehicle. Watermark detection depends on the checks enabled by EMEVEND and may not identify every watermark.",
   },
   {
     title: "Show the vehicle clearly",
@@ -24,7 +24,7 @@ const rules = [
   },
   {
     title: "If a photo fails",
-    body: "Read the reason shown beside the photo, replace the image with a compliant original, and wait for its new checks to finish. If you believe the result is incorrect, contact KARMASS support with your listing ID and the affected photo details.",
+    body: "Read the reason shown beside the photo, replace the image with a compliant original, and wait for its new checks to finish. If you believe the result is incorrect, contact EMEVEND support with your listing ID and the affected photo details.",
   },
 ];
 
@@ -32,12 +32,12 @@ export default function ListingImagePolicyPage() {
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-10 sm:px-6 lg:py-16">
       <div className="mx-auto max-w-4xl">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-slate-900"><ArrowLeft size={16} /> Back to KARMASS</Link>
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-500 transition hover:text-slate-900"><ArrowLeft size={16} /> Back to EMEVEND</Link>
         <header className="mt-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#7008E7] via-purple-700 to-indigo-900 p-7 text-white shadow-xl shadow-purple-200 sm:p-11">
           <div className="flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10"><ImageIcon size={24} /></div>
           <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-purple-200">Seller standards</p>
           <h1 className="mt-2 max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">Listing image policy</h1>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-purple-100 sm:text-base">Clear, genuine vehicle photos help buyers make informed decisions and keep the KARMASS marketplace trustworthy.</p>
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-purple-100 sm:text-base">Clear, genuine vehicle photos help buyers make informed decisions and keep the EMEVEND marketplace trustworthy.</p>
         </header>
         <section className="mt-7 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <div className="flex items-start gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-900"><ShieldCheck className="mt-0.5 shrink-0" size={20} /><p className="text-sm leading-6">Images are checked before submission and may be checked again during administrator review. Automated checks support moderation; they do not guarantee that every issue will be detected.</p></div>

@@ -5,7 +5,7 @@ import { NotificationDetailClient } from "@/app/components/userComponents/notifi
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Notification | KARMASS",
+    title: "Notification | EMEVEND",
     robots: { index: false, follow: false },
 };
 

@@ -112,7 +112,7 @@ export function MobileAdminNavigation() {
                     >
                         <div className="flex items-center justify-between border-b border-slate-100 px-5 py-5">
                             <div>
-                                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B4F86]">KARMASS Admin</p>
+                                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#0B4F86]">EMEVEND Admin</p>
                                 <h2 id="admin-menu-title" className="mt-1 text-lg font-bold tracking-tight text-slate-950">
                                     Management pages
                                 </h2>

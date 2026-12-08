@@ -14,6 +14,8 @@ export interface VehicleDetailsListing {
     id: string;
     sellerId: string;
     vehicleVariantId: string | null;
+    categoryId?: string;
+    productCondition?: string | null;
 
     // Vehicle identity snapshots
     makeName: string | null;
@@ -34,10 +36,7 @@ export interface VehicleDetailsListing {
     seats: number | null;
     doors: number | null;
 
-    specifications: Record<
-        string,
-        string | number | boolean | null
-    >;
+    specifications: Record<string, string | number | boolean | null | string[]>;
 
     // Listing information
     title: string;
@@ -109,12 +108,13 @@ export interface VehicleDetailsResponse {
     listing: VehicleDetailsListing;
     seller: VehicleDetailsSeller;
     dealer: VehicleDetailsDealer | null;
-    make: VehicleDetailsMake;
-    model: VehicleDetailsModel;
-    generation: VehicleDetailsGeneration;
+    make: VehicleDetailsMake | null;
+    model: VehicleDetailsModel | null;
+    generation: VehicleDetailsGeneration | null;
     variant: VehicleDetailsVariant | null;
     isBoosted: boolean;
     images: VehicleDetailsImage[];
+    category?: { id: string; slug: string; name: string };
 }
 
 export interface VehicleDetailsApiResponse {

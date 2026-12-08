@@ -49,6 +49,11 @@ export function vehicleLabel(item: PendingListing): string {
         .join(" ");
 }
 
+export function listingCategoryLabel(item: PendingListing): string {
+    if (item.category.slug !== "vehicles") return item.category.name;
+    return vehicleLabel(item) || item.category.name;
+}
+
 /**
  * Determine whether a listing can be approved.
  *
@@ -137,7 +142,7 @@ const API_BASE_URL =
 /**
  * Generate an authenticated backend image endpoint.
  *
- * The browser retrieves images through the KARMASS API.
+ * The browser retrieves images through the EMEVEND API.
  * Cloudinary URLs and storage credentials are never exposed.
  */
 export function imageUrl(

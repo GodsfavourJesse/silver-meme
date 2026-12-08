@@ -25,6 +25,9 @@ export const DEFAULT_VALUES: ListingFormSchemaValues = {
     year: "",
     generationName: "",
     variantName: "",
+    vinChassisNumber: "",
+    registeredVehicle: "",
+    keyFeatures: [],
 
     // Vehicle specifications
     bodyStyle: "",
@@ -247,6 +250,18 @@ export function buildCreateListingPayload(
 
         ...(generationName ? { generationName } : {}),
         ...(variantName ? { variantName } : {}),
+
+        specifications: {
+            ...(values.vinChassisNumber.trim()
+                ? { vinChassisNumber: values.vinChassisNumber.trim() }
+                : {}),
+            ...(values.registeredVehicle
+                ? { registeredVehicle: values.registeredVehicle }
+                : {}),
+            ...(values.keyFeatures.length > 0
+                ? { vehicleFeatures: values.keyFeatures }
+                : {}),
+        },
 
         // Vehicle specifications
         ...(bodyStyle ? { bodyStyle } : {}),

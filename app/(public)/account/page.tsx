@@ -3,8 +3,8 @@ import { ArrowLeft, ArrowRight, CarFront, Check, LogIn, ShieldCheck, UserRoundPl
 import { PublicAccountLink } from "@/app/components/auth/PublicAccountLink";
 
 export const metadata = {
-    title: "Your KARMASS account",
-    description: "Sign in or create an account to continue with KARMASS.",
+    title: "Your EMEVEND account",
+    description: "Sign in or create an account to continue with EMEVEND.",
 };
 
 export default function AccountChoicePage() {
@@ -26,9 +26,9 @@ export default function AccountChoicePage() {
                         <div aria-hidden="true" className="absolute -right-16 -top-16 size-72 rounded-full border border-white/10" />
                         <div aria-hidden="true" className="absolute -bottom-36 -left-20 size-80 rounded-full border border-white/10" />
 
-                        <Link href="/" className="relative inline-flex w-fit items-center gap-3" aria-label="KARMASS home">
-                            <span className="grid size-11 place-items-center rounded-2xl bg-white text-base font-black tracking-[-0.08em] text-[#0B5CAD] shadow-lg shadow-black/10">K.</span>
-                            <span className="text-sm font-bold tracking-[0.2em]">KARMASS</span>
+                        <Link href="/" className="relative inline-flex w-fit items-center gap-3" aria-label="EMEVEND home">
+                            <span className="grid size-11 place-items-center rounded-2xl bg-white text-base font-black tracking-[-0.08em] text-[#0B5CAD] shadow-lg shadow-black/10">E.</span>
+                            <span className="text-sm font-bold tracking-[0.2em]">EMEVEND</span>
                         </Link>
 
                         <div className="relative mt-10 max-w-md lg:mt-0">
@@ -48,7 +48,7 @@ export default function AccountChoicePage() {
 
                     <div className="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
                         <div className="max-w-md">
-                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CAD]">Welcome to KARMASS</p>
+                            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#0B5CAD]">Welcome to EMEVEND</p>
                             <h2 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">How would you like to continue?</h2>
                             <p className="mt-2 text-sm leading-6 text-slate-500">Choose an option. It only takes a moment.</p>
 
@@ -66,7 +66,7 @@ export default function AccountChoicePage() {
                                     <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-white"><UserRoundPlus size={21} /></span>
                                     <span className="min-w-0 flex-1">
                                         <span className="block text-sm font-bold">Create an account</span>
-                                        <span className="mt-1 block text-xs leading-5 text-blue-100">Join KARMASS and start exploring</span>
+                                        <span className="mt-1 block text-xs leading-5 text-blue-100">Join EMEVEND and start exploring</span>
                                     </span>
                                     <ArrowRight size={18} className="shrink-0 transition group-hover:translate-x-1" />
                                 </Link>

@@ -73,9 +73,9 @@ export function VehicleSummaryCard({
 
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-2">
-                    {listing.condition && (
+                    {(listing.productCondition || listing.condition) && (
                         <span className="rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-600">
-                            {formatCondition(listing.condition)}
+                            {formatCondition(listing.productCondition || listing.condition)}
                         </span>
                     )}
 
@@ -226,7 +226,7 @@ export function VehicleSummaryCard({
                 </motion.button>
 
                 <p className="mt-3 text-center text-[11px] text-slate-400">
-                    Contact the seller directly through KARMASS.
+                    Contact the seller directly through EMEVEND.
                 </p>
             </div>
         </section>

@@ -13,9 +13,9 @@ import DashboardPage from "@/app/components/userComponents/dashboard/DashboardPa
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "My Dashboard | KARMASS",
+    title: "My Dashboard | EMEVEND",
     description:
-        "Your personal KARMASS dashboard for managing vehicle listings, saved vehicles, messages, and your automotive account.",
+        "Your personal EMEVEND dashboard for managing vehicle listings, saved vehicles, messages, and your automotive account.",
     robots: {
         index: false,
         follow: false,

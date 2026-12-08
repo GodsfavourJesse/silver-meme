@@ -7,7 +7,7 @@ const FEATURES = [
     {
         icon: ShieldCheck,
         title: "Secure access",
-        description: "Sessions are verified by the KARMASS backend.",
+        description: "Sessions are verified by the EMEVEND backend.",
     },
     {
         icon: UsersRound,
@@ -48,7 +48,7 @@ export function LoginBrandPanel() {
 
                 <p className="mt-6 max-w-lg text-base leading-8 text-kar-muted">
                     Manage vehicle listings, verify dealers, review boost
-                    requests, support users, and keep KARMASS running smoothly.
+                    requests, support users, and keep EMEVEND running smoothly.
                 </p>
 
                 <ul className="mt-10 space-y-5">
@@ -73,7 +73,7 @@ export function LoginBrandPanel() {
             </div>
 
             <p className="relative z-10 text-sm text-kar-muted/70">
-                © <CurrentYear /> KARMASS. Administrator access is
+                © <CurrentYear /> EMEVEND. Administrator access is
                 restricted to authorized personnel.
             </p>
         </section>

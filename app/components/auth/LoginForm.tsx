@@ -117,7 +117,7 @@ export function LoginForm() {
             }
 
             setServerError(
-                "We couldn't connect to KARMASS. Check your internet connection and try again.",
+                "We couldn't connect to EMEVEND. Check your internet connection and try again.",
             );
         }
     };
@@ -183,7 +183,7 @@ export function LoginForm() {
                 </h2>
 
                 <p className="text-sm leading-6 text-slate-500">
-                    Sign in to continue your journey with KARMASS.
+                    Sign in to continue your journey with EMEVEND.
                 </p>
             </div>
 
@@ -302,7 +302,7 @@ export function LoginForm() {
                     </>
                 ) : (
                     <>
-                        Sign in to KARMASS
+                        Sign in to EMEVEND
 
                         <ArrowRight
                             size={17}
@@ -332,7 +332,7 @@ export function LoginForm() {
             {/* Registration link */}
             <div className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-2 pt-1 text-sm">
                 <span className="text-slate-500">
-                    New to KARMASS?
+                    New to EMEVEND?
                 </span>
 
                 <Link

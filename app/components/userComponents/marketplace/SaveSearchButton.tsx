@@ -22,6 +22,8 @@ function numeric(value: string): number | undefined {
 
 function makeFilters(query: string, filters: MarketplaceFilterState, sort: SortOption): SavedSearchFilters {
     return {
+        ...(filters.category ? { category: filters.category } : {}),
+        ...(Object.values(filters.attributes).some(Boolean) ? { attributes: filters.attributes } : {}),
         ...(query.trim() ? { q: query.trim() } : {}),
         ...(filters.make.trim() ? { make: filters.make.trim() } : {}),
         ...(filters.model.trim() ? { model: filters.model.trim() } : {}),
@@ -49,7 +51,7 @@ export function SaveSearchButton({ query, filters, sort, compact = false }: Save
     const [name, setName] = useState("");
     const { createSearch } = useSavedItemMutations();
     const savedFilters = useMemo(() => makeFilters(query, filters, sort), [query, filters, sort]);
-    const suggestedName = query.trim() || [filters.make, filters.model, filters.bodyStyle, filters.state].filter(Boolean).join(" ") || "My car search";
+    const suggestedName = query.trim() || [filters.category, filters.make, filters.model, filters.bodyStyle, filters.state].filter(Boolean).join(" ") || "My EMEVEND search";
 
     function submit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();

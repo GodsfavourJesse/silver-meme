@@ -37,6 +37,7 @@ import {
 
 import {
     getListingImageAnalysis,
+    deleteFailedListingImage,
     uploadListingImage,
 } from "@/app/services/user/listings/listing.service";
 
@@ -406,6 +407,7 @@ export default function ListingImageUploader({
     const failedCount = localImages.filter(
         (image) => image.status === "FAILED",
     ).length;
+    const checkingCount = serverImages.filter((image) => image.imageCheckStatus === "PENDING").length;
 
     const pendingCount = localImages.filter(
         (image) =>
@@ -491,6 +493,21 @@ export default function ListingImageUploader({
         },
         [onImagesChange],
     );
+
+    const removeFailedServerImage = useCallback(async (image: ListingImageRecord) => {
+        if (image.imageCheckStatus !== "FAILED") return;
+        try {
+            await deleteFailedListingImage(listingId, image.id);
+            publishServerImages(serverImagesRef.current.filter((current) => current.id !== image.id));
+            setLocalImages((current) => {
+                const local = current.find((candidate) => candidate.image?.id === image.id);
+                if (local) URL.revokeObjectURL(local.previewUrl);
+                return current.filter((candidate) => candidate.image?.id !== image.id);
+            });
+        } catch (error) {
+            setGlobalError(error instanceof Error ? error.message : "Unable to remove the failed photo.");
+        }
+    }, [listingId, publishServerImages]);
 
     // ========================================================
     // SELECT FILES
@@ -671,7 +688,14 @@ export default function ListingImageUploader({
     // ========================================================
 
     const removeLocalImage = useCallback(
-        (localId: string) => {
+        async (localId: string) => {
+            const target = localImages.find((image) => image.id === localId);
+            if (!target) return;
+            if (target.status === "UPLOADED" && target.image) {
+                if (getAnalysisDecision(target.analysis) !== "FAILED") return;
+                await removeFailedServerImage(target.image);
+                if (serverImagesRef.current.some((image) => image.id === target.image?.id)) return;
+            }
             setLocalImages((current) => {
                 const target = current.find(
                     (image) => image.id === localId,
@@ -686,7 +710,7 @@ export default function ListingImageUploader({
                 );
             });
         },
-        [],
+        [localImages, removeFailedServerImage],
     );
 
     // ========================================================
@@ -868,7 +892,7 @@ export default function ListingImageUploader({
 
                         <div className="min-w-0">
                             <h2 className="text-base font-bold tracking-tight text-slate-900">
-                                Vehicle photos
+                                Listing photos
                             </h2>
 
                             <p className="mt-1 text-xs leading-5 text-slate-500 sm:text-sm">
@@ -915,6 +939,15 @@ export default function ListingImageUploader({
             </div>
 
             <div className="space-y-6 p-4 sm:p-6">
+
+                {checkingCount > 0 && (
+                    <div role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+                        <p className="text-xs font-semibold text-blue-900">Image intelligence processing, please wait while we process this image</p>
+                        <div className="mt-3 h-2 overflow-hidden rounded-full bg-blue-100">
+                            <motion.div className="h-full w-2/5 rounded-full bg-[#0877D9]" animate={shouldReduceMotion ? undefined : { x: ["-100%", "250%"] }} transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }} />
+                        </div>
+                    </div>
+                )}
 
                 {/* ==================================================
                     GLOBAL ERROR
@@ -1076,7 +1109,7 @@ export default function ListingImageUploader({
                                         image={image}
                                         index={index}
                                         disabled={disabled}
-                                        onRemove={removeLocalImage}
+                                        onRemove={(id) => void removeLocalImage(id)}
                                         onRetry={(id) =>
                                             updateLocalImage(id, {
                                                 status: "READY",
@@ -1123,7 +1156,7 @@ export default function ListingImageUploader({
                                             </p>
 
                                             <p className="mt-1 text-xs text-slate-500">
-                                                Uploaded photos will undergo separate image checks.
+                                                Uploaded photos are checked for duplicates and listing quality.
                                             </p>
                                         </>
                                     )}
@@ -1217,7 +1250,7 @@ export default function ListingImageUploader({
 
                                         <div className="min-w-0 flex-1">
                                             <p className="text-xs font-bold text-slate-800">
-                                                Vehicle photo {index + 1}
+                                                Listing photo {index + 1}
                                             </p>
 
                                             <p className="mt-1 truncate text-[10px] text-slate-400">
@@ -1240,6 +1273,11 @@ export default function ListingImageUploader({
 
                                             {image.imageCheckStatus}
                                         </span>
+                                        {decision === "FAILED" && (
+                                            <button type="button" onClick={() => void removeFailedServerImage(image)} disabled={disabled} aria-label={`Delete failed image ${index + 1}`} className="grid size-9 shrink-0 place-items-center rounded-lg text-rose-600 transition hover:bg-rose-50 disabled:opacity-50">
+                                                <Trash2 size={15} />
+                                            </button>
+                                        )}
                                     </div>
                                 );
                             })}
@@ -1283,7 +1321,7 @@ export default function ListingImageUploader({
                         </p>
 
                         <p className="mt-1 text-[11px] leading-5 text-slate-600">
-                            Every uploaded photo goes through KARMASS image checks.
+                            Every uploaded photo goes through EMEVEND image checks.
                             A successful upload does not automatically mean the
                             photo has passed moderation.
                         </p>
@@ -1367,6 +1405,7 @@ function PhotoCard({
     const isUploading = image.status === "UPLOADING";
     const isUploaded = image.status === "UPLOADED";
     const isFailed = image.status === "FAILED";
+    const canRemove = !isUploaded || decision === "FAILED";
 
     return (
         <motion.article
@@ -1388,7 +1427,7 @@ function PhotoCard({
             <div className="relative aspect-[4/3] overflow-hidden bg-slate-100">
                 <Image
                     src={image.previewUrl}
-                    alt={`Vehicle photo ${index + 1}`}
+                    alt={`Listing photo ${index + 1}`}
                     fill
                     unoptimized
                     sizes="(max-width: 640px) 50vw, 25vw"
@@ -1403,7 +1442,7 @@ function PhotoCard({
 
                 {/* REMOVE */}
 
-                {!isUploading && (
+                {!isUploading && canRemove && (
                     <button
                         type="button"
                         onClick={() => onRemove(image.id)}

@@ -296,6 +296,9 @@ export function useMarketplaceSearch() {
                 const next = { ...current };
 
                 switch (key) {
+                    case "attributes":
+                        next.attributes = {};
+                        break;
                     case "minPrice":
                     case "maxPrice":
                         next.minPrice = "";
@@ -602,6 +605,12 @@ export function useMarketplaceSearch() {
                 continue;
             }
 
+            if (key === "attributes" && value && typeof value === "object") {
+                for (const [attribute, attributeValue] of Object.entries(value)) {
+                    if (attributeValue) params.set(`attr_${attribute}`, String(attributeValue));
+                }
+                continue;
+            }
             params.set(key, String(value));
         }
 

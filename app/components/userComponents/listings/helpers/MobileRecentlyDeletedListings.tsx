@@ -280,7 +280,7 @@ export default function MobileRecentlyDeletedListings() {
 
                         <div className="min-w-0">
                             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#7008E7]">
-                                KARMASS GARAGE
+                                EMEVEND GARAGE
                             </p>
 
                             <h1 className="mt-0.5 truncate text-xl font-bold tracking-tight">

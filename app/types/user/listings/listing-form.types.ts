@@ -16,6 +16,9 @@ export interface ListingFormValues {
 
     generationName: string;
     variantName: string;
+    vinChassisNumber: string;
+    registeredVehicle: "YES" | "NO" | "";
+    keyFeatures: string[];
 
     /*
      * VEHICLE SPECIFICATIONS
@@ -168,6 +171,9 @@ export interface VehicleCatalogResponse<T> {
 }
 
 export interface CreateListingPayload {
+    categorySlug?: string;
+    productCondition?: "NEW" | "USED_LIKE_NEW" | "USED_GOOD" | "USED_FAIR";
+    specifications?: Record<string, string | number | boolean | null | string[]>;
     /*
      * Catalogue reference is optional for manual listings.
      */
@@ -178,9 +184,9 @@ export interface CreateListingPayload {
      * Vehicle identity snapshots.
      */
 
-    makeName: string;
-    modelName: string;
-    year: number;
+    makeName?: string;
+    modelName?: string;
+    year?: number;
 
     generationName?: string;
     variantName?: string;
@@ -214,7 +220,7 @@ export interface CreateListingPayload {
     currency: "NGN";
 
     mileage?: number;
-    condition: VehicleCondition;
+    condition?: VehicleCondition;
 
     country: string;
     state?: string;

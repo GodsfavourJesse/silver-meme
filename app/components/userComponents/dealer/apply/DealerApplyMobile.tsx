@@ -211,14 +211,14 @@ export default function DealerApplyMobile() {
                                     group-hover:border-[#1491FF]
                                 "
                             >
-                                K.
+                                E.
                             </span>
 
                             <span
                                 className="text-[14px] font-bold tracking-[0.12em]"
                                 style={{ color: BRAND }}
                             >
-                                KARMASS
+                                EMEVEND
                             </span>
                         </div>
 
@@ -323,7 +323,7 @@ export default function DealerApplyMobile() {
                                     className="text-xs font-semibold uppercase tracking-[0.12em]"
                                     style={{ color: BRAND }}
                                 >
-                                    Sell with KARMASS
+                                    Sell with EMEVEND
                                 </p>
 
                                 <h2 className="mt-2 text-2xl font-bold leading-tight tracking-tight text-slate-900">
@@ -576,7 +576,7 @@ export default function DealerApplyMobile() {
                             {/* Benefits */}
                             <section className="mt-7">
                                 <h3 className="text-base font-bold text-slate-900">
-                                    Why become a KARMASS dealer?
+                                    Why become a EMEVEND dealer?
                                 </h3>
 
                                 <p className="mt-1 text-sm leading-5 text-slate-500">
@@ -624,7 +624,7 @@ export default function DealerApplyMobile() {
                             </div>
 
                             <p className="px-4 pb-3 pt-6 text-center text-[11px] leading-5 text-slate-400">
-                                KARMASS · Helping buyers and dealers
+                                EMEVEND · Helping buyers and dealers
                                 connect.
                             </p>
                         </motion.div>

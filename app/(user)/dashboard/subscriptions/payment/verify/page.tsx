@@ -124,7 +124,7 @@ function PaymentVerificationContent() {
                             </h1>
 
                             <p className="mt-0.5 text-sm text-gray-500">
-                                KARMASS subscription checkout
+                                EMEVEND subscription checkout
                             </p>
                         </div>
                     </div>
@@ -382,7 +382,7 @@ function PaymentVerificationContent() {
                             <p className="mt-6 text-xs leading-5 text-gray-400">
                                 If you were charged but verification
                                 continues to fail, please contact
-                                KARMASS support with your payment
+                                EMEVEND support with your payment
                                 reference.
                             </p>
                         </>

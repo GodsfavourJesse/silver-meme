@@ -82,7 +82,7 @@ function getConversationName(
 
     if (!participant) {
         return conversation.type === "SUPPORT"
-            ? "KARMASS Support"
+            ? "EMEVEND Support"
             : "Conversation";
     }
 
@@ -97,8 +97,8 @@ function getConversationName(
     return (
         name ||
         (conversation.type === "SUPPORT"
-            ? "KARMASS Support"
-            : "KARMASS User")
+            ? "EMEVEND Support"
+            : "EMEVEND User")
     );
 }
 
@@ -275,7 +275,7 @@ export function MessagesDesktop({
                         className="mb-2 text-xs font-bold uppercase tracking-[0.2em]"
                         style={{ color: BRAND }}
                     >
-                        KARMASS / Inbox
+                        EMEVEND / Inbox
                     </p>
 
                     <h1 className="text-[34px] font-bold tracking-[-0.045em] text-slate-950">
@@ -461,7 +461,7 @@ export function MessagesDesktop({
                                                     ].join(" ")}
                                                 >
                                                     {conversation.type === "SUPPORT"
-                                                        ? "KARMASS Support"
+                                                        ? "EMEVEND Support"
                                                         : "Marketplace"}
                                                 </span>
 
@@ -521,7 +521,7 @@ export function MessagesDesktop({
                                                     size={13}
                                                     className="text-emerald-600"
                                                 />
-                                                KARMASS Support
+                                                EMEVEND Support
                                             </>
                                         ) : (
                                             <>

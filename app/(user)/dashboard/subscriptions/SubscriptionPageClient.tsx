@@ -506,7 +506,7 @@ function SubscriptionDetails({
                             </p>
 
                             <h3 className="mt-1 text-xl font-bold tracking-tight text-gray-950">
-                                {subscription.plan?.name ?? "KARMASS Plan"}
+                                {subscription.plan?.name ?? "EMEVEND Plan"}
                             </h3>
                         </div>
 
@@ -608,7 +608,7 @@ function EmptySubscription() {
 
             <div className="relative mx-auto mt-6 max-w-lg">
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1491FF]">
-                    Get more from KARMASS
+                    Get more from EMEVEND
                 </p>
 
                 <h2 className="mt-2 text-xl font-bold tracking-tight text-gray-950 sm:text-2xl">
@@ -617,7 +617,7 @@ function EmptySubscription() {
 
                 <p className="mt-3 text-sm leading-7 text-gray-500">
                     Choose a subscription to get listing credits and
-                    make the most of your vehicle listings on KARMASS.
+                    make the most of your vehicle listings on EMEVEND.
                 </p>
 
                 <Link
@@ -859,7 +859,7 @@ function DesktopSubscriptionsView({
                     />
 
                     <p className="text-[11px] leading-5 text-gray-400 sm:text-xs">
-                        Your subscription information is securely managed by KARMASS.
+                        Your subscription information is securely managed by EMEVEND.
                     </p>
                 </motion.div>
             </motion.div>

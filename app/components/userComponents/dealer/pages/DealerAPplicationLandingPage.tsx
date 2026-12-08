@@ -65,7 +65,7 @@ const benefits: DealerBenefit[] = [
         icon: ShieldCheck,
         title: "Build trust over time",
         description:
-            "Submit the requested business documents and establish a more credible dealership presence on KARMASS.",
+            "Submit the requested business documents and establish a more credible dealership presence on EMEVEND.",
         number: "03",
     },
     {
@@ -473,7 +473,7 @@ function DealerHero() {
                         "
                     >
                         <Sparkles size={13} className="shrink-0" />
-                        KARMASS Dealer Hub
+                        EMEVEND Dealer Hub
                     </span>
 
                     <h1
@@ -503,7 +503,7 @@ function DealerHero() {
                             sm:mt-5 sm:text-sm sm:leading-8
                         "
                     >
-                        Bring your automotive business to KARMASS.
+                        Bring your automotive business to EMEVEND.
                         Showcase your vehicles, help buyers discover
                         your dealership, and build your presence in
                         a marketplace made for cars.
@@ -733,7 +733,7 @@ function DealerIntroduction() {
                     title="Take your dealership beyond the showroom."
                     description="
                         Your next customer could be searching online
-                        right now. KARMASS gives your automotive business
+                        right now. EMEVEND gives your automotive business
                         a place to showcase its presence in a marketplace
                         focused on discovering and listing vehicles.
                     "
@@ -810,7 +810,7 @@ function DealerBenefits() {
     return (
         <AnimatedSection>
             <SectionHeading
-                eyebrow="WHY JOIN KARMASS"
+                eyebrow="WHY JOIN EMEVEND"
                 title="Make more room for your business to grow."
                 description="
                     Build a dealership experience that brings your
@@ -1319,7 +1319,7 @@ function DealerRequirements() {
                             "
                         >
                             Take the first step toward establishing
-                            your dealership on KARMASS. Submit your
+                            your dealership on EMEVEND. Submit your
                             information and follow your application
                             through the review process.
                         </p>
@@ -1393,7 +1393,7 @@ function DealerTrustSection() {
                 "
             >
                 <SectionHeading
-                    eyebrow="THE KARMASS EXPERIENCE"
+                    eyebrow="THE EMEVEND EXPERIENCE"
                     title="Designed around your next step."
                     description="
                         Start with the essentials and build your
@@ -1539,7 +1539,7 @@ function DealerFinalCTA() {
                                 sm:text-3xl lg:text-[38px]
                             "
                         >
-                            Ready to bring your dealership to KARMASS?
+                            Ready to bring your dealership to EMEVEND?
                         </h2>
 
                         <p
@@ -1769,7 +1769,7 @@ export default function DealerApplicationLandingPage() {
                                 tracking-[-0.02em] text-[#526981]
                             "
                         >
-                            KARMASS
+                            EMEVEND
                         </p>
 
                         <p
@@ -1815,7 +1815,7 @@ export default function DealerApplicationLandingPage() {
                                 text-[10px] text-[#91A1B5]
                             "
                         >
-                            © <CurrentYear /> KARMASS
+                            © <CurrentYear /> EMEVEND
                         </span>
                     </div>
                 </footer>

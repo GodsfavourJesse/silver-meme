@@ -12,7 +12,7 @@ export function KarmassAdminLogo({
     return (
         <div
             className="inline-flex items-center gap-3"
-            aria-label="KARMASS — Find your drive"
+            aria-label="EMEVEND — Find your drive"
         >
             <div
                 className={[
@@ -67,7 +67,7 @@ export function KarmassAdminBrandLabel() {
             />
 
             <span className="text-[11px] font-semibold text-[#1766A8]">
-                KARMASS Administration
+                EMEVEND Administration
             </span>
         </div>
     );

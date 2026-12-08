@@ -144,6 +144,8 @@ export interface DealerListing {
     city: string;
     publishedAt: string | null;
     createdAt: string;
+    imageUrl?: string | null;
+    thumbnailUrl?: string | null;
 
     vehicleVariant: DealerVehicleReference;
     vehicleGeneration: DealerVehicleReference;
@@ -247,13 +249,18 @@ export interface DealerProfileMutationResponse {
 export interface PublicDealerDirectoryItem {
     id: string;
     userId: string;
-    companyName: string;
+    firstName: string;
+    lastName: string;
+    displayName: string;
+    accountType: "USER" | "DEALER";
+    companyName: string | null;
     verified: boolean;
     verifiedAt: string | null;
     bio: string | null;
     profilePictureUrl: string | null;
     coverPhotoUrl: string | null;
     createdAt: string;
+    listingCount: number;
 }
 
 export interface PublicDealerDirectoryPagination {

@@ -190,7 +190,7 @@ export default function MobileLogout({
                                     id="mobile-logout-title"
                                     className="text-lg font-bold tracking-tight text-[#1E293B]"
                                 >
-                                    Sign out of KARMASS?
+                                    Sign out of EMEVEND?
                                 </h2>
 
                                 <p
@@ -229,7 +229,7 @@ export default function MobileLogout({
                 )}
             </AnimatePresence>
 
-            {/* KARMASS loading overlay */}
+            {/* EMEVEND loading overlay */}
             <AnimatePresence>
                 {isLoggingOut && (
                     <motion.div
@@ -282,7 +282,7 @@ export default function MobileLogout({
                             </motion.div>
 
                             <p className="mt-5 text-[11px] font-extrabold uppercase tracking-[0.25em] text-[#1491FF]">
-                                KARMASS
+                                EMEVEND
                             </p>
 
                             <h2 className="mt-2 text-lg font-bold tracking-tight text-[#1E293B]">

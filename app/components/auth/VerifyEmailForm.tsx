@@ -614,7 +614,7 @@ export function VerifyEmailForm() {
                 >
                     {message ||
                         "Your email address has been verified successfully."}{" "}
-                    You can now continue to your KARMASS account.
+                    You can now continue to your EMEVEND account.
                 </motion.p>
 
                 <motion.div variants={itemVariants}>
@@ -713,7 +713,7 @@ export function VerifyEmailForm() {
 
                 <p className="mx-auto mt-3 max-w-[340px] text-[13px] leading-6 text-slate-500">
                     We&apos;ve sent a verification code to your inbox.
-                    Enter it below to activate your KARMASS account.
+                    Enter it below to activate your EMEVEND account.
                 </p>
             </motion.div>
 

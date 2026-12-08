@@ -259,7 +259,7 @@ export async function apiRequest<T>(
         }
 
         throw createApiError(
-            "Unable to connect to the KARMASS server. Check your connection and try again.",
+            "Unable to connect to the EMEVEND server. Check your connection and try again.",
             0,
             {
                 code: "NETWORK_ERROR",

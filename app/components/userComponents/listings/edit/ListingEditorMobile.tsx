@@ -473,7 +473,7 @@ export default function ListingEditorMobile(
                         <button
                             type="button"
                             onClick={() => void handleSubmitForReview()}
-                            disabled={isSubmitting}
+                            disabled={isSubmitting || !imageChecksComplete}
                             className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1491FF] px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-200/70 transition active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                         >
                             {isSubmitting ? (
@@ -484,7 +484,7 @@ export default function ListingEditorMobile(
                             ) : (
                                 <>
                                     <ShieldCheck className="h-4 w-4" />
-                                    Submit for review
+                                    {imageChecksComplete ? "Submit for review" : "Waiting for image checks…"}
                                     <ChevronRight className="h-4 w-4" />
                                 </>
                             )}
@@ -501,7 +501,7 @@ export default function ListingEditorMobile(
                     )}
 
                     <p className="mt-2 text-center text-[10px] text-slate-400">
-                        KARMASS · Your vehicle marketplace
+                        EMEVEND · Your vehicle marketplace
                     </p>
                 </div>
             </div>

@@ -9,6 +9,7 @@ import {
     CarFront,
     Heart,
     MapPin,
+    Package,
     Zap,
 } from "lucide-react";
 
@@ -25,7 +26,7 @@ import type {
 function ListingImagePlaceholder() {
     return (
         <div className="flex h-full w-full items-center justify-center bg-slate-100">
-            <CarFront
+            <Package
                 size={42}
                 strokeWidth={1.2}
                 className="text-slate-300"
@@ -59,6 +60,10 @@ function formatCondition(condition?: string | null): string | null {
         BRAND_NEW: "Brand New",
         FOREIGN_USED: "Foreign Used",
         NIGERIAN_USED: "Nigerian Used",
+        NEW: "Brand New",
+        USED_LIKE_NEW: "Like New",
+        USED_GOOD: "Good",
+        USED_FAIR: "Fair",
     };
 
     return labels[condition] ?? condition.replaceAll("_", " ");
@@ -96,11 +101,12 @@ export function MarketplaceListingCard({
 
     const currentImage = imageSources[imageIndex];
 
-    const condition = formatCondition(listing.condition);
+    const condition = formatCondition(listing.productCondition ?? listing.condition);
 
     const isVerifiedDealer =
         Boolean(result.dealer?.companyName) &&
         result.dealer?.verified === true;
+    const isDealerVehicle = result.category?.slug === "vehicles" && Boolean(result.dealer?.companyName);
 
     const hasImages = imageSources.length > 0;
 
@@ -108,7 +114,7 @@ export function MarketplaceListingCard({
         <Link
             href={`/marketplace/${listing.id}`}
             aria-label={`View ${title}`}
-            className="group block min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white transition duration-200 hover:border-[#1491FF]/50 hover:shadow-md hover:shadow-slate-900/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2"
+            className={`group block min-w-0 overflow-hidden rounded-xl border bg-white transition duration-200 hover:shadow-md hover:shadow-slate-900/[0.05] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2 ${isDealerVehicle ? "border-amber-300 hover:border-amber-400" : "border-slate-200 hover:border-[#1491FF]/50"}`}
         >
             {/* Vehicle image */}
             <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
@@ -141,6 +147,8 @@ export function MarketplaceListingCard({
                     </span>
                 )}
 
+                {isDealerVehicle && <span className="absolute left-3 bottom-3 rounded-md bg-amber-400 px-2.5 py-1.5 text-[10px] font-extrabold tracking-wide text-slate-950 shadow-sm">DEALER</span>}
+
                 {/* Photo count */}
                 {result.images && result.images.length > 1 && (
                     <span className="absolute bottom-3 right-3 rounded-md bg-black/65 px-2 py-1 text-[10px] font-medium text-white backdrop-blur-sm">
@@ -159,7 +167,7 @@ export function MarketplaceListingCard({
 
             {/* Essential vehicle information */}
             <div className="p-3.5 sm:p-4">
-                {/* Vehicle name and verification */}
+                {/* Product name and verification */}
                 <div className="flex min-w-0 items-start justify-between gap-2">
                     <h2 className="line-clamp-2 min-w-0 text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-[#0876D1] sm:text-[15px]">
                         {title}

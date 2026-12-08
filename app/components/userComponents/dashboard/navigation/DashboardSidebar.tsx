@@ -145,7 +145,7 @@ export default function DashboardSidebar() {
             <div className="px-7 pb-8 pt-8">
                 <Link
                     href="/dashboard"
-                    aria-label="KARMASS dashboard home"
+                    aria-label="EMEVEND dashboard home"
                     className="group inline-flex items-center gap-3"
                 >
                     <span
@@ -163,7 +163,7 @@ export default function DashboardSidebar() {
 
                     <span className="flex flex-col">
                         <span className="text-[21px] font-extrabold tracking-[-0.07em] text-slate-900">
-                            KARMASS
+                            EMEVEND
                         </span>
 
                         <span className="-mt-0.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-slate-400">

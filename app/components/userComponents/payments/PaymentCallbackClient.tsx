@@ -175,7 +175,7 @@ export default function PaymentCallbackClient() {
                     </div>
 
                     <span className="text-2xl font-black tracking-tight text-slate-900">
-                        KARMASS
+                        EMEVEND
                     </span>
                 </Link>
 
@@ -392,7 +392,7 @@ export default function PaymentCallbackClient() {
                 </div>
 
                 <p className="mt-6 text-center text-xs leading-5 text-slate-400">
-                    Your transaction is securely verified by KARMASS.
+                    Your transaction is securely verified by EMEVEND.
                     <br />
                     Please keep your transaction reference for support purposes.
                 </p>

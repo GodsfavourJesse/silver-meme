@@ -431,7 +431,7 @@ export default function DealerProfileSettingsDesktop({
 
                                     <p className="mt-2 text-sm text-white/85">
                                         {profile.verified
-                                            ? "Verified KARMASS dealership"
+                                            ? "Verified EMEVEND dealership"
                                             : "Dealership storefront"}
                                     </p>
                                 </div>
@@ -753,7 +753,7 @@ export default function DealerProfileSettingsDesktop({
                     >
                         <div className="flex items-center gap-2 text-xs font-medium text-gray-400">
                             <BadgeCheck size={15} />
-                            KARMASS Dealer Hub
+                            EMEVEND Dealer Hub
                         </div>
 
                         <p className="text-right text-xs text-gray-400">

@@ -6,7 +6,10 @@ export type MarketplaceCondition =
 export interface MarketplaceListing {
     id: string;
     sellerId: string;
-    vehicleVariantId: string;
+    vehicleVariantId: string | null;
+    categoryId?: string;
+    productCondition?: string | null;
+    specifications?: Record<string, string | number | boolean | null | string[]>;
     title: string;
     description: string | null;
     price: string | number;
@@ -85,6 +88,7 @@ export interface MarketplaceDealer {
 }
 
 export interface MarketplaceSearchResult {
+    category?: { id: string; slug: string; name: string; icon: string } | null;
     listing: MarketplaceListing;
     make: MarketplaceMake | null;
     model: MarketplaceModel | null;
@@ -113,10 +117,29 @@ export interface MarketplaceSearchResponse {
     };
 }
 
+export interface PublicSellerProfile {
+    id: string;
+    displayName: string;
+    firstName: string;
+    lastName: string;
+    avatarUrl: string | null;
+    accountType: "USER" | "DEALER";
+    createdAt: string;
+    verifiedDealer: boolean;
+}
+
+export interface PublicSellerProfileResponse {
+    success: boolean;
+    data: PublicSellerProfile;
+}
+
 export interface MarketplaceSearchParams {
+    sellerId?: string;
     page?: number;
     limit?: number;
     q?: string;
+    category?: string;
+    attributes?: Record<string, string>;
 
     minPrice?: number;
     maxPrice?: number;

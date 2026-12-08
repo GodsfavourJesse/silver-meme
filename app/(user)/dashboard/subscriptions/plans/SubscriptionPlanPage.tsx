@@ -83,7 +83,7 @@ export default function SubscriptionPlansPage() {
                         <div>
                             <div className="flex items-center gap-2 text-sm font-semibold text-[#1491FF]">
                                 <Sparkles size={17} />
-                                KARMASS subscriptions
+                                EMEVEND subscriptions
                             </div>
 
                             <h1 className="mt-3 text-3xl font-bold tracking-tight text-gray-950">

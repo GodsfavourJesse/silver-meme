@@ -149,7 +149,7 @@ export default function BoostPaymentSummary({
                             </p>
 
                             <p className="mt-1 text-xs leading-5 text-slate-500">
-                                Your payment will be verified by KARMASS.
+                                Your payment will be verified by EMEVEND.
                                 Your vehicle boost becomes active only after
                                 administrative approval.
                             </p>

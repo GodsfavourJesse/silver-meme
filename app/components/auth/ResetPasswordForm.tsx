@@ -194,7 +194,7 @@ export function ResetPasswordForm() {
                 );
             } else {
                 setServerError(
-                    "We couldn't connect to KARMASS. Check your connection and try again.",
+                    "We couldn't connect to EMEVEND. Check your connection and try again.",
                 );
             }
         }
@@ -342,7 +342,7 @@ export function ResetPasswordForm() {
                                     text-slate-500
                                 "
                             >
-                                Your KARMASS account now has a new
+                                Your EMEVEND account now has a new
                                 password. Use it the next time you
                                 sign in.
                             </p>
@@ -515,7 +515,7 @@ export function ResetPasswordForm() {
                                 "
                             >
                                 Choose a strong password to secure your
-                                KARMASS account. Your old password will
+                                EMEVEND account. Your old password will
                                 no longer work after this change.
                             </p>
                         </motion.div>

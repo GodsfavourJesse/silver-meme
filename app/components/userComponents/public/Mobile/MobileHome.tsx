@@ -8,19 +8,19 @@ import { useRouter } from "next/navigation";
 import {
     ArrowRight,
     Search,
-    Sparkles,
     X,
-    Zap,
 } from "lucide-react";
 
 import { useHomepageVehicles } from "@/app/hooks/user/homepage/useHomePageVehicles";
 
 import HomeMobileNav from "./HomeMobileNav";
 import { FloatingHomeActions } from "../FloatingHomeActions";
+import { HomeSocialLinks } from "../HomeSocialLinks";
 
 import { CurrentYear } from "@/app/utils/current-year";
 import { FeaturedVehiclesSection } from "../../marketplace/shared/FeaturedVehiclesSection";
 import { LatestVehiclesSection } from "../../marketplace/shared/LatestVehiclesSection";
+import { MarketplaceCategoryGrid } from "../../marketplace/MarketplaceCategoryGrid";
 
 /*
 |--------------------------------------------------------------------------
@@ -31,49 +31,6 @@ import { LatestVehiclesSection } from "../../marketplace/shared/LatestVehiclesSe
 type MobileHomeProps = {
     homepageVehicles: ReturnType<typeof useHomepageVehicles>;
 };
-
-const categories = [
-    "All cars",
-    "SUV",
-    "Sedan",
-    "Electric",
-    "Luxury",
-] as const;
-
-type Category = (typeof categories)[number];
-
-/*
-|--------------------------------------------------------------------------
-| CATEGORY URLS
-|--------------------------------------------------------------------------
-*/
-
-function getCategoryUrl(category: Category): string {
-    const params = new URLSearchParams();
-
-    switch (category) {
-        case "SUV":
-            params.set("bodyStyle", "SUV");
-            break;
-
-        case "Sedan":
-            params.set("bodyStyle", "SEDAN");
-            break;
-
-        case "Electric":
-            params.set("fuelType", "ELECTRIC");
-            break;
-
-        case "Luxury":
-            params.set("sort", "price_desc");
-            break;
-
-        default:
-            return "/marketplace";
-    }
-
-    return `/marketplace?${params.toString()}`;
-}
 
 /*
 |--------------------------------------------------------------------------
@@ -87,7 +44,6 @@ export function MobileHome({
     const router = useRouter();
 
     const [query, setQuery] = useState("");
-    const [category, setCategory] = useState<Category>("All cars");
 
     const {
         featuredVehicles,
@@ -126,17 +82,6 @@ export function MobileHome({
 
     /*
     |--------------------------------------------------------------------------
-    | CATEGORY NAVIGATION
-    |--------------------------------------------------------------------------
-    */
-
-    const handleCategoryChange = (item: Category) => {
-        setCategory(item);
-        router.push(getCategoryUrl(item));
-    };
-
-    /*
-    |--------------------------------------------------------------------------
     | RENDER
     |--------------------------------------------------------------------------
     */
@@ -152,20 +97,20 @@ export function MobileHome({
                     {/* LOGO */}
                     <Link
                         href="/"
-                        aria-label="KARMASS home"
+                        aria-label="EMEVEND home"
                         className="group flex min-w-0 items-center gap-2.5"
                     >
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-white text-[17px] font-bold tracking-[-0.08em] text-[#1491FF] shadow-[0_5px_14px_rgba(0,65,130,0.16)] transition-transform group-hover:scale-[1.03]">
-                            K.
+                            E.
                         </span>
 
                         <span className="min-w-0">
                             <span className="block text-[14px] font-extrabold leading-5 tracking-[0.13em] text-white">
-                                KARMASS
+                                EMEVEND
                             </span>
 
                             <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.16em] text-white/75">
-                                Find your drive
+                                Buy and sell with confidence
                             </span>
                         </span>
                     </Link>
@@ -188,8 +133,8 @@ export function MobileHome({
                             onChange={(event) =>
                                 setQuery(event.target.value)
                             }
-                            placeholder="Search make, model or location"
-                            aria-label="Search vehicles"
+                            placeholder="Search products, brands or location"
+                            aria-label="Search marketplace listings"
                             className="min-w-0 flex-1 bg-transparent py-2 text-[12px] text-[#243247] outline-none placeholder:text-[#9AA5B4]"
                         />
 
@@ -218,45 +163,7 @@ export function MobileHome({
 
             {/* MAIN CONTENT */}
             <div className="mx-auto max-w-7xl">
-
-                {/* CATEGORIES */}
-                <section className="border-y border-[#EAEFF5] bg-white py-3.5">
-
-                    <div className="mb-3 flex items-center justify-between px-4">
-                        <h2 className="text-[12px] font-bold text-[#344256]">
-                            Browse categories
-                        </h2>
-                    </div>
-
-                    <div className="flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-
-                        {categories.map((item) => {
-                            const active = category === item;
-
-                            return (
-                                <button
-                                    key={item}
-                                    type="button"
-                                    onClick={() => handleCategoryChange(item)}
-                                    aria-pressed={active}
-                                    className={`inline-flex min-h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border px-3.5 text-[11px] font-semibold transition-all duration-200 active:scale-[0.97] ${
-                                        active
-                                            ? "border-[#1491FF] bg-[#1491FF] text-white shadow-sm shadow-blue-500/15"
-                                            : "border-[#E5EAF1] bg-white text-[#64748B] hover:border-[#B9DEFF] hover:bg-[#F8FBFF]"
-                                    }`}
-                                >
-                                    {item === "Electric" && (
-                                        <Zap size={12} />
-                                    )}
-
-                                    {item}
-                                </button>
-                            );
-                        })}
-
-                    </div>
-
-                </section>
+                <MarketplaceCategoryGrid compact />
 
                 {/* FEATURED VEHICLES */}
                 <FeaturedVehiclesSection
@@ -285,7 +192,7 @@ export function MobileHome({
 
                     <div>
                         <p className="text-[11px] font-extrabold tracking-[0.13em] text-[#344256]">
-                            KARMASS
+                            EMEVEND
                         </p>
 
                         <p className="mt-1 text-[10px] text-[#8491A3]">
@@ -303,8 +210,12 @@ export function MobileHome({
 
                 </div>
 
+                <div className="mt-4">
+                    <HomeSocialLinks compact />
+                </div>
+
                 <div className="mt-5 border-t border-[#F0F2F6] pt-4 text-[10px] text-[#9AA5B4]">
-                    © <CurrentYear /> KARMASS. All rights reserved.
+                    © <CurrentYear /> EMEVEND. All rights reserved.
                 </div>
 
             </footer>

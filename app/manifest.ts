@@ -3,9 +3,9 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
     return {
         id: "/",
-        name: "KARMASS | Buy and Sell Cars",
-        short_name: "KARMASS",
-        description: "Discover cars, compare vehicles, and connect with sellers on KARMASS.",
+        name: "EMEVEND | Buy and Sell Cars",
+        short_name: "EMEVEND",
+        description: "Discover cars, compare vehicles, and connect with sellers on EMEVEND.",
         start_url: "/dashboard",
         scope: "/",
         display: "standalone",

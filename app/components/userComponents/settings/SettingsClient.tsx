@@ -89,7 +89,7 @@ const SETTINGS_GROUPS: {
             },
             {
                 title: "Appearance",
-                description: "Customize how KARMASS looks",
+                description: "Customize how EMEVEND looks",
                 icon: Palette,
                 section: "preferences",
             },
@@ -424,7 +424,7 @@ export default function SettingsPage() {
                         </h1>
 
                         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-                            Manage your account, preferences and how you use KARMASS.
+                            Manage your account, preferences and how you use EMEVEND.
                         </p>
                     </div>
 
@@ -548,7 +548,7 @@ export default function SettingsPage() {
 
                         <div className="px-1 pt-1">
                             <p className="text-xs leading-5 text-slate-400">
-                                KARMASS
+                                EMEVEND
                                 <span className="mx-2">·</span>
                                 Your car marketplace
                             </p>
@@ -726,7 +726,7 @@ export default function SettingsPage() {
                                             </p>
 
                                             <p className="mt-1 text-xs leading-5 text-slate-500">
-                                                KARMASS currently follows its default site appearance.
+                                                EMEVEND currently follows its default site appearance.
                                             </p>
                                         </div>
                                     </div>

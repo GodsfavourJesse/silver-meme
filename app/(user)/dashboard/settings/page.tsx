@@ -4,9 +4,9 @@ import SettingsClient from "../../../components/userComponents/settings/Settings
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Settings | KARMASS",
+    title: "Settings | EMEVEND",
     description:
-        "Manage your KARMASS account security, notifications, privacy, and preferences.",
+        "Manage your EMEVEND account security, notifications, privacy, and preferences.",
     robots: {
         index: false,
         follow: false,

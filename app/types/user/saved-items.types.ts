@@ -1,6 +1,8 @@
 import type { MarketplaceCondition } from "./marketplace.types";
 
 export type SavedSearchFilters = {
+    category?: string;
+    attributes?: Record<string, string>;
     q?: string;
     makeId?: string;
     modelId?: string;

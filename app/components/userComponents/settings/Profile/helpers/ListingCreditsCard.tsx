@@ -30,7 +30,7 @@ const CREDIT_ITEMS = [
     {
         key: "adjustment",
         title: "Additional credits",
-        description: "Credits added by KARMASS support.",
+        description: "Credits added by EMEVEND support.",
         icon: Layers3,
         color: "amber",
     },

@@ -73,6 +73,10 @@ function buildDashboardQuery(
         );
     }
 
+    if (params.category) {
+        query.set("category", params.category);
+    }
+
     // Request deleted listings only when explicitly enabled.
     if (params.includeDeleted) {
         query.set(
@@ -249,6 +253,15 @@ export async function uploadListingImage(
             body: formData,
         },
     );
+}
+
+export async function deleteFailedListingImage(listingId: string, imageId: string): Promise<void> {
+    if (!listingId.trim() || !imageId.trim()) throw new Error("Listing and image IDs are required to remove a photo.");
+    const csrfToken = await getUserCsrfToken();
+    await apiRequest(`${LISTINGS_ENDPOINT}/${encodeURIComponent(listingId)}/images/${encodeURIComponent(imageId)}`, {
+        method: "DELETE",
+        csrfToken,
+    });
 }
 
 /**

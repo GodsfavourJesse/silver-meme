@@ -95,7 +95,7 @@ export default function ResetPasswordPage() {
                 <div className="mb-7 flex justify-center sm:mb-9">
                     <Link
                         href="/login"
-                        aria-label="KARMASS home"
+                        aria-label="EMEVEND home"
                         className="
                             group inline-flex items-center gap-3
                             rounded-xl focus-visible:outline-none
@@ -127,7 +127,7 @@ export default function ResetPasswordPage() {
                                 text-slate-900
                             "
                         >
-                            KARMASS
+                            EMEVEND
                             <span className="text-[#1491FF]">.</span>
                         </span>
                     </Link>
@@ -158,7 +158,7 @@ export default function ResetPasswordPage() {
                     <span className="text-slate-300">·</span>
 
                     <span>
-                        © <CurrentYear /> KARMASS
+                        © <CurrentYear /> EMEVEND
                     </span>
                 </div>
             </div>

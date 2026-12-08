@@ -2,12 +2,12 @@ import type {
     Metadata,
 } from "next";
 
-import CreateListingForm from "@/app/components/userComponents/listings/create/CreateListingForm";
+import ProductListingEntry from "@/app/components/userComponents/listings/create/ProductListingEntry";
 
 export const metadata: Metadata = {
-    title: "Create Listing | KARMASS",
+    title: "Create Listing | EMEVEND",
     description:
-        "Create a vehicle listing on KARMASS.",
+        "Create a product listing on EMEVEND.",
     robots: {
         index: false,
         follow: false,
@@ -16,8 +16,8 @@ export const metadata: Metadata = {
 
 export default function CreateListingPage() {
     return (
-        <main className="min-h-screen px-4 py-6 text-white sm:px-6 sm:py-10 lg:px-8">
-            <CreateListingForm />
+        <main className="min-h-screen bg-[#F5F8FC] px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+            <ProductListingEntry />
         </main>
     );
 }

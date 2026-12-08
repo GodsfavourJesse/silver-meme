@@ -352,7 +352,7 @@ export function NotificationsPageClient() {
                             <PushNotificationCard />
                             <NotificationPreferencesCard />
                             <p className="px-1 text-[11px] leading-5 text-slate-400">
-                                Push alerts are sent to this browser or the installed KARMASS app. You can change
+                                Push alerts are sent to this browser or the installed EMEVEND app. You can change
                                 permissions at any time in your device settings.
                             </p>
                         </div>

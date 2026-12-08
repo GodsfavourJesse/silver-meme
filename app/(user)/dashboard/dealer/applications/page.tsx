@@ -297,7 +297,7 @@ export default function DealerApplicationsPage() {
 
                             <p className="mt-2 max-w-xl text-sm leading-6 text-gray-500 sm:text-base">
                                 Track your dealer applications, review
-                                decisions, and any feedback from the KARMASS
+                                decisions, and any feedback from the EMEVEND
                                 verification team.
                             </p>
                         </div>

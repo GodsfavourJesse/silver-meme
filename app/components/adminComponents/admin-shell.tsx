@@ -43,13 +43,13 @@ function AdminSidebar({
             <Link
                 href={ADMIN_DASHBOARD_PATH}
                 className="flex h-[82px] shrink-0 items-center gap-3 border-b border-slate-100 px-6"
-                aria-label="KARMASS administrator dashboard"
+                aria-label="EMEVEND administrator dashboard"
             >
                 <span className="grid size-11 place-items-center rounded-2xl bg-[#0B4F86] text-white shadow-lg shadow-[#0B4F86]/15">
                     <CarFront size={23} strokeWidth={1.9} />
                 </span>
                 <span>
-                    <span className="block text-[14px] font-extrabold tracking-[0.13em] text-slate-950">KARMASS</span>
+                    <span className="block text-[14px] font-extrabold tracking-[0.13em] text-slate-950">EMEVEND</span>
                     <span className="mt-0.5 block text-[9px] font-bold uppercase tracking-[0.17em] text-slate-400">Admin console</span>
                 </span>
             </Link>

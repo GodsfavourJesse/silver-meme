@@ -15,7 +15,7 @@ interface EditListingPageProps {
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Manage Listing | KARMASS",
+    title: "Manage Listing | EMEVEND",
     robots: {
         index: false,
         follow: false,

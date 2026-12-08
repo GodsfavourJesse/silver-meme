@@ -6,9 +6,9 @@ import { DesktopMarketplace } from "../../components/userComponents/marketplace/
 import { MobileMarketplace } from "../../components/userComponents/public/Mobile/MobileMarketplace";
 
 export const metadata: Metadata = {
-    title: "Find Cars for Sale | KARMASS",
+    title: "Marketplace | EMEVEND",
     description:
-        "Explore cars for sale across Nigeria. Search vehicles, compare prices, and discover listings from sellers and dealers on KARMASS.",
+        "Explore products for sale across Nigeria. Search categories, compare prices, and discover listings from trusted sellers on EMEVEND.",
 };
 
 export default function MarketplacePage() {

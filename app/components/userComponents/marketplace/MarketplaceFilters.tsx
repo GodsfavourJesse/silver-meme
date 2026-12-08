@@ -36,6 +36,7 @@ import {
 } from "@/app/lib/api/api-client";
 
 import type { ExternalVehicleOption } from "@/app/services/user/listings/external-vehicle-catalog.service";
+import { getMarketplaceCategories, type MarketplaceCategory } from "@/app/services/user/marketplace/marketplace-categories.service";
 
 interface MarketplaceFiltersProps {
     filters: MarketplaceFilterState;
@@ -397,6 +398,7 @@ export function MarketplaceFilters({
     closeButtonRef,
 }: MarketplaceFiltersProps) {
     const [showFilters, setShowFilters] = useState(true);
+    const [categories, setCategories] = useState<MarketplaceCategory[]>([]);
 
     // Nigerian location catalogue.
     const [lgas, setLgas] = useState<string[]>([]);
@@ -414,6 +416,13 @@ export function MarketplaceFilters({
     } = useSharedMarketplaceSearch();
 
     const activeFilterCount = countActiveFilters(filters);
+    const selectedCategory = categories.find((category) => category.slug === filters.category);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        getMarketplaceCategories(controller.signal).then(setCategories).catch(() => undefined);
+        return () => controller.abort();
+    }, []);
 
     const isModal = variant === "modal";
 
@@ -633,8 +642,34 @@ export function MarketplaceFilters({
                                 : "hidden space-y-6 lg:block"
                         }
                     >
+                        <section className="rounded-2xl border border-blue-100 bg-blue-50/60 p-3.5 sm:p-4">
+                            <SectionHeading title="Category" description="Choose a category first to see its matching products and filters." />
+                            <select aria-label="Marketplace category" value={filters.category} onChange={(event) => {
+                                onFilterChange("category", event.target.value);
+                                onFilterChange("attributes", {});
+                                onFilterChange("make", ""); onFilterChange("model", ""); onFilterChange("variant", "");
+                                onFilterChange("condition", ""); onFilterChange("fuelType", ""); onFilterChange("transmission", ""); onFilterChange("bodyStyle", "");
+                                onFilterChange("minMileage", ""); onFilterChange("maxMileage", ""); onFilterChange("minYear", ""); onFilterChange("maxYear", "");
+                            }} className={SELECT_CLASS}>
+                                <option value="">All categories</option>
+                                {categories.map((category) => <option key={category.id} value={category.slug}>{category.name}</option>)}
+                            </select>
+                        </section>
+
+                        {selectedCategory && selectedCategory.slug !== "vehicles" && selectedCategory.attributes.some((attribute) => attribute.filterable) && (
+                            <section className="space-y-3">
+                                <SectionHeading title={`${selectedCategory.name} filters`} description="Narrow results using details for this category." />
+                                {selectedCategory.attributes.filter((attribute) => attribute.filterable).map((attribute) => (
+                                    <div key={attribute.key}>
+                                        <label htmlFor={`attribute-filter-${attribute.key}`} className="mb-2 block text-xs font-medium text-slate-700">{attribute.label}</label>
+                                        {attribute.type === "select" ? <select id={`attribute-filter-${attribute.key}`} value={filters.attributes[attribute.key] ?? ""} onChange={(event) => onFilterChange("attributes", { ...filters.attributes, [attribute.key]: event.target.value })} className={SELECT_CLASS}><option value="">Any {attribute.label.toLowerCase()}</option>{(attribute.options ?? []).map((option) => <option key={option}>{option}</option>)}</select> : <input id={`attribute-filter-${attribute.key}`} type={attribute.type === "number" ? "number" : "search"} value={filters.attributes[attribute.key] ?? ""} onChange={(event) => onFilterChange("attributes", { ...filters.attributes, [attribute.key]: event.target.value })} placeholder={`Filter by ${attribute.label.toLowerCase()}`} className={INPUT_CLASS} />}
+                                    </div>
+                                ))}
+                            </section>
+                        )}
+
                         {/* Vehicle */}
-                        <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-4">
+                        {filters.category === "vehicles" && <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5 sm:p-4">
                             <SectionHeading
                                 title="Vehicle"
                                 description="Choose the details of the car you're looking for."
@@ -683,7 +718,7 @@ export function MarketplaceFilters({
                                     className={INPUT_CLASS}
                                 />
                             </div>
-                        </section>
+                        </section>}
 
                         {/* Price */}
                         <RangeFilter
@@ -704,7 +739,7 @@ export function MarketplaceFilters({
                         />
 
                         {/* Year */}
-                        <RangeFilter
+                        {filters.category === "vehicles" && <RangeFilter
                             title="Model year"
                             minValue={filters.minYear}
                             maxValue={filters.maxYear}
@@ -720,10 +755,10 @@ export function MarketplaceFilters({
                             onMaxChange={(value) =>
                                 onFilterChange("maxYear", value)
                             }
-                        />
+                        />}
 
                         {/* Mileage */}
-                        <RangeFilter
+                        {filters.category === "vehicles" && <RangeFilter
                             title="Mileage (km)"
                             minValue={filters.minMileage}
                             maxValue={filters.maxMileage}
@@ -738,10 +773,10 @@ export function MarketplaceFilters({
                             onMaxChange={(value) =>
                                 onFilterChange("maxMileage", value)
                             }
-                        />
+                        />}
 
                         {/* Vehicle details */}
-                        <section className="space-y-4">
+                        {filters.category === "vehicles" && <section className="space-y-4">
                             <SectionHeading
                                 title="Vehicle details"
                                 description="Narrow the results to match your preferences."
@@ -782,7 +817,7 @@ export function MarketplaceFilters({
                                     onFilterChange("bodyStyle", value)
                                 }
                             />
-                        </section>
+                        </section>}
 
                         {/* Location */}
                         <section>

@@ -251,7 +251,7 @@ export default function SubscriptionPlanCard({
 
                         <div className="min-w-0">
                             <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#1491FF]">
-                                KARMASS PLAN
+                                EMEVEND PLAN
                             </p>
 
                             <h2 className="mt-1 break-words text-lg font-bold leading-tight text-slate-950 sm:text-xl">
@@ -271,7 +271,7 @@ export default function SubscriptionPlanCard({
                 {/* Description */}
                 <p className="mt-4 min-h-[40px] text-[13px] leading-5 text-slate-500">
                     {plan.description ||
-                        "Get more visibility and manage your vehicle listings with KARMASS."}
+                        "Get more visibility and manage your vehicle listings with EMEVEND."}
                 </p>
 
                 {/* Pricing panel */}
@@ -341,7 +341,7 @@ export default function SubscriptionPlanCard({
                             </PlanFeature>
 
                             <PlanFeature>
-                                Access to KARMASS listing benefits
+                                Access to EMEVEND listing benefits
                             </PlanFeature>
 
                             <PlanFeature>

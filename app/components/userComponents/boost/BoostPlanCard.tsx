@@ -73,7 +73,7 @@ export default function BoostPlanCard({
                     </h3>
 
                     <p className="mt-1 text-xs leading-5 text-slate-500">
-                        Give your vehicle more visibility on KARMASS.
+                        Give your vehicle more visibility on EMEVEND.
                     </p>
                 </div>
             </div>

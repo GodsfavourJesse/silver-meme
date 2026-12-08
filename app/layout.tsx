@@ -15,19 +15,19 @@ const outfit = localFont({
 
 export const metadata: Metadata = {
     title: {
-        default: "KARMASS | Buy and Sell Cars",
-        template: "%s | KARMASS",
+        default: "EMEVEND | Buy and Sell Across Every Category",
+        template: "%s | EMEVEND",
     },
     description:
-        "Discover cars, compare vehicles, and connect with sellers on KARMASS, your automotive marketplace.",
-    applicationName: "KARMASS",
+        "Discover products across categories and connect with trusted sellers on EMEVEND.",
+    applicationName: "EMEVEND",
     appleWebApp: {
         capable: true,
         statusBarStyle: "default",
-        title: "KARMASS",
+        title: "EMEVEND",
     },
     keywords: [
-        "KARMASS",
+        "EMEVEND",
         "cars for sale in Nigeria",
         "buy cars in Nigeria",
         "sell cars in Nigeria",

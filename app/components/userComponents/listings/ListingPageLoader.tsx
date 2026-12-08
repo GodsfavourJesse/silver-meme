@@ -109,7 +109,7 @@ function FullScreenLoader({
                     </div>
 
                     <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.2em] text-[#0876D1]">
-                        KARMASS
+                        EMEVEND
                     </p>
 
                     <h1 className="mt-3 text-xl font-semibold tracking-tight text-slate-950 sm:text-2xl">
@@ -226,7 +226,7 @@ function ProcessLoader({
 
                 <div className="min-w-0 flex-1">
                     <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#0876D1]">
-                        KARMASS
+                        EMEVEND
                     </p>
 
                     <h2 className="mt-1 text-base font-semibold text-slate-900">{title}</h2>

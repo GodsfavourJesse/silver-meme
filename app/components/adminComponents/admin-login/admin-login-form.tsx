@@ -45,7 +45,7 @@ export function AdminLoginForm() {
             <KarmassLoadingOverlay
                 open={isSubmitting}
                 message="Security check passed"
-                detail="Signing you in to the KARMASS administration portal."
+                detail="Signing you in to the EMEVEND administration portal."
             />
 
             <motion.form

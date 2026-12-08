@@ -21,15 +21,15 @@ export function AuthRecoveryLayout({
             <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
                 <Link
                     href="/"
-                    aria-label="KARMASS home"
+                    aria-label="EMEVEND home"
                     className="flex items-center gap-3"
                 >
                     <span className="flex h-10 w-10 items-center justify-center border border-[#7008E7] text-lg font-semibold text-[#7008E7]">
-                        K.
+                        E.
                     </span>
 
                     <span className="text-sm font-semibold tracking-[0.2em] text-[#292522]">
-                        KARMASS
+                        EMEVEND
                     </span>
                 </Link>
 
@@ -72,7 +72,7 @@ export function AuthRecoveryLayout({
                     </div>
 
                     <p className="mt-6 text-center text-xs text-[#96918B]">
-                        &copy; <CurrentYear /> KARMASS. All rights reserved.
+                        &copy; <CurrentYear /> EMEVEND. All rights reserved.
                     </p>
                 </div>
             </section>

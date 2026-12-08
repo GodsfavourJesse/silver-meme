@@ -2,7 +2,7 @@ import { AdminListingsView } from "@/app/components/adminComponents/admin-listin
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-    title: "Listing Review | KARMASS Admin",
+    title: "Listing Review | EMEVEND Admin",
     robots: { index: false, follow: false },
 };
 

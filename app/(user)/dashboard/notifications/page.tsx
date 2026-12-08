@@ -5,8 +5,8 @@ import { NotificationsPageClient } from "@/app/components/userComponents/notific
 export const instant = false;
 
 export const metadata: Metadata = {
-    title: "Notifications | KARMASS",
-    description: "View your KARMASS account and vehicle listing updates.",
+    title: "Notifications | EMEVEND",
+    description: "View your EMEVEND account and vehicle listing updates.",
     robots: { index: false, follow: false },
 };
 

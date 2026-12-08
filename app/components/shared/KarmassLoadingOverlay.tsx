@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CarFront, ShieldCheck } from "lucide-react";
+import { CarFront, ShieldCheck, ShoppingBagIcon } from "lucide-react";
 
 interface KarmassLoadingOverlayProps {
     open: boolean;
@@ -22,7 +22,7 @@ export function KarmassLoadingOverlay({
                     key="karmass-loading-overlay"
                     role="status"
                     aria-live="polite"
-                    aria-label={`KARMASS: ${message}`}
+                    aria-label={`EMEVEND: ${message}`}
                     aria-busy="true"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -38,11 +38,11 @@ export function KarmassLoadingOverlay({
                         className="flex w-full max-w-[340px] flex-col items-center text-center"
                     >
                         <div className="mb-5 grid size-[58px] place-items-center rounded-[19px] bg-[#1491FF] text-white shadow-[0_10px_28px_rgba(20,145,255,0.22)]">
-                            <CarFront size={31} strokeWidth={2} aria-hidden="true" />
+                            <ShoppingBagIcon size={31} strokeWidth={2} aria-hidden="true" />
                         </div>
 
                         <p className="text-[25px] font-extrabold tracking-[0.17em] text-[#10243A]">
-                            KAR<span className="text-[#1491FF]">MASS</span>
+                            EME<span className="text-[#1491FF]">VEND</span>
                         </p>
 
                         <p className="mt-3 text-[14px] font-semibold text-[#243B53]">

@@ -202,7 +202,7 @@ export default function ForgotPasswordPage() {
                 >
                     <Link
                         href="/login"
-                        aria-label="KARMASS home"
+                        aria-label="EMEVEND home"
                         className="
                             group inline-flex items-center gap-3
                             rounded-xl focus-visible:outline-none
@@ -246,7 +246,7 @@ export default function ForgotPasswordPage() {
                                 text-slate-900
                             "
                         >
-                            KARMASS
+                            EMEVEND
                             <span className="text-[#1491FF]">.</span>
                         </span>
                     </Link>
@@ -440,7 +440,7 @@ export default function ForgotPasswordPage() {
                                         <p className="mt-1 text-[11px] leading-5 text-slate-500">
                                             For your security, we don&apos;t
                                             disclose whether an email address
-                                            is registered with KARMASS.
+                                            is registered with EMEVEND.
                                         </p>
                                     </div>
                                 </motion.div>
@@ -622,7 +622,7 @@ export default function ForgotPasswordPage() {
                                         "
                                     >
                                         Enter the email address linked to
-                                        your KARMASS account. We&apos;ll
+                                        your EMEVEND account. We&apos;ll
                                         send you a secure link to reset
                                         your password.
                                     </p>
@@ -856,7 +856,7 @@ export default function ForgotPasswordPage() {
                                                         className="text-[#1491FF]"
                                                     />
                                                     Use the email linked to
-                                                    your KARMASS account.
+                                                    your EMEVEND account.
                                                 </motion.p>
                                             )}
                                         </AnimatePresence>
@@ -1058,7 +1058,7 @@ export default function ForgotPasswordPage() {
 
                     <span className="text-slate-300">·</span>
 
-                    <span>© <CurrentYear /> KARMASS</span>
+                    <span>© <CurrentYear /> EMEVEND</span>
                 </motion.div>
             </div>
         </main>

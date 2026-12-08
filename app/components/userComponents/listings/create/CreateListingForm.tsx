@@ -47,10 +47,7 @@ import {
     createSellerListing,
 } from "@/app/services/user/listings/listing.service";
 
-import {
-    getNigerianStates,
-    getLgasByState,
-} from "@/app/services/user/locations/location.service";
+import { ListingLocationFields } from "./ListingLocationFields";
 
 import {
     VehicleSelectionFields,
@@ -74,6 +71,15 @@ import {
     getErrorMessage,
     type FormError,
 } from "../helpers/create-listing.helpers";
+
+const VEHICLE_FEATURES = [
+    "360 Camera", "Airbags", "Alloy wheels", "AM/FM radio", "Android Auto",
+    "Anti-lock brakes", "Armrests", "Blind spot monitor", "Bullbar", "CarPlay",
+    "CD player", "Cruise control", "Electric mirrors", "Electric windows",
+    "Front fog lamps", "Leather seats", "LED headlights", "Parking assist",
+    "Parking sensors", "Reverse camera", "Roof rack", "Side steps", "Spotlight",
+    "Sunroof", "Traction control", "Winch", "Xenon lights",
+] as const;
 
 /*
 |--------------------------------------------------------------------------
@@ -655,18 +661,6 @@ export default function CreateListingForm() {
     |--------------------------------------------------------------------------
     */
 
-    const [states, setStates] = useState<string[]>([]);
-    const [lgas, setLgas] = useState<string[]>([]);
-
-    const [statesLoading, setStatesLoading] = useState(true);
-    const [lgasLoading, setLgasLoading] = useState(false);
-
-    const [statesError, setStatesError] = useState<string | null>(null);
-    const [lgasError, setLgasError] = useState<string | null>(null);
-
-    const [statesRetry, setStatesRetry] = useState(0);
-    const [lgasRetry, setLgasRetry] = useState(0);
-
     /*
     |--------------------------------------------------------------------------
     | FORM
@@ -710,8 +704,10 @@ export default function CreateListingForm() {
     const title = watch("title");
     const description = watch("description");
     const mileage = watch("mileage");
+    const country = watch("country");
     const state = watch("state");
     const city = watch("city");
+    const vinChassisNumber = watch("vinChassisNumber");
 
     const isBusy =
         isSubmitting || isCreatingDraft;
@@ -723,114 +719,12 @@ export default function CreateListingForm() {
 
     const engineCapacity = watch("engineCapacity");
     const horsepower = watch("horsepower");
+    const exteriorColor = watch("exteriorColor");
+    const interiorColor = watch("interiorColor");
+    const registeredVehicle = watch("registeredVehicle");
 
     const seats = watch("seats");
     const doors = watch("doors");
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOAD STATES
-    |--------------------------------------------------------------------------
-    */
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        const loadStates = async () => {
-            setStatesLoading(true);
-            setStatesError(null);
-
-            try {
-                const result = await getNigerianStates(
-                    controller.signal,
-                );
-
-                if (!controller.signal.aborted) {
-                    setStates(result);
-                }
-            } catch (error) {
-                if (
-                    error instanceof Error &&
-                    error.name === "AbortError"
-                ) {
-                    return;
-                }
-
-                if (!controller.signal.aborted) {
-                    setStatesError(
-                        error instanceof Error
-                            ? error.message
-                            : "Unable to load states.",
-                    );
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setStatesLoading(false);
-                }
-            }
-        };
-
-        void loadStates();
-
-        return () => controller.abort();
-    }, [statesRetry]);
-
-    /*
-    |--------------------------------------------------------------------------
-    | LOAD LGAS
-    |--------------------------------------------------------------------------
-    */
-
-    useEffect(() => {
-        const controller = new AbortController();
-
-        const loadLgas = async () => {
-            if (!state.trim()) {
-                setLgas([]);
-                setLgasError(null);
-                setLgasLoading(false);
-                return;
-            }
-
-            setLgas([]);
-            setLgasError(null);
-            setLgasLoading(true);
-
-            try {
-                const result = await getLgasByState(
-                    state,
-                    controller.signal,
-                );
-
-                if (!controller.signal.aborted) {
-                    setLgas(result);
-                }
-            } catch (error) {
-                if (
-                    error instanceof Error &&
-                    error.name === "AbortError"
-                ) {
-                    return;
-                }
-
-                if (!controller.signal.aborted) {
-                    setLgasError(
-                        error instanceof Error
-                            ? error.message
-                            : "Unable to load LGAs.",
-                    );
-                }
-            } finally {
-                if (!controller.signal.aborted) {
-                    setLgasLoading(false);
-                }
-            }
-        };
-
-        void loadLgas();
-
-        return () => controller.abort();
-    }, [state, lgasRetry]);
 
     /*
     |--------------------------------------------------------------------------
@@ -843,8 +737,11 @@ export default function CreateListingForm() {
             | "title"
             | "description"
             | "mileage"
+            | "country"
             | "state"
             | "city"
+            | "vinChassisNumber"
+            | "registeredVehicle"
             | keyof ManualVehicleValues,
         value: string,
     ) => {
@@ -867,20 +764,15 @@ export default function CreateListingForm() {
             | "engineCapacity"
             | "horsepower"
             | "seats"
-            | "doors",
+            | "doors"
+            | "exteriorColor"
+            | "interiorColor",
         value: string,
     ) => {
         setValue(field, value, {
             shouldDirty: true,
             shouldValidate: true,
         });
-    };
-
-    const handleStateChange = (nextState: string) => {
-        setField("state", nextState);
-        setField("city", "");
-
-        setLgasError(null);
     };
 
     const handleManualVehicleChange = useCallback(
@@ -1065,16 +957,6 @@ export default function CreateListingForm() {
     | SELECT OPTIONS
     |--------------------------------------------------------------------------
     */
-
-    const stateOptions = states.map((item) => ({
-        label: item,
-        value: item,
-    }));
-
-    const lgaOptions = lgas.map((item) => ({
-        label: item,
-        value: item,
-    }));
 
     /*
     |--------------------------------------------------------------------------
@@ -1323,6 +1205,18 @@ export default function CreateListingForm() {
                                 errors.vehicleVariantId?.message
                             }
                         />
+
+                        <div className="mt-4 border-t border-slate-100 pt-4">
+                            <TextInput
+                                label="VIN / chassis number"
+                                name="vinChassisNumber"
+                                value={vinChassisNumber}
+                                onChange={(value) => setField("vinChassisNumber", value)}
+                                placeholder="Enter the vehicle identification number (optional)"
+                                disabled={isBusy}
+                            />
+                            <p className="mt-1.5 text-xs text-slate-500">Optional. You can find this on the vehicle or its documents.</p>
+                        </div>
                     </motion.section>
 
                     {/* SECTION 02: DETAILS */}
@@ -1603,6 +1497,39 @@ export default function CreateListingForm() {
                                                         error={errors.horsepower?.message}
                                                     />
 
+                                                    <TextInput
+                                                        label="Color"
+                                                        name="exteriorColor"
+                                                        value={exteriorColor}
+                                                        onChange={(value) => setSpecificationField("exteriorColor", value)}
+                                                        placeholder="e.g. Pearl white"
+                                                        disabled={isBusy}
+                                                        error={errors.exteriorColor?.message}
+                                                    />
+
+                                                    <TextInput
+                                                        label="Interior color"
+                                                        name="interiorColor"
+                                                        value={interiorColor}
+                                                        onChange={(value) => setSpecificationField("interiorColor", value)}
+                                                        placeholder="e.g. Black"
+                                                        disabled={isBusy}
+                                                        error={errors.interiorColor?.message}
+                                                    />
+
+                                                    <SelectField
+                                                        label="Registered vehicle"
+                                                        name="registeredVehicle"
+                                                        value={registeredVehicle}
+                                                        onChange={(value) => setField("registeredVehicle", value)}
+                                                        options={[
+                                                            { label: "Yes", value: "YES" },
+                                                            { label: "No", value: "NO" },
+                                                        ]}
+                                                        placeholder="Choose an option"
+                                                        disabled={isBusy}
+                                                    />
+
                                                     {/* SEATS */}
 
                                                     <SelectField
@@ -1650,6 +1577,37 @@ export default function CreateListingForm() {
                                                     />
 
                                                 </div>
+
+                                                <Controller
+                                                    name="keyFeatures"
+                                                    control={control}
+                                                    render={({ field }) => {
+                                                        const selectedFeatures = field.value ?? [];
+                                                        return (
+                                                            <fieldset className="mt-6 border-t border-slate-100 pt-5">
+                                                                <legend className="text-sm font-semibold text-slate-800">Key features <span className="font-normal text-slate-400">(Optional)</span></legend>
+                                                                <p className="mt-1 text-xs leading-5 text-slate-500">Select the features fitted to this vehicle.</p>
+                                                                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                                                                    {VEHICLE_FEATURES.map((feature) => {
+                                                                        const checked = selectedFeatures.includes(feature);
+                                                                        return (
+                                                                            <label key={feature} className={`flex min-h-10 cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2 text-xs transition-colors sm:text-sm ${checked ? "border-blue-200 bg-blue-50 text-[#075FA8]" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}>
+                                                                                <input
+                                                                                    type="checkbox"
+                                                                                    checked={checked}
+                                                                                    disabled={isBusy}
+                                                                                    onChange={(event) => field.onChange(event.target.checked ? [...selectedFeatures, feature] : selectedFeatures.filter((item) => item !== feature))}
+                                                                                    className="size-4 shrink-0 rounded border-slate-300 text-[#0877D9] focus:ring-[#1491FF]"
+                                                                                />
+                                                                                <span>{feature}</span>
+                                                                            </label>
+                                                                        );
+                                                                    })}
+                                                                </div>
+                                                            </fieldset>
+                                                        );
+                                                    }}
+                                                />
                                             </div>
                                         </motion.div>
                                     )}
@@ -1817,125 +1775,16 @@ export default function CreateListingForm() {
                             icon={<MapPin size={18} />}
                         />
 
-                        <div className="space-y-5">
-
-                            {/* COUNTRY */}
-
-                            <div>
-                                <FieldLabel htmlFor="country">
-                                    Country
-                                </FieldLabel>
-
-                                <input
-                                    id="country"
-                                    value="Nigeria"
-                                    readOnly
-                                    className={[
-                                        inputClass,
-                                        "border-slate-200 bg-slate-50 text-slate-500",
-                                    ].join(" ")}
-                                    {...register("country")}
-                                />
-                            </div>
-
-                            {/* STATE */}
-
-                            <div>
-                                <SelectField
-                                    label="State"
-                                    name="state"
-                                    value={state}
-                                    onChange={handleStateChange}
-                                    options={stateOptions}
-                                    placeholder={
-                                        statesLoading
-                                            ? "Loading states..."
-                                            : "Select state"
-                                    }
-                                    disabled={
-                                        isBusy ||
-                                        statesLoading ||
-                                        Boolean(statesError)
-                                    }
-                                    loading={statesLoading}
-                                    error={errors.state?.message}
-                                />
-
-                                {statesError && (
-                                    <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-red-50 px-3 py-2">
-                                        <span className="text-xs text-red-600">
-                                            {statesError}
-                                        </span>
-
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setStatesRetry(
-                                                    (previous) => previous + 1,
-                                                )
-                                            }
-                                            disabled={isBusy}
-                                            className="shrink-0 text-xs font-semibold text-red-600 hover:underline"
-                                        >
-                                            Retry
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-
-                            {/* LGA */}
-
-                            <div>
-                                <SelectField
-                                    label="Local Government Area"
-                                    name="city"
-                                    value={city}
-                                    onChange={(value) =>
-                                        setField("city", value)
-                                    }
-                                    options={lgaOptions}
-                                    placeholder={
-                                        !state
-                                            ? "Select a state first"
-                                            : lgasLoading
-                                                ? "Loading LGAs..."
-                                                : lgasError
-                                                    ? "Unable to load LGAs"
-                                                    : "Select LGA"
-                                    }
-                                    disabled={
-                                        isBusy ||
-                                        !state ||
-                                        lgasLoading ||
-                                        Boolean(lgasError) ||
-                                        lgas.length === 0
-                                    }
-                                    loading={lgasLoading}
-                                    error={errors.city?.message}
-                                />
-
-                                {lgasError && (
-                                    <div className="mt-2 flex items-center justify-between gap-3 rounded-lg bg-red-50 px-3 py-2">
-                                        <span className="text-xs text-red-600">
-                                            {lgasError}
-                                        </span>
-
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                setLgasRetry(
-                                                    (previous) => previous + 1,
-                                                )
-                                            }
-                                            disabled={isBusy}
-                                            className="shrink-0 text-xs font-semibold text-red-600 hover:underline"
-                                        >
-                                            Retry
-                                        </button>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+                        <ListingLocationFields
+                            values={{ country, state, city }}
+                            onChange={(field, value) => setField(field, value)}
+                            disabled={isBusy}
+                            errors={{
+                                country: errors.country?.message,
+                                state: errors.state?.message,
+                                city: errors.city?.message,
+                            }}
+                        />
                     </motion.section>
 
                     {/* DESKTOP FORM ACTIONS */}

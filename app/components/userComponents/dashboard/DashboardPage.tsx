@@ -102,7 +102,7 @@ function getDisplayName(
     const first = firstName?.trim() ?? "";
     const last = lastName?.trim() ?? "";
 
-    return [first, last].filter(Boolean).join(" ") || "KARMASS member";
+    return [first, last].filter(Boolean).join(" ") || "EMEVEND member";
 
 }
 
@@ -173,7 +173,7 @@ function DashboardHeader({ onLogout }: { onLogout: () => void }) {
                             </p>
 
                             <p className="max-w-[180px] truncate text-xs text-slate-400">
-                                {user?.email || "Your KARMASS account"}
+                                {user?.email || "Your EMEVEND account"}
                             </p>
                         </div>
                     </div>
@@ -194,7 +194,7 @@ function DashboardHeader({ onLogout }: { onLogout: () => void }) {
                 <div className="flex items-center justify-between gap-3">
                     <Link
                         href="/dashboard"
-                        aria-label="KARMASS dashboard"
+                        aria-label="EMEVEND dashboard"
                         className="flex min-w-0 items-center gap-2.5"
                     >
                         <span
@@ -589,7 +589,7 @@ function DashboardFooter() {
         <footer className="mt-10 border-t border-slate-200 pb-3 pt-5"> 
             <div className="flex flex-col items-center justify-between gap-2 text-center sm:flex-row sm:text-left"> 
                 <p className="text-[11px] text-slate-400">
-                    © <CurrentYear /> KARMASS. All rights reserved. 
+                    © <CurrentYear /> EMEVEND. All rights reserved.
                 </p>
                 <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-slate-400">
                     Discover. Connect. Drive.
@@ -654,7 +654,7 @@ function SignInPrompt() {
                 </h1>
 
                 <p className="mt-2 text-sm leading-6 text-slate-500">
-                    Sign in to access your KARMASS dashboard and manage your
+                    Sign in to access your EMEVEND dashboard and manage your
                     account.
                 </p>
 
@@ -759,7 +759,7 @@ export default function DashboardPage() {
                 isLoggingOut={isLoggingOut}
                 onCancel={() => setShowLogoutDialog(false)}
                 onConfirm={confirmLogout}
-                title="Sign out of your KARMASS account?"
+                title="Sign out of your EMEVEND account?"
                 description="You will be returned to the user sign-in page. Any unsaved work may be lost. Do you want to continue?"
             />
 

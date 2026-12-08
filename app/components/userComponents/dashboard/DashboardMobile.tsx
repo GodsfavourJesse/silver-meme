@@ -116,15 +116,14 @@ function MobileHeader({
         .toUpperCase() || "K";
 
     return (
-        <header className="flex items-center justify-between gap-3 px-5 pb-5 pt-[max(16px,env(safe-area-inset-top))]">
+        <header className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#0877D9] via-[#1491FF] to-[#56B5FF] px-5 pb-5 pt-[max(16px,env(safe-area-inset-top))] text-white shadow-sm">
             <Link
                 href="/dashboard"
-                aria-label="KARMASS dashboard"
+                aria-label="EMEVEND dashboard"
                 className="group flex min-w-0 items-center gap-3"
             >
                 <span
-                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] text-white shadow-[0_5px_14px_rgba(20,145,255,0.2)]"
-                    style={{ backgroundColor: BRAND }}
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[14px] bg-white/15 text-white shadow-[0_5px_14px_rgba(20,145,255,0.2)] ring-1 ring-white/25"
                 >
                     {isDealer ? (
                         <Building2 size={21} />
@@ -134,12 +133,12 @@ function MobileHeader({
                 </span>
 
                 <span className="min-w-0">
-                    <span className="block text-[15px] font-extrabold tracking-[0.08em] text-slate-900">
+                    <span className="block text-[15px] font-extrabold tracking-[0.08em] text-white">
                         KAR
-                        <span style={{ color: BRAND }}>MASS</span>
+                        <span className="text-white">MASS</span>
                     </span>
 
-                    <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.15em] text-slate-400">
+                    <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.15em] text-white/75">
                         {isDealer
                             ? "Your dealership space"
                             : "Your automotive space"}
@@ -151,7 +150,7 @@ function MobileHeader({
                 <Link
                     href="/dashboard/notifications"
                     aria-label="Notifications"
-                    className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition hover:border-[#B9DEFF] hover:text-[#1491FF] active:scale-95"
+                    className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white/15 text-white transition hover:bg-white/25 active:scale-95"
                 >
                     <Bell size={18} strokeWidth={1.8} />
                 </Link>
@@ -159,7 +158,7 @@ function MobileHeader({
                 <Link
                     href="/dashboard/settings"
                     aria-label="Account settings"
-                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#B9DEFF] bg-[#EAF5FF] text-[12px] font-bold text-[#0877D9] transition active:scale-95"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/30 bg-white text-[12px] font-bold text-[#0877D9] transition active:scale-95"
                 >
                     {initials}
                 </Link>
@@ -260,7 +259,7 @@ function UserMarketplaceCard() {
 
                     <p className="mt-2 max-w-[245px] text-[11px] leading-5 text-white/80">
                         Explore vehicles and connect with trusted sellers
-                        on KARMASS.
+                        on EMEVEND.
                     </p>
 
                     <Link
@@ -566,7 +565,7 @@ function UserSellCard() {
                     </h2>
 
                     <p className="mt-1 text-[11px] leading-5 text-slate-500">
-                        Become a KARMASS dealer and reach more buyers.
+                        Become a EMEVEND dealer and reach more buyers.
                     </p>
                 </div>
 
@@ -732,7 +731,7 @@ function MobileFooter() {
             <div className="mx-auto mb-3 h-px w-12 bg-slate-200" />
 
             <p className="text-[10px] font-medium tracking-wide text-slate-400">
-                © <CurrentYear /> KARMASS. All rights reserved.
+                © <CurrentYear /> EMEVEND. All rights reserved.
             </p>
 
             <p className="mt-1 text-[9px] text-slate-400">

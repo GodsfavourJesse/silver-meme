@@ -36,7 +36,7 @@ export function AuthShell({
                     </span>
 
                     <span className="text-2xl font-extrabold tracking-[-0.06em] text-[#28183c]">
-                        KARMASS
+                        EMEVEND
                     </span>
                 </Link>
 
@@ -92,7 +92,7 @@ export function AuthShell({
 
                 <div className="relative z-10 flex items-center justify-between gap-4 border-t border-[#e9dff5] pt-6 text-xs text-[#897c98]">
                     <p>
-                        © <CurrentYear /> KARMASS
+                        © <CurrentYear /> EMEVEND
                     </p>
 
                     <p>
@@ -112,13 +112,13 @@ export function AuthShell({
                     >
                         <ArrowLeft size={17} />
 
-                        <span>KARMASS</span>
+                        <span>EMEVEND</span>
                     </Link>
 
                     <p className="text-sm text-[#82758f]">
                         {isRegister
                             ? "Already have an account?"
-                            : "New to KARMASS?"}
+                            : "New to EMEVEND?"}
 
                         <Link
                             href={isRegister ? "/login" : "/register"}

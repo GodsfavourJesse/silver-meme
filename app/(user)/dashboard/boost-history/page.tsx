@@ -453,7 +453,7 @@ export default function BoostHistoryPage() {
                         <p className="mt-1 text-xs leading-5 text-slate-500">
                             A successful payment moves your boost into
                             administrative review. Your promotion only
-                            becomes active after KARMASS approves it.
+                            becomes active after EMEVEND approves it.
                         </p>
                     </div>
 

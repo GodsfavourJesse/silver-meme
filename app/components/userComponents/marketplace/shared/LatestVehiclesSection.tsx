@@ -119,11 +119,11 @@ export function LatestVehiclesSection({
                 >
                     <div>
                         <h2 className="mt-2 text-[17px] font-bold tracking-tight text-[#172337]">
-                            Latest Vehicles.
+                            Latest Listings.
                         </h2>
 
                         <p className="mt-1 text-[11px] text-[#8491A3]">
-                            Explore the newest vehicles listed by sellers.
+                            Explore the newest products listed by sellers.
                         </p>
                     </div>
 
@@ -233,14 +233,13 @@ export function LatestVehiclesSection({
                                     ? `${imageDimensions.width} / ${imageDimensions.height}`
                                     : "4 / 3";
                             const details = getDetails(vehicle);
+                            const isDealerVehicle = vehicle.category?.slug === "vehicles" && Boolean(vehicle.dealer?.companyName);
 
                             return (
                                 <article
                                     key={vehicle.listing.id}
                                     className={
-                                        mobile
-                                            ? "group min-w-0 overflow-hidden rounded-xl border border-[#E8EDF4] bg-white transition-all hover:border-[#C8E2FF] hover:shadow-lg"
-                                            : "group relative flex h-full flex-col overflow-hidden rounded-[10px] border border-slate-200/80 bg-white transition-all duration-500 hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
+                                        `${mobile ? "group min-w-0 overflow-hidden rounded-xl border bg-white transition-all hover:shadow-lg" : "group relative flex h-full flex-col overflow-hidden rounded-[10px] border bg-white transition-all duration-500 hover:-translate-y-1 hover:shadow-xl"} ${isDealerVehicle ? "border-amber-300 hover:border-amber-400" : "border-slate-200/80 hover:border-blue-200"}`
                                     }
                                 >
                                     {/* IMAGE */}
@@ -280,6 +279,7 @@ export function LatestVehiclesSection({
                                                 Verified
                                             </span>
                                         )}
+                                        {isDealerVehicle && <span className="absolute left-2 top-2 rounded-md bg-amber-400 px-2 py-1 text-[9px] font-extrabold tracking-wide text-slate-950 shadow-sm">DEALER</span>}
                                     </Link>
 
                                     {/* DETAILS */}

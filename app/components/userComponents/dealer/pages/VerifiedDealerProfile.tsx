@@ -40,7 +40,7 @@ import {
 import { CurrentYear } from "@/app/utils/current-year";
 
 // ============================================================
-// KARMASS BRAND COLORS
+// EMEVEND BRAND COLORS
 // ============================================================
 
 const BRAND = "#1491FF";
@@ -232,7 +232,7 @@ function StatCard({
                 </div>
 
                 <span className="text-[9px] font-semibold uppercase tracking-[0.13em] text-[#A0A9B5] sm:text-[10px]">
-                    KARMASS
+                    EMEVEND
                 </span>
             </div>
 
@@ -429,7 +429,7 @@ function RecentListings({
 
                 <p className="mx-auto mt-2 max-w-xs text-[11px] leading-5 text-[#7A8796]">
                     Add your first vehicle and start building your dealership
-                    presence on KARMASS.
+                    presence on EMEVEND.
                 </p>
 
                 <Link
@@ -540,7 +540,7 @@ export default function VerifiedDealerProfile({
 
                         <div className="min-w-0">
                             <p className="truncate text-sm font-extrabold tracking-tight text-[#172B40]">
-                                KARMASS
+                                EMEVEND
                             </p>
 
                             <p className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#8C9AAA]">
@@ -643,7 +643,7 @@ export default function VerifiedDealerProfile({
                                         </div>
 
                                         <p className="mt-2 text-[10px] font-medium text-white/70 sm:text-xs">
-                                            KARMASS dealer network
+                                            EMEVEND dealer network
                                         </p>
                                     </div>
                                 </div>
@@ -697,7 +697,7 @@ export default function VerifiedDealerProfile({
                                     </h2>
 
                                     <p className="mt-3 max-w-2xl text-[11px] leading-5 text-[#65788A] sm:text-sm sm:leading-6">
-                                        Your official KARMASS dealership workspace.
+                                        Your official EMEVEND dealership workspace.
                                         Manage your inventory, monitor vehicle
                                         performance, and build buyer confidence
                                         with your verified dealership identity.
@@ -769,7 +769,7 @@ export default function VerifiedDealerProfile({
                                             Trusted dealer
                                         </p>
                                         <p className="mt-0.5 text-[9px] leading-4 text-[#8C9AAA]">
-                                            Verified on KARMASS
+                                            Verified on EMEVEND
                                         </p>
                                     </div>
                                 </div>
@@ -780,7 +780,7 @@ export default function VerifiedDealerProfile({
                                     </div>
                                     <div className="min-w-0">
                                         <p className="text-[10px] font-bold text-[#243B50] sm:text-xs">
-                                            KARMASS member
+                                            EMEVEND member
                                         </p>
                                         <p className="mt-0.5 text-[9px] leading-4 text-[#8C9AAA]">
                                             Since {formatDate(profile.createdAt)}
@@ -1166,7 +1166,7 @@ export default function VerifiedDealerProfile({
                 </MotionSection>
 
                 <footer className="pb-3 pt-1 text-center text-[9px] text-[#8C9AAA] sm:pb-0 sm:text-[10px]">
-                    © <CurrentYear /> KARMASS
+                    © <CurrentYear /> EMEVEND
                     <span className="mx-1.5">·</span>
                     Built for your automotive business.
                 </footer>

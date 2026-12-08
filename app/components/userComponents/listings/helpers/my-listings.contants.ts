@@ -9,6 +9,7 @@ import type {
     ListingPagination,
     ListingStatus,
     ListingSummary,
+    ListingCategorySummary,
     SellerListingItem,
 } from "@/app/types/user/listings/listing.types";
 
@@ -22,6 +23,7 @@ export type LifecycleAction = "submit" | "restore" | "reactivate" | "sold";
 
 export interface DashboardData {
     summary: ListingSummary;
+    categorySummaries: ListingCategorySummary[];
     items: SellerListingItem[];
     pagination: ListingPagination;
 }
@@ -68,6 +70,7 @@ export const INITIAL_PAGINATION: ListingPagination = {
 
 export const INITIAL_DATA: DashboardData = {
     summary: INITIAL_SUMMARY,
+    categorySummaries: [],
     items: [],
     pagination: INITIAL_PAGINATION,
 };
@@ -77,14 +80,11 @@ export const INITIAL_DATA: DashboardData = {
 /* -------------------------------------------------------------------------- */
 
 export const STATUS_FILTERS: StatusFilter[] = [
-    { label: "All listings", value: "ALL" },
+    { label: "All", value: "ALL" },
+    { label: "Live", value: "APPROVED" },
+    { label: "Pending", value: "PENDING_REVIEW" },
     { label: "Drafts", value: "DRAFT" },
-    { label: "Pending review", value: "PENDING_REVIEW" },
-    { label: "Approved", value: "APPROVED" },
     { label: "Rejected", value: "REJECTED" },
-    { label: "Expired", value: "EXPIRED" },
-    { label: "Sold", value: "SOLD" },
-    { label: "Suspended", value: "SUSPENDED" },
 ];
 
 export const STATUS_STYLES: Record<ListingStatus, string> = {

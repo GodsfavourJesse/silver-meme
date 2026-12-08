@@ -944,7 +944,7 @@ export default function AdminBoostPlansPage() {
 
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500">
                             Manage listing promotion packages, pricing
-                            and availability across the KARMASS marketplace.
+                            and availability across the EMEVEND marketplace.
                         </p>
                     </div>
 

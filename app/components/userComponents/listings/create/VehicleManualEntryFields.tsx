@@ -63,20 +63,20 @@ export function VehicleManualEntryFields({
             type: "text",
         },
         {
-            name: "year" as const,
-            label: "Year",
-            placeholder: "e.g. 2018",
-            required: true,
-            maxLength: undefined,
-            type: "number",
-        },
-        {
             name: "generationName" as const,
             label: "Generation",
             placeholder: "e.g. XV50",
             required: false,
             maxLength: 150,
             type: "text",
+        },
+        {
+            name: "year" as const,
+            label: "Year",
+            placeholder: "e.g. 2018",
+            required: true,
+            maxLength: undefined,
+            type: "number",
         },
         {
             name: "variantName" as const,

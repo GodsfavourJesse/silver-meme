@@ -70,7 +70,7 @@ export default function MobileSubscriptionPlansView({
 
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#1491FF]">
-                                    KARMASS
+                                    EMEVEND
                                 </p>
                                 <p className="text-xs text-gray-500">
                                     Subscription plans

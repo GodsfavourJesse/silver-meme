@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import {
@@ -35,7 +36,7 @@ export function VehicleSellerCard({
         [seller.firstName, seller.lastName]
             .filter(Boolean)
             .join(" ") ||
-        "KARMASS Seller";
+        "EMEVEND Seller";
 
     const displayName =
         isDealer && dealer?.companyName
@@ -78,7 +79,7 @@ export function VehicleSellerCard({
                     </span>
                 )}
 
-                <div className="min-w-0 flex-1">
+                <Link href={`/sellers/${encodeURIComponent(seller.id)}`} className="min-w-0 flex-1 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                     <div className="flex flex-wrap items-center gap-2">
                         <h2 className="break-words text-base font-bold text-slate-950">
                             {displayName}
@@ -86,7 +87,7 @@ export function VehicleSellerCard({
 
                         {isVerifiedDealer && (
                             <span
-                                title="KARMASS dealer verification"
+                                title="EMEVEND dealer verification"
                                 className="inline-flex items-center gap-1 rounded-full bg-[#1491FF]/10 px-2 py-1 text-[10px] font-bold text-[#0876D1]"
                             >
                                 <BadgeCheck size={13} />
@@ -103,7 +104,7 @@ export function VehicleSellerCard({
                         <Clock3 size={13} />
                         Member since {formatDate(seller.createdAt)}
                     </p>
-                </div>
+                </Link>
             </div>
 
             <div className="mt-5 rounded-xl border border-[#1491FF]/10 bg-[#1491FF]/5 p-3.5">
@@ -115,7 +116,7 @@ export function VehicleSellerCard({
 
                     <p className="text-xs leading-5 text-slate-600">
                         {isVerifiedDealer
-                            ? "This dealer has completed KARMASS's dealer verification process. Always inspect the vehicle and verify its documents before making payment."
+                            ? "This dealer has completed EMEVEND's dealer verification process. Always inspect the vehicle and verify its documents before making payment."
                             : "Always verify the seller's identity, inspect the vehicle, and confirm ownership documents before making payment."}
                     </p>
                 </div>

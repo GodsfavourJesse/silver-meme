@@ -3,7 +3,7 @@ import { SavedItemsPageClient } from "@/app/components/userComponents/saved-item
 
 export const instant = false;
 export const metadata: Metadata = {
-    title: "Saved searches & favorites | KARMASS",
+    title: "Saved searches & favorites | EMEVEND",
     description: "Manage your saved car searches and favorite vehicles.",
     robots: { index: false, follow: false },
 };

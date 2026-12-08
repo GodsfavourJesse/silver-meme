@@ -13,16 +13,16 @@ export function KarmassPageLoader({
         <main
             role="status"
             aria-live="polite"
-            aria-label="KARMASS is loading"
+            aria-label="EMEVEND is loading"
             className="flex min-h-[100svh] w-full items-center justify-center bg-[#F7FAFE] px-6"
         >
             <div className="flex w-full max-w-[280px] flex-col items-center">
                 <div className="mb-7 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1491FF] text-white text-[20px] font-semibold shadow-[0_8px_24px_rgba(20,145,255,0.22)]">
-                    K.
+                    E.
                 </div>
 
                 <p className="text-[25px] font-extrabold tracking-[0.19em] text-[#10243A]">
-                    KARMASS
+                    EMEVEND
                 </p>
                 <p className="mt-2 text-center text-[13px] font-medium text-[#718198]">
                     {message}
@@ -36,7 +36,7 @@ export function KarmassPageLoader({
                 </div>
 
                 <span className="mt-3 text-[10px] font-semibold tracking-[0.2em] text-[#9AAABD]">
-                    YOUR NEXT DRIVE STARTS HERE
+                    BUY AND SELL WITH CONFIDENCE
                 </span>
             </div>
         </main>

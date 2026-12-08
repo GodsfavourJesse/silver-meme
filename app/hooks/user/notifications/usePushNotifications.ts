@@ -96,7 +96,7 @@ export function usePushNotifications() {
                 throw new Error("This browser does not support push notifications.");
             }
             if (isIOSDevice() && !isInstalledWebApp()) {
-                throw new Error("On iPhone or iPad, add KARMASS to your Home Screen, open it there, then enable push notifications.");
+                throw new Error("On iPhone or iPad, add EMEVEND to your Home Screen, open it there, then enable push notifications.");
             }
 
             const nextPermission = await Notification.requestPermission();
@@ -104,8 +104,8 @@ export function usePushNotifications() {
             if (nextPermission !== "granted") {
                 throw new Error(
                     nextPermission === "denied"
-                        ? "Notifications are blocked in your browser settings. Allow them for KARMASS, then try again."
-                        : "Allow notifications to receive KARMASS updates on this device.",
+                        ? "Notifications are blocked in your browser settings. Allow them for EMEVEND, then try again."
+                        : "Allow notifications to receive EMEVEND updates on this device.",
                 );
             }
 

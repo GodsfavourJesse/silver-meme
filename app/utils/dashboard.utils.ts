@@ -21,5 +21,5 @@ export function getDisplayName(
     const first = firstName?.trim() ?? "";
     const last = lastName?.trim() ?? "";
 
-    return [first, last].filter(Boolean).join(" ") || "KARMASS member";
+    return [first, last].filter(Boolean).join(" ") || "EMEVEND member";
 }

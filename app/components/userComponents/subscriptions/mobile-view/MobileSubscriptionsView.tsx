@@ -157,7 +157,7 @@ export default function MobileSubscriptionsView({
                 >
                     <div>
                         <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1491FF]">
-                            KARMASS
+                            EMEVEND
                         </p>
 
                         <h1 className="mt-1 text-[23px] font-bold tracking-tight text-gray-950">
@@ -223,7 +223,7 @@ export default function MobileSubscriptionsView({
                                 </p>
 
                                 <h2 className="mt-1 text-base font-bold text-gray-950">
-                                    {subscription.plan?.name ?? "KARMASS Plan"}
+                                    {subscription.plan?.name ?? "EMEVEND Plan"}
                                 </h2>
                             </div>
 
@@ -374,7 +374,7 @@ export default function MobileSubscriptionsView({
                     variants={itemVariants}
                     className="mt-7 text-center text-[10px] text-gray-400"
                 >
-                    Secure subscription management by KARMASS
+                    Secure subscription management by EMEVEND
                 </motion.p>
             </motion.div>
         </main>

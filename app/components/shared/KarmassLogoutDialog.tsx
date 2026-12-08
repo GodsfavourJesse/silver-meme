@@ -15,7 +15,7 @@ interface KarmassLogoutDialogProps {
 export function KarmassLogoutDialog({
     open,
     isLoggingOut = false,
-    title = "Sign out of KARMASS?",
+    title = "Sign out of EMEVEND?",
     description = "You will need to sign in again to access your account. Are you sure you want to continue?",
     onCancel,
     onConfirm,

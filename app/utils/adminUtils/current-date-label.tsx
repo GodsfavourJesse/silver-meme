@@ -13,5 +13,5 @@ export function CurrentDateLabel() {
         );
     }, []);
 
-    return <>{label || "KARMASS administration"}</>;
+    return <>{label || "EMEVEND administration"}</>;
 }

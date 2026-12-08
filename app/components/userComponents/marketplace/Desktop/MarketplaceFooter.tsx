@@ -7,8 +7,8 @@ const footerLinks = [
     {
         heading: "Marketplace",
         links: [
-            { label: "Browse vehicles", href: "/marketplace" },
-            { label: "Sell your car", href: "/register" },
+            { label: "Browse listings", href: "/marketplace" },
+            { label: "Sell a product", href: "/register" },
             { label: "Find dealers", href: "/dealers" },
         ],
     },
@@ -43,13 +43,13 @@ export function MarketplaceFooter() {
                             </span>
 
                             <span className="text-lg font-extrabold tracking-[0.12em] text-slate-950">
-                                KARMASS
+                                EMEVEND
                             </span>
                         </Link>
 
                         <p className="mt-4 max-w-sm text-sm leading-7 text-slate-500">
-                            Discover vehicles, connect with sellers, and find
-                            your next drive through a marketplace built for
+                            Discover products, connect with sellers, and find
+                            your next big surprise through a marketplace built for
                             Nigeria.
                         </p>
 
@@ -76,7 +76,7 @@ export function MarketplaceFooter() {
 
                             <a
                                 href="mailto:support@karmass.com"
-                                aria-label="Email KARMASS"
+                                aria-label="Email EMEVEND"
                                 className="grid size-10 place-items-center rounded-xl border border-slate-200 text-slate-600 transition hover:border-violet-300 hover:text-violet-700"
                             >
                                 <Mail size={18} />
@@ -117,11 +117,11 @@ export function MarketplaceFooter() {
 
                 <div className="mt-12 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
                     <p>
-                        © <CurrentYear /> KARMASS. All rights
+                        © <CurrentYear /> EMEVEND. All rights
                         reserved.
                     </p>
 
-                    <p>Built for better vehicle discovery in Nigeria.</p>
+                    <p>Built for better products discovery in Nigeria.</p>
                 </div>
             </div>
         </footer>

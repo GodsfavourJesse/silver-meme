@@ -132,16 +132,13 @@ function FeaturedVehicleCard({
         imageDimensions?.width && imageDimensions.height
             ? `${imageDimensions.width} / ${imageDimensions.height}`
             : "4 / 3";
+    const isDealerVehicle = vehicle.category?.slug === "vehicles" && Boolean(vehicle.dealer?.companyName);
 
     return (
         <Link
             href={`/marketplace/${vehicle.listing.id}`}
             aria-label={`View sponsored vehicle: ${title}`}
-            className={
-                mobile
-                    ? "group w-full min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:border-[#1491FF]/40 hover:shadow-lg"
-                    : "group w-[266px] min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#1491FF]/40 hover:shadow-xl hover:shadow-blue-900/[0.07]"
-            }
+            className={`${mobile ? "group w-full min-w-0 overflow-hidden rounded-2xl border bg-white shadow-sm transition duration-300 hover:shadow-lg" : "group w-[266px] min-w-0 overflow-hidden rounded-2xl border bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-900/[0.07]"} ${isDealerVehicle ? "border-amber-300 hover:border-amber-400" : "border-slate-200 hover:border-[#1491FF]/40"}`}
         >
             {/* VEHICLE IMAGE */}
 
@@ -149,6 +146,7 @@ function FeaturedVehicleCard({
                className="relative w-full overflow-hidden bg-slate-50"
                style={{ aspectRatio: imageAspectRatio }}
            >
+                {isDealerVehicle && <span className="absolute left-3 top-3 z-10 rounded-md bg-amber-400 px-2.5 py-1.5 text-[10px] font-extrabold tracking-wide text-slate-950 shadow-sm">DEALER</span>}
                 {image ? (
                     <Image
                         src={image}

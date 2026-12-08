@@ -57,7 +57,7 @@ function AuthErrorScreen({
                 </h1>
 
                 <p className="mt-3 text-sm leading-6 text-gray-600">
-                    We couldn't connect to KARMASS to verify
+                    We couldn't connect to EMEVEND to verify
                     your account. Check your internet connection
                     and try again.
                 </p>

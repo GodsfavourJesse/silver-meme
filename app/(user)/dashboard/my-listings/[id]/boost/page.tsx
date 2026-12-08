@@ -151,7 +151,7 @@ function getBoostStatusDetails(status: BoostStatus) {
             return {
                 title: "Your boost is active",
                 description:
-                    "Your vehicle is currently receiving boosted visibility on KARMASS.",
+                    "Your vehicle is currently receiving boosted visibility on EMEVEND.",
                 color: "green",
                 icon: CheckCircle2,
             };
@@ -647,7 +647,7 @@ function BoostListingContent() {
                     </h1>
 
                     <p className="mt-2 text-sm leading-6 text-slate-500">
-                        Please wait while KARMASS confirms your boost payment.
+                        Please wait while EMEVEND confirms your boost payment.
                         Do not close this page.
                     </p>
                 </div>
@@ -748,7 +748,7 @@ function BoostListingContent() {
 
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">
                             Give your vehicle more visibility and reach
-                            potential buyers on KARMASS.
+                            potential buyers on EMEVEND.
                         </p>
                     </div>
                 </div>
@@ -1257,7 +1257,7 @@ function PaymentSuccessScreen({
 
                             <p className="mt-1 text-xs leading-5 text-slate-500">
                                 Your boost will become active once the
-                                KARMASS team approves it. You can track
+                                EMEVEND team approves it. You can track
                                 its status from your listings dashboard.
                             </p>
                         </div>

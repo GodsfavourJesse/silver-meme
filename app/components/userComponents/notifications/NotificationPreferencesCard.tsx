@@ -63,7 +63,7 @@ export function NotificationPreferencesCard() {
                 <div className="mt-3 divide-y divide-slate-100">
                     <PreferenceSwitch
                         label="In-app alerts"
-                        description="Allow live updates while you use KARMASS."
+                        description="Allow live updates while you use EMEVEND."
                         checked={current.inAppEnabled}
                         disabled={busy}
                         onChange={() => void update.mutateAsync({ inAppEnabled: !current.inAppEnabled }).catch(() => undefined)}

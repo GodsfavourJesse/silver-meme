@@ -15,45 +15,11 @@ import { FeaturedVehiclesSection } from "../../marketplace/shared/FeaturedVehicl
 import { LatestVehiclesSection } from "../../marketplace/shared/LatestVehiclesSection";
 import { FloatingHomeActions } from "../FloatingHomeActions";
 import { PublicSupportWidget } from "@/app/components/userComponents/support/PublicSupportWidget";
+import { MarketplaceCategoryGrid } from "../../marketplace/MarketplaceCategoryGrid";
 
 type DesktopHomeProps = {
     homepageVehicles: ReturnType<typeof useHomepageVehicles>;
 };
-
-const categories = [
-    { label: "All cars", query: "ALL" },
-    { label: "SUV", query: "SUV" },
-    { label: "Sedan", query: "SEDAN" },
-    { label: "Electric", query: "ELECTRIC" },
-    { label: "Luxury", query: "Luxury" },
-    { label: "Pickup trucks", query: "TRUCK" },
-] as const;
-
-function getCategoryUrl(category: (typeof categories)[number]["query"]): string {
-    const params = new URLSearchParams();
-
-    switch (category) {
-        case "SUV":
-            params.set("bodyStyle", "SUV");
-            break;
-        case "SEDAN":
-            params.set("bodyStyle", "SEDAN");
-            break;
-        case "ELECTRIC":
-            params.set("fuelType", "ELECTRIC");
-            break;
-        case "Luxury":
-            params.set("sort", "price_desc");
-            break;
-        case "TRUCK":
-            params.set("q", "pickup truck");
-            break;
-        default:
-            return "/marketplace";
-    }
-
-    return `/marketplace?${params.toString()}`;
-}
 
 export function DesktopHome({
     homepageVehicles,
@@ -91,22 +57,22 @@ export function DesktopHome({
 
             <main>
                 <section className="border-b border-[#0877D9] bg-gradient-to-r from-[#0877D9] via-[#1491FF] to-[#0877D9]">
-                    <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-16 lg:py-24">
+                    <div className="mx-auto max-w-[1440px] px-6 py-14 lg:px-16 lg:py-20">
                         <div className="mx-auto max-w-4xl text-center">
                             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/85">
-                                Find your next car
+                                EMEVEND Marketplace
                             </p>
-                            <h1 className="mt-4 text-4xl font-semibold leading-tight tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">
-                                The right car starts here.
+                            <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.055em] text-white sm:text-5xl lg:text-6xl">
+                                Your next great find starts here.
                             </h1>
-                            <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-white/90">
-                                Search by make, model or location.
+                            <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-white/90 sm:text-lg">
+                                Explore vehicles, property, electronics and more from one trusted marketplace.
                             </p>
 
                             <form
                                 onSubmit={handleSubmitSearch}
                                 role="search"
-                                className="mx-auto mt-8 flex max-w-3xl items-center rounded-xl border border-slate-200 bg-white p-2 shadow-sm transition focus-within:border-white focus-within:ring-4 focus-within:ring-white/30"
+                                className="mx-auto mt-8 flex max-w-3xl items-center rounded-2xl border border-white/70 bg-white p-2 shadow-[0_18px_55px_rgba(5,48,103,0.22)] transition focus-within:ring-4 focus-within:ring-white/30"
                             >
                                 <Search
                                     aria-hidden="true"
@@ -116,37 +82,24 @@ export function DesktopHome({
                                 <input
                                     value={query}
                                     onChange={(event) => setQuery(event.target.value)}
-                                    placeholder="Try Toyota Camry, Lexus RX, Lagos..."
-                                    aria-label="Search by make, model or location"
+                            placeholder="Try iPhone, furniture, property, Lagos..."
+                            aria-label="Search products, brands or location"
                                     className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm text-slate-900 outline-none placeholder:text-slate-400"
                                 />
                                 <button
                                     type="submit"
-                                    className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#075FA8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#064F8C] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-[#075FA8] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#064F8C] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
                                 >
                                     Search
                                     <ArrowRight size={16} aria-hidden="true" />
                                 </button>
                             </form>
 
-                            <nav aria-label="Browse vehicle categories" className="mt-6">
-                                <ul className="flex flex-wrap items-center justify-center gap-2">
-                                    {categories.map((category) => (
-                                        <li key={category.query}>
-                                            <button
-                                                type="button"
-                                                onClick={() => router.push(getCategoryUrl(category.query))}
-                                                className="rounded-full border border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white transition hover:border-white hover:bg-white hover:text-[#0876D1] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
-                                            >
-                                                {category.label}
-                                            </button>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </nav>
                         </div>
                     </div>
                 </section>
+
+                <MarketplaceCategoryGrid />
 
                 <section
                     id="featured-vehicles"
@@ -177,10 +130,10 @@ export function DesktopHome({
                                     id="latest-heading"
                                     className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-slate-950"
                                 >
-                                    Latest vehicles
+                                    Latest listings
                                 </h2>
                                 <p className="mt-2 text-sm leading-6 text-slate-600">
-                                    Browse the newest listings on KARMASS.
+                                    Browse the newest listings on EMEVEND.
                                 </p>
                             </div>
                             <Link

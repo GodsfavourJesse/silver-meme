@@ -1,613 +1,116 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
     AlertCircle,
-    ArrowLeft,
     ArrowRight,
     BadgeCheck,
     Building2,
-    CarFront,
     ChevronLeft,
     ChevronRight,
-    LoaderCircle,
     Search,
-    ShieldCheck,
-    Users,
-    X,
+    Store,
+    UserRound,
 } from "lucide-react";
-
 import { usePublicDealers } from "@/app/hooks/user/dealer/useDealer";
+import type { PublicDealerDirectoryItem } from "@/app/types/user/dealer/dealer.types";
 
-const BRAND_COLOR = "#1491FF";
 const PAGE_SIZE = 12;
 
-/* =========================================================
-   DEALER CARD SKELETON
-========================================================= */
+function SellerCard({ seller }: { seller: PublicDealerDirectoryItem }) {
+    const name = seller.displayName || seller.companyName || "Marketplace seller";
+    const isDealer = seller.accountType === "DEALER";
+    const href = seller.verified
+        ? `/dealers/${encodeURIComponent(seller.userId)}`
+        : `/sellers/${encodeURIComponent(seller.userId)}`;
 
-function DealerCardSkeleton() {
     return (
-        <div className="animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <div className="h-36 bg-slate-100" />
-
-            <div className="px-4 pb-5 sm:px-5">
-                <div className="-mt-8 mb-4 flex items-end justify-between gap-3">
-                    <div className="h-[72px] w-[72px] shrink-0 rounded-2xl border-4 border-white bg-slate-200 shadow-sm" />
-
-                    <div className="mb-2 h-4 w-24 rounded-full bg-slate-100" />
-                </div>
-
-                <div className="mb-2 h-5 w-3/4 rounded bg-slate-200" />
-
-                <div className="mt-3 h-3 w-1/2 rounded bg-slate-100" />
-
-                <div className="mt-4 h-4 w-2/3 rounded bg-slate-100" />
-
-                <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-                    <div className="h-8 w-28 rounded-lg bg-slate-100" />
-                    <div className="h-9 w-28 rounded-xl bg-slate-200" />
-                </div>
+        <Link
+            href={href}
+            className="group relative isolate block overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2"
+            aria-label={`View ${name}'s profile and ${seller.listingCount} listings`}
+        >
+            <div className="relative h-14 overflow-hidden bg-gradient-to-r from-blue-100 via-sky-50 to-slate-100">
+                {seller.coverPhotoUrl && <Image src={seller.coverPhotoUrl} alt="" fill unoptimized sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />}
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950/10 to-transparent" />
             </div>
-        </div>
+            <div className="flex items-center gap-3 px-3.5 pb-3.5 pt-0 sm:px-4 sm:pb-4">
+                <div className="relative -mt-7 grid size-12 shrink-0 place-items-center overflow-hidden rounded-2xl border-[3px] border-white bg-blue-50 text-blue-600 shadow-sm">
+                    {seller.profilePictureUrl ? (
+                        <Image src={seller.profilePictureUrl} alt="" fill unoptimized sizes="48px" className="object-cover" />
+                    ) : isDealer ? <Building2 size={20} /> : <UserRound size={20} />}
+                </div>
+                <div className="min-w-0 flex-1 pt-2.5">
+                    <div className="flex min-w-0 items-center gap-1.5">
+                        <h2 className="truncate text-sm font-bold text-slate-900 group-hover:text-blue-700">{name}</h2>
+                        {seller.verified && <BadgeCheck aria-label="Verified dealer" size={15} className="shrink-0 fill-blue-600 text-blue-600" />}
+                    </div>
+                    <p className="mt-0.5 truncate text-[11px] text-slate-500">{isDealer ? "Dealer" : "Seller"} · {seller.listingCount} {seller.listingCount === 1 ? "listing" : "listings"}</p>
+                </div>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-slate-50 text-slate-400 transition group-hover:bg-blue-50 group-hover:text-blue-600"><ArrowRight size={16} /></span>
+            </div>
+        </Link>
     );
 }
 
-/* =========================================================
-   EMPTY DEALERS STATE
-========================================================= */
-
-function EmptyDealers({
-    searching,
-    onClear,
-}: {
-    searching: boolean;
-    onClear: () => void;
-}) {
-    return (
-        <div className="col-span-full flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-16 text-center">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50">
-                <Building2
-                    size={28}
-                    style={{ color: BRAND_COLOR }}
-                />
-            </div>
-
-            <h3 className="text-base font-bold text-slate-900">
-                {searching
-                    ? "No dealers found"
-                    : "No verified dealers yet"}
-            </h3>
-
-            <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                {searching
-                    ? "We couldn't find any verified dealers matching your search. Try another company name or keyword."
-                    : "Verified dealers will appear here once they are approved to join the KARMASS marketplace."}
-            </p>
-
-            {searching && (
-                <button
-                    type="button"
-                    onClick={onClear}
-                    className="mt-5 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
-                    style={{ backgroundColor: BRAND_COLOR }}
-                >
-                    Clear search
-                </button>
-            )}
-        </div>
-    );
+function SellerSkeleton() {
+    return <div className="animate-pulse overflow-hidden rounded-2xl border border-slate-200 bg-white"><div className="h-14 bg-slate-100" /><div className="flex items-center gap-3 p-3.5"><div className="size-12 rounded-2xl bg-slate-200" /><div className="flex-1 space-y-2"><div className="h-3 w-2/3 rounded bg-slate-200" /><div className="h-2.5 w-1/2 rounded bg-slate-100" /></div></div></div>;
 }
-
-/* =========================================================
-   DEALER CARD
-========================================================= */
-
-function DealerCard({
-    dealer,
-}: {
-    dealer: {
-        id: string;
-        companyName: string;
-        bio?: string | null;
-        coverPhotoUrl?: string | null;
-        profilePictureUrl?: string | null;
-    };
-}) {
-    const bio = dealer.bio?.trim() ?? "";
-
-    const shortBio =
-        bio.length > 70
-            ? `${bio.slice(0, 70)}...`
-            : bio;
-
-    return (
-        <article className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg hover:shadow-slate-200/70">
-            {/* Cover Photo */}
-            <div className="relative h-36 overflow-hidden bg-gradient-to-br from-slate-100 to-blue-50">
-                {dealer.coverPhotoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                        src={dealer.coverPhotoUrl}
-                        alt={`${dealer.companyName} cover`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                ) : (
-                    <div className="flex h-full items-center justify-center">
-                        <CarFront
-                            size={42}
-                            strokeWidth={1.2}
-                            className="text-blue-200 transition-transform duration-500 group-hover:scale-105"
-                        />
-                    </div>
-                )}
-
-                {/* Subtle Cover Overlay */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent" />
-
-                {/* Verified Badge */}
-                <div className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/80 bg-white/95 px-2.5 py-1.5 text-[10px] font-semibold text-emerald-700 shadow-sm">
-                    <BadgeCheck
-                        size={13}
-                        className="shrink-0"
-                    />
-                    Verified
-                </div>
-            </div>
-
-            {/* Dealer Information */}
-            <div className="px-4 pb-4 sm:px-5 sm:pb-5">
-                {/* Floating Profile Picture */}
-                <div className="-mt-8 mb-3 flex items-end justify-between gap-3">
-                    <div className="relative shrink-0">
-                        <div className="flex h-[72px] w-[72px] items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-blue-50 shadow-md transition-transform duration-300 group-hover:-translate-y-0.5">
-                            {dealer.profilePictureUrl ? (
-                                // eslint-disable-next-line @next/next/no-img-element
-                                <img
-                                    src={dealer.profilePictureUrl}
-                                    alt={`${dealer.companyName} logo`}
-                                    loading="lazy"
-                                    className="h-full w-full object-cover"
-                                />
-                            ) : (
-                                <Building2
-                                    size={29}
-                                    strokeWidth={1.5}
-                                    style={{ color: BRAND_COLOR }}
-                                />
-                            )}
-                        </div>
-
-                        {/* Small Verification Indicator */}
-                        <span
-                            aria-label="Verified dealer"
-                            title="Verified dealer"
-                            className="absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-white bg-emerald-500 text-white"
-                        >
-                            <BadgeCheck
-                                size={12}
-                                strokeWidth={2.5}
-                            />
-                        </span>
-                    </div>
-
-                    {/* Dealer Trust Label */}
-                    <div className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-700">
-                        <ShieldCheck
-                            size={13}
-                            className="shrink-0"
-                        />
-                        KARMASS verified
-                    </div>
-                </div>
-
-                {/* Company Name */}
-                <h3
-                    title={dealer.companyName}
-                    className="truncate text-base font-bold tracking-tight text-slate-900 transition-colors duration-200 group-hover:text-blue-700"
-                >
-                    {dealer.companyName}
-                </h3>
-
-                {/* Dealer Category */}
-                <div className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
-                    <Building2
-                        size={13}
-                        className="shrink-0 text-slate-400"
-                    />
-
-                    <span>Automotive dealer</span>
-                </div>
-
-                {/* Short Bio */}
-                <p
-                    title={bio || undefined}
-                    className="mt-3 min-h-5 text-sm leading-5 text-slate-500"
-                >
-                    {shortBio ||
-                        "Explore this dealer's profile to learn more about their business and available vehicles."}
-                </p>
-
-                {/* Footer */}
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
-                    <div className="flex min-w-0 items-center gap-2 text-xs text-slate-500">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-50 transition-colors duration-200 group-hover:bg-blue-50">
-                            <Users
-                                size={15}
-                                className="text-slate-500 transition-colors group-hover:text-blue-600"
-                            />
-                        </span>
-
-                        <span className="truncate font-medium">
-                            KARMASS dealer
-                        </span>
-                    </div>
-
-                    <Link
-                        href={`/dealers/${encodeURIComponent(dealer.id)}`}
-                        aria-label={`View ${dealer.companyName} profile`}
-                        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
-                        style={{
-                            backgroundColor: BRAND_COLOR,
-                        }}
-                    >
-                        View profile
-
-                        <ArrowRight
-                            size={14}
-                            className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        />
-                    </Link>
-                </div>
-            </div>
-        </article>
-    );
-}
-
-/* =========================================================
-   DEALERS PAGE
-========================================================= */
 
 export default function DealersPage() {
     const [searchInput, setSearchInput] = useState("");
     const [debouncedSearch, setDebouncedSearch] = useState("");
     const [page, setPage] = useState(1);
 
-    /* Debounce Search */
     useEffect(() => {
         const timer = window.setTimeout(() => {
             setDebouncedSearch(searchInput.trim());
             setPage(1);
-        }, 350);
-
+        }, 300);
         return () => window.clearTimeout(timer);
     }, [searchInput]);
 
-    /* Fetch Dealers */
-    const {
-        data: response,
-        isPending,
-        isError,
-        error,
-        refetch,
-        isFetching,
-    } = usePublicDealers({
-        search: debouncedSearch,
-        page,
-        limit: PAGE_SIZE,
-    });
-
-    const result = response?.data;
-    const dealers = result?.items ?? [];
-    const pagination = result?.pagination;
-
-    const total = pagination?.total ?? 0;
+    const query = usePublicDealers({ search: debouncedSearch, page, limit: PAGE_SIZE });
+    const sellers = query.data?.data.items ?? [];
+    const pagination = query.data?.data.pagination;
     const totalPages = pagination?.totalPages ?? 0;
 
-    const showInitialLoading = isPending && !response;
-
-    const showSearchLoading =
-        isFetching &&
-        searchInput.trim() !== debouncedSearch;
-
-    /* Clear Search */
-    function clearSearch() {
-        setSearchInput("");
-        setDebouncedSearch("");
-        setPage(1);
-    }
-
     return (
-        <main className="min-h-screen bg-slate-50 pb-28 md:pb-10">
-            {/* =====================================================
-                HERO
-            ===================================================== */}
-            <section
-                className="relative overflow-hidden"
-                style={{
-                    background:
-                        "linear-gradient(135deg, #071A33 0%, #0B2C50 55%, #124C82 100%)",
-                }}
-            >
-                {/* Background Accent */}
-                <div
-                    className="pointer-events-none absolute -right-20 -top-28 h-72 w-72 rounded-full opacity-20 blur-3xl"
-                    style={{ backgroundColor: BRAND_COLOR }}
-                />
-
-                <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8">
-                    {/* Back Link */}
-                    <Link
-                        href="/"
-                        className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-slate-300 transition-colors hover:text-white"
-                    >
-                        <ArrowLeft size={16} />
-                        Back to home
-                    </Link>
-
-                    {/* Hero Heading */}
-                    <div className="max-w-2xl">
-                        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-blue-100">
-                            <ShieldCheck
-                                size={14}
-                                style={{ color: "#60B7FF" }}
-                            />
-
-                            Trusted automotive dealers
-                        </div>
-
-                        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
-                            Discover verified{" "}
-                            <span style={{ color: "#60B7FF" }}>
-                                car dealers.
-                            </span>
-                        </h1>
-
-                        <p className="mt-4 max-w-xl text-sm leading-7 text-slate-300 sm:text-base">
-                            Connect with verified dealers on KARMASS,
-                            explore their available vehicles, and find
-                            the right car for you.
-                        </p>
+        <main className="min-h-screen bg-[#F5F8FC] pb-24">
+            <header className="bg-gradient-to-r from-[#0759A8] via-[#0877D9] to-[#1491FF] text-white">
+                <div className="mx-auto max-w-6xl px-4 pb-5 pt-[max(18px,env(safe-area-inset-top))] sm:px-6 sm:pb-8 sm:pt-8">
+                    <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-xs font-medium text-white/75 transition hover:text-white"><ChevronLeft size={15} /> Home</Link>
+                    <div className="flex items-end justify-between gap-4">
+                        <div className="min-w-0"><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/70">EMEVEND community</p><h1 className="mt-1 text-xl font-bold tracking-tight sm:text-3xl">Sellers & dealers</h1><p className="mt-1 text-xs text-white/80 sm:text-sm">Find people with active listings across the marketplace.</p></div>
+                        <span className="hidden size-12 shrink-0 place-items-center rounded-2xl bg-white/15 sm:grid"><Store size={23} /></span>
                     </div>
-
-                    {/* Search */}
-                    <div className="mt-8 max-w-2xl">
-                        <label
-                            htmlFor="dealer-search"
-                            className="sr-only"
-                        >
-                            Search verified dealers
-                        </label>
-
-                        <div className="flex items-center gap-2 rounded-2xl border border-white/15 bg-white p-2 shadow-xl shadow-black/10 sm:gap-3">
-                            <Search
-                                size={21}
-                                className="ml-2 shrink-0 text-slate-400"
-                            />
-
-                            <input
-                                id="dealer-search"
-                                type="search"
-                                value={searchInput}
-                                onChange={(event) =>
-                                    setSearchInput(event.target.value)
-                                }
-                                placeholder="Search dealer or company name..."
-                                className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400"
-                            />
-
-                            {searchInput && (
-                                <button
-                                    type="button"
-                                    onClick={clearSearch}
-                                    aria-label="Clear search"
-                                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100"
-                                >
-                                    <X size={17} />
-                                </button>
-                            )}
-
-                            <div
-                                className="hidden items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-white sm:flex"
-                                style={{
-                                    backgroundColor: BRAND_COLOR,
-                                }}
-                            >
-                                <Search size={16} />
-                                Search
-                            </div>
-                        </div>
-
-                        <p className="mt-3 text-xs text-slate-400">
-                            Only KARMASS-verified dealers are displayed.
-                        </p>
-                    </div>
+                    <label className="mt-4 flex h-11 items-center gap-2.5 rounded-xl border border-white/30 bg-white px-3.5 text-slate-500 shadow-lg shadow-blue-950/10 focus-within:ring-2 focus-within:ring-white/70 sm:mt-6 sm:max-w-xl">
+                        <Search size={17} className="shrink-0" />
+                        <input value={searchInput} onChange={(event) => setSearchInput(event.target.value)} placeholder="Search sellers or dealers" className="min-w-0 flex-1 bg-transparent text-sm text-slate-900 outline-none placeholder:text-slate-400" />
+                        {searchInput && <button type="button" onClick={() => setSearchInput("")} aria-label="Clear search" className="text-slate-400 hover:text-slate-700">×</button>}
+                    </label>
                 </div>
-            </section>
+            </header>
 
-            {/* =====================================================
-                DEALER DIRECTORY
-            ===================================================== */}
-            <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-                {/* Directory Header */}
-                <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-                    <div>
-                        <p
-                            className="text-xs font-bold uppercase tracking-[0.18em]"
-                            style={{ color: BRAND_COLOR }}
-                        >
-                            Dealer directory
-                        </p>
-
-                        <h2 className="mt-2 text-xl font-extrabold text-slate-900 sm:text-2xl">
-                            {debouncedSearch
-                                ? "Search results"
-                                : "Meet our dealers"}
-                        </h2>
-
-                        <p className="mt-1 text-sm text-slate-500">
-                            {showInitialLoading
-                                ? "Finding verified dealers..."
-                                : `${total.toLocaleString()} verified ${
-                                      total === 1 ? "dealer" : "dealers"
-                                  }${debouncedSearch ? " found" : ""}`}
-                        </p>
-                    </div>
-
-                    {isFetching && !showInitialLoading && (
-                        <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
-                            <LoaderCircle
-                                size={15}
-                                className="animate-spin"
-                            />
-                            Updating...
-                        </div>
-                    )}
+            <section className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-8">
+                <div className="mb-3 flex items-center justify-between gap-3">
+                    <div><h2 className="text-sm font-bold text-slate-900 sm:text-base">Marketplace people</h2><p className="mt-0.5 text-[11px] text-slate-500">{query.isPending ? "Loading sellers…" : `${(pagination?.total ?? 0).toLocaleString()} sellers with active listings`}</p></div>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200"><UserRound size={12} /> Sellers</span>
                 </div>
 
-                {/* Error State */}
-                {isError && !response ? (
-                    <div className="flex flex-col items-center rounded-2xl border border-red-100 bg-white px-5 py-14 text-center">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50">
-                            <AlertCircle
-                                size={26}
-                                className="text-red-500"
-                            />
-                        </div>
-
-                        <h3 className="mt-4 font-bold text-slate-900">
-                            Unable to load dealers
-                        </h3>
-
-                        <p className="mt-2 max-w-sm text-sm leading-6 text-slate-500">
-                            {error instanceof Error
-                                ? error.message
-                                : "Something went wrong while loading the dealer directory."}
-                        </p>
-
-                        <button
-                            type="button"
-                            onClick={() => void refetch()}
-                            className="mt-5 rounded-xl px-5 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-blue-100"
-                            style={{
-                                backgroundColor: BRAND_COLOR,
-                            }}
-                        >
-                            Try again
-                        </button>
-                    </div>
+                {query.isError && !query.data ? (
+                    <div className="rounded-2xl border border-rose-200 bg-white p-6 text-center"><AlertCircle className="mx-auto text-rose-500" size={23} /><p className="mt-2 text-sm font-semibold text-slate-900">We couldn’t load sellers</p><button onClick={() => void query.refetch()} className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white">Try again</button></div>
+                ) : query.isPending ? (
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">{Array.from({ length: 6 }, (_, i) => <SellerSkeleton key={i} />)}</div>
+                ) : sellers.length ? (
+                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">{sellers.map((seller) => <SellerCard key={seller.userId} seller={seller} />)}</div>
                 ) : (
-                    <>
-                        {/* Dealer Grid */}
-                        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                            {showInitialLoading
-                                ? Array.from({ length: 6 }).map(
-                                      (_, index) => (
-                                          <DealerCardSkeleton
-                                              key={index}
-                                          />
-                                      ),
-                                  )
-                                : dealers.map((dealer) => (
-                                      <DealerCard
-                                          key={dealer.id}
-                                          dealer={dealer}
-                                      />
-                                  ))}
-                        </div>
-
-                        {/* Empty State */}
-                        {!showInitialLoading &&
-                            dealers.length === 0 &&
-                            !isError && (
-                                <EmptyDealers
-                                    searching={Boolean(debouncedSearch)}
-                                    onClear={clearSearch}
-                                />
-                            )}
-
-                        {/* Pagination */}
-                        {!showInitialLoading &&
-                            dealers.length > 0 &&
-                            totalPages > 1 && (
-                                <div className="mt-8 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:flex-row sm:items-center sm:justify-between">
-                                    <p className="text-center text-xs text-slate-500 sm:text-left">
-                                        Page{" "}
-                                        <span className="font-bold text-slate-900">
-                                            {page}
-                                        </span>{" "}
-                                        of{" "}
-                                        <span className="font-bold text-slate-900">
-                                            {totalPages}
-                                        </span>
-                                    </p>
-
-                                    <div className="flex items-center justify-center gap-2">
-                                        <button
-                                            type="button"
-                                            disabled={
-                                                page <= 1 || isFetching
-                                            }
-                                            onClick={() =>
-                                                setPage((current) =>
-                                                    Math.max(
-                                                        1,
-                                                        current - 1,
-                                                    ),
-                                                )
-                                            }
-                                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
-                                        >
-                                            <ChevronLeft size={17} />
-
-                                            <span className="hidden sm:inline">
-                                                Previous
-                                            </span>
-                                        </button>
-
-                                        <span className="min-w-10 text-center text-sm font-semibold text-slate-700">
-                                            {page}
-                                        </span>
-
-                                        <button
-                                            type="button"
-                                            disabled={
-                                                page >= totalPages ||
-                                                isFetching
-                                            }
-                                            onClick={() =>
-                                                setPage((current) =>
-                                                    Math.min(
-                                                        totalPages,
-                                                        current + 1,
-                                                    ),
-                                                )
-                                            }
-                                            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
-                                            style={{
-                                                backgroundColor: BRAND_COLOR,
-                                            }}
-                                        >
-                                            <span className="hidden sm:inline">
-                                                Next
-                                            </span>
-
-                                            <ChevronRight size={17} />
-                                        </button>
-                                    </div>
-                                </div>
-                            )}
-
-                        {/* Search Loading */}
-                        {showSearchLoading && (
-                            <p className="mt-4 text-center text-xs text-slate-400">
-                                Searching the dealer directory...
-                            </p>
-                        )}
-                    </>
+                    <div className="rounded-2xl border border-slate-200 bg-white px-5 py-12 text-center"><Store className="mx-auto text-slate-300" size={26} /><p className="mt-2 text-sm font-semibold text-slate-900">No sellers found</p><p className="mt-1 text-xs text-slate-500">Try a different name or check back soon.</p></div>
                 )}
+
+                {sellers.length > 0 && totalPages > 1 && <nav aria-label="Seller pages" className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 bg-white p-2.5"><p className="pl-2 text-xs text-slate-500">Page {page} of {totalPages}</p><div className="flex gap-2"><button type="button" disabled={page <= 1 || query.isFetching} onClick={() => setPage((current) => Math.max(1, current - 1))} aria-label="Previous page" className="grid size-9 place-items-center rounded-lg border border-slate-200 text-slate-600 disabled:opacity-40"><ChevronLeft size={17} /></button><button type="button" disabled={page >= totalPages || query.isFetching} onClick={() => setPage((current) => Math.min(totalPages, current + 1))} aria-label="Next page" className="grid size-9 place-items-center rounded-lg bg-blue-600 text-white disabled:opacity-40"><ChevronRight size={17} /></button></div></nav>}
             </section>
         </main>
     );

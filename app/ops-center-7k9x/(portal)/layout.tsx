@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
 export const metadata: Metadata = {
-    title: "Administration | KARMASS",
+    title: "Administration | EMEVEND",
     robots: {
         index: false,
         follow: false,

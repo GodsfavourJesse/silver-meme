@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -18,6 +18,9 @@ import {
     ExternalLink,
     Eye,
     FilePlus2,
+    History,
+    LayoutGrid,
+    List,
     LoaderCircle,
     MapPin,
     MoreHorizontal,
@@ -28,14 +31,7 @@ import {
     Search,
     Trash2,
     X,
-    History,
 } from "lucide-react";
-
-import {
-    deleteSellerListing,
-    getSellerListings,
-    performSellerListingAction,
-} from "@/app/services/user/listings/listing.service";
 
 import type {
     ListingStatus,
@@ -44,13 +40,9 @@ import type {
 
 import {
     DEFAULT_STATUS_ICON,
-    INITIAL_DATA,
-    PAGE_SIZE,
-    POLL_INTERVAL_MS,
     STATUS_FILTERS,
     STATUS_ICONS,
     STATUS_STYLES,
-    type DashboardData,
     type DashboardFilter,
     type LifecycleAction,
 } from "../helpers/my-listings.contants";
@@ -64,17 +56,17 @@ import {
     formatDate,
     formatPrice,
     formatStatus,
-    getEmptyStateCopy,
-    getErrorMessage,
     getListingLocation,
-    getStatusCount,
     getSummaryCards,
     getVehicleName,
-    hasPendingImageAnalysis,
-    matchesSearch,
 } from "../helpers/my-listings.helpers";
+import { useSharedMyListingsDashboard } from "../context/my-listings-dashboard-provider";
+import { CategoryFilterPicker } from "./CategoryFilterPicker";
 
-// Routes
+/* -------------------------------------------------------------------------- */
+/* Routes                                                                     */
+/* -------------------------------------------------------------------------- */
+
 const getEditHref = (listingId: string) =>
     `/dashboard/my-listings/${encodeURIComponent(listingId)}/edit`;
 
@@ -82,60 +74,87 @@ const getBoostHref = (listingId: string) =>
     `/dashboard/my-listings/${encodeURIComponent(listingId)}/boost`;
 
 const getPublicHref = (listingId: string) =>
-    `/vehicles/${encodeURIComponent(listingId)}`;
+    `/marketplace/${encodeURIComponent(listingId)}`;
 
-// Brand and shared styles
-const BRAND = "#1491FF";
+/* -------------------------------------------------------------------------- */
+/* Design tokens                                                              */
+/* -------------------------------------------------------------------------- */
 
-const BUTTON_BASE =
-    "inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
+/** Highest layer on the page: dialogs and toasts always sit above everything. */
+const Z_MODAL = "z-[100000]";
+const Z_TOAST = "z-[100010]";
 
-const PRIMARY_BUTTON =
-    `${BUTTON_BASE} bg-[#1491FF] text-white shadow-sm shadow-blue-600/15 hover:bg-[#0877D9] active:bg-[#0065C9]`;
+const SPRING = { type: "spring" as const, stiffness: 420, damping: 34 };
 
-const SECONDARY_BUTTON =
-    `${BUTTON_BASE} border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 active:bg-zinc-100`;
+/** Large frosted panels (header, toolbar). */
+const GLASS_PANEL =
+    "border border-white/70 bg-white/60 backdrop-blur-2xl shadow-[0_24px_60px_-34px_rgba(15,45,80,0.4),inset_0_1px_0_rgba(255,255,255,0.9)]";
+
+/** Frosted surfaces for cards, rows and stat tiles. */
+const GLASS_CARD =
+    "border border-white/70 bg-white/65 backdrop-blur-xl shadow-[0_14px_36px_-20px_rgba(20,100,200,0.32),inset_0_1px_0_rgba(255,255,255,0.85)]";
+
+const FOCUS =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2 focus-visible:ring-offset-transparent";
+
+const CHIP_FOCUS =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1491FF]";
+
+const BUTTON_BASE = `inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS}`;
+
+const PRIMARY_BUTTON = `${BUTTON_BASE} bg-gradient-to-b from-[#2A9DFF] to-[#1491FF] text-white shadow-[0_10px_24px_-10px_rgba(20,145,255,0.85),inset_0_1px_0_rgba(255,255,255,0.35)] hover:from-[#1491FF] hover:to-[#0877D9] active:scale-[0.98]`;
+
+const SECONDARY_BUTTON = `${BUTTON_BASE} border border-white/80 bg-white/70 text-zinc-700 shadow-sm backdrop-blur-md hover:bg-white hover:text-zinc-900 active:scale-[0.98]`;
+
+const ICON_BUTTON = `inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/80 bg-white/70 px-3 text-sm font-medium text-zinc-600 shadow-sm backdrop-blur-md transition-all duration-200 hover:bg-white hover:text-[#0877D9] active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 ${FOCUS}`;
 
 const MENU_ITEM =
-    "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-zinc-700 transition-colors hover:bg-zinc-50 focus-visible:bg-blue-50 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40";
+    "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm text-zinc-700 transition-colors hover:bg-[#EAF5FF]/70 hover:text-zinc-900 focus-visible:bg-[#EAF5FF] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40";
 
-const BLUE_FOCUS =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1491FF] focus-visible:ring-offset-2";
+/** Shared column template so the list header lines up with each row. */
+const LIST_COLUMNS =
+    "grid-cols-[minmax(0,1fr)_9rem_9.5rem_8rem_8.5rem]";
 
-//  Animation
 const menuVariants = {
-    hidden: {
-        opacity: 0,
-        y: -5,
-        scale: 0.98,
-    },
+    hidden: { opacity: 0, y: -6, scale: 0.97 },
     visible: {
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: {
-            duration: 0.15,
-            ease: "easeOut" as const,
-        },
+        transition: { duration: 0.16, ease: "easeOut" as const },
     },
     exit: {
         opacity: 0,
         y: -4,
         scale: 0.98,
-        transition: {
-            duration: 0.1,
-        },
+        transition: { duration: 0.1 },
     },
 };
 
-// Small components
-function StatusIcon({ status }: { status: ListingStatus }) {
+type ViewMode = "grid" | "list";
+
+/* -------------------------------------------------------------------------- */
+/* Ambient backdrop                                                           */
+/* -------------------------------------------------------------------------- */
+
+/* -------------------------------------------------------------------------- */
+/* Small pieces                                                               */
+/* -------------------------------------------------------------------------- */
+
+function StatusChip({ status }: { status: ListingStatus }) {
     const Icon = STATUS_ICONS[status] ?? DEFAULT_STATUS_ICON;
 
-    return <Icon size={12} strokeWidth={2.3} />;
+    return (
+        <span
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-xs font-semibold backdrop-blur-md ${STATUS_STYLES[status]}`}
+        >
+            <Icon size={12} strokeWidth={2.3} />
+            {formatStatus(status)}
+        </span>
+    );
 }
 
-function FeedbackBanner({
+function Toast({
     type,
     message,
     onDismiss,
@@ -147,111 +166,202 @@ function FeedbackBanner({
     const isError = type === "error";
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: -5 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -5 }}
-            role={isError ? "alert" : "status"}
-            className={`flex items-start gap-3 rounded-xl border px-4 py-3.5 text-sm ${
-                isError
-                    ? "border-red-200 bg-red-50/80 text-red-800"
-                    : "border-emerald-200 bg-emerald-50/80 text-emerald-800"
-            }`}
+        <div
+            className={`pointer-events-none fixed inset-x-0 top-6 flex justify-center px-4 ${Z_TOAST}`}
         >
-            <span className="mt-0.5 shrink-0">
-                {isError ? (
-                    <AlertCircle size={17} />
-                ) : (
-                    <CheckCircle2 size={17} />
-                )}
-            </span>
-
-            <p className="flex-1 leading-6">{message}</p>
-
-            <button
-                type="button"
-                onClick={onDismiss}
-                aria-label="Dismiss message"
-                className="shrink-0 rounded-md p-1 opacity-60 transition hover:bg-black/5 hover:opacity-100 focus-visible:outline-none"
+            <motion.div
+                initial={{ opacity: 0, y: -18, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                transition={SPRING}
+                role={isError ? "alert" : "status"}
+                className={`pointer-events-auto flex w-full max-w-lg items-start gap-3 rounded-2xl border px-4 py-3.5 text-sm shadow-2xl backdrop-blur-2xl ${
+                    isError
+                        ? "border-rose-200/80 bg-rose-50/85 text-rose-800 shadow-rose-900/10"
+                        : "border-emerald-200/80 bg-emerald-50/85 text-emerald-800 shadow-emerald-900/10"
+                }`}
             >
-                <X size={15} />
-            </button>
-        </motion.div>
+                <span
+                    className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full ${
+                        isError ? "bg-rose-100" : "bg-emerald-100"
+                    }`}
+                >
+                    {isError ? (
+                        <AlertCircle size={16} />
+                    ) : (
+                        <CheckCircle2 size={16} />
+                    )}
+                </span>
+
+                <p className="flex-1 py-1 font-medium leading-5">{message}</p>
+
+                <button
+                    type="button"
+                    onClick={onDismiss}
+                    aria-label="Dismiss message"
+                    className="shrink-0 rounded-lg p-1.5 opacity-60 transition hover:bg-black/5 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current"
+                >
+                    <X size={15} />
+                </button>
+            </motion.div>
+        </div>
     );
 }
 
-// Summary cards                                     
+function FilterChip({
+    selected,
+    onClick,
+    label,
+    count,
+    layoutId,
+    variant,
+}: {
+    selected: boolean;
+    onClick: () => void;
+    label: string;
+    count: number;
+    layoutId: string;
+    variant: "solid" | "soft";
+}) {
+    const reduced = useReducedMotion();
+    const solid = variant === "solid";
+
+    return (
+        <button
+            type="button"
+            role="tab"
+            aria-selected={selected}
+            onClick={onClick}
+            className={`relative inline-flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors duration-200 ${CHIP_FOCUS} ${
+                selected
+                    ? solid
+                        ? "text-white"
+                        : "text-[#0877D9]"
+                    : "text-zinc-600 hover:text-zinc-900"
+            }`}
+        >
+            {selected && (
+                <motion.span
+                    layoutId={layoutId}
+                    transition={reduced ? { duration: 0 } : SPRING}
+                    className={`absolute inset-0 rounded-full ${
+                        solid
+                            ? "bg-gradient-to-b from-[#2A9DFF] to-[#1491FF] shadow-[0_8px_20px_-8px_rgba(20,145,255,0.85)]"
+                            : "bg-white shadow-[0_6px_16px_-8px_rgba(20,100,200,0.4)] ring-1 ring-[#1491FF]/25"
+                    }`}
+                />
+            )}
+
+            <span className="relative">{label}</span>
+
+            <span
+                className={`relative rounded-full px-1.5 text-xs tabular-nums transition-colors ${
+                    selected
+                        ? solid
+                            ? "bg-white/25 text-white"
+                            : "bg-[#EAF5FF] text-[#0877D9]"
+                        : "bg-white/70 text-zinc-500"
+                }`}
+            >
+                {count}
+            </span>
+        </button>
+    );
+}
+
 function StatsStrip({
     cards,
 }: {
     cards: ReturnType<typeof getSummaryCards>;
 }) {
+    const reduced = useReducedMotion();
+    const icons = [Car, Clock3, CheckCircle2, Eye];
+
     return (
         <section
             aria-label="Listing summary"
-            className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4"
+            className="grid grid-cols-4 gap-4"
         >
-            {cards.map((card, index) => (
-                <div
-                    key={card.label}
-                    className="relative min-w-0 overflow-hidden rounded-xl border border-zinc-200/80 bg-white p-4 transition-all duration-200 hover:border-blue-200 hover:shadow-md hover:shadow-blue-950/[0.04] sm:p-5"
-                >
-                    {/* Subtle brand accent */}
-                    <div className="absolute left-0 top-0 h-full w-[3px] bg-[#1491FF] opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+            {cards.map((card, index) => {
+                const Icon = icons[index] ?? Car;
 
-                    <div className="flex items-center justify-between gap-3">
-                        <p className="text-[13px] font-medium text-zinc-500 sm:text-sm">
-                            {card.label}
-                        </p>
-
-                        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#EAF5FF] text-[#1491FF]">
-                            {index === 0 ? (
-                                <Car size={17} strokeWidth={1.9} />
-                            ) : index === 1 ? (
-                                <Clock3 size={17} strokeWidth={1.9} />
-                            ) : index === 2 ? (
-                                <CheckCircle2 size={17} strokeWidth={1.9} />
-                            ) : (
-                                <Eye size={17} strokeWidth={1.9} />
-                            )}
+                return (
+                    <motion.div
+                        key={card.label}
+                        initial={reduced ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            duration: 0.35,
+                            delay: reduced ? 0 : 0.05 + index * 0.06,
+                            ease: "easeOut",
+                        }}
+                        className={`flex min-w-0 items-center gap-4 rounded-3xl p-5 ${GLASS_CARD}`}
+                    >
+                        <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EAF5FF] to-white text-[#1491FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_6px_14px_-8px_rgba(20,145,255,0.5)] ring-1 ring-[#1491FF]/10">
+                            <Icon size={21} strokeWidth={1.9} />
                         </span>
-                    </div>
 
-                    <div className="mt-4">
-                        <p className="text-[27px] font-semibold leading-none tracking-tight text-zinc-900 tabular-nums sm:text-3xl">
-                            {card.value}
-                        </p>
+                        <div className="min-w-0">
+                            <p className="text-3xl font-semibold leading-none tracking-tight text-zinc-900 tabular-nums">
+                                {card.value}
+                            </p>
 
-                        <p className="mt-2 text-xs leading-5 text-zinc-500">
-                            {card.description}
-                        </p>
-                    </div>
-                </div>
-            ))}
+                            <p className="mt-2 truncate text-[13px] font-medium text-zinc-500">
+                                {card.label}
+                            </p>
+                        </div>
+                    </motion.div>
+                );
+            })}
         </section>
     );
 }
 
-// Loading state
-function ListingSkeleton() {
+function ListingSkeleton({ view }: { view: ViewMode }) {
+    if (view === "list") {
+        return (
+            <div
+                className="space-y-3"
+                aria-busy="true"
+                aria-label="Loading your listings"
+            >
+                {Array.from({ length: 5 }).map((_, index) => (
+                    <div
+                        key={index}
+                        className={`flex items-center gap-4 rounded-3xl p-3.5 ${GLASS_CARD}`}
+                    >
+                        <div className="h-[4.5rem] w-28 shrink-0 animate-pulse rounded-2xl bg-zinc-200/60" />
+
+                        <div className="flex-1 space-y-2.5">
+                            <div className="h-4 w-1/3 animate-pulse rounded-full bg-zinc-200/60" />
+                            <div className="h-3 w-1/4 animate-pulse rounded-full bg-zinc-200/60" />
+                        </div>
+
+                        <div className="h-5 w-24 animate-pulse rounded-full bg-zinc-200/60" />
+                        <div className="h-7 w-28 animate-pulse rounded-full bg-zinc-200/60" />
+                    </div>
+                ))}
+            </div>
+        );
+    }
+
     return (
         <div
-            className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+            className="grid grid-cols-3 gap-5 2xl:grid-cols-4"
             aria-busy="true"
             aria-label="Loading your listings"
         >
-            {Array.from({ length: 4 }).map((_, index) => (
+            {Array.from({ length: 6 }).map((_, index) => (
                 <div
                     key={index}
-                    className="overflow-hidden rounded-xl border border-zinc-200 bg-white"
+                    className={`rounded-3xl p-2 ${GLASS_CARD}`}
                 >
-                    <div className="aspect-[16/10] animate-pulse bg-zinc-100" />
+                    <div className="aspect-[4/3] animate-pulse rounded-2xl bg-zinc-200/60" />
 
                     <div className="space-y-3 p-4">
-                        <div className="h-4 w-3/4 animate-pulse rounded bg-zinc-100" />
-                        <div className="h-3 w-1/2 animate-pulse rounded bg-zinc-100" />
-                        <div className="h-6 w-1/3 animate-pulse rounded bg-zinc-100" />
-                        <div className="h-9 animate-pulse rounded-lg bg-zinc-100" />
+                        <div className="h-4 w-3/4 animate-pulse rounded-full bg-zinc-200/60" />
+                        <div className="h-6 w-1/3 animate-pulse rounded-full bg-zinc-200/60" />
+                        <div className="h-10 animate-pulse rounded-xl bg-zinc-200/60" />
                     </div>
                 </div>
             ))}
@@ -259,9 +369,35 @@ function ListingSkeleton() {
     );
 }
 
-// Listing card
-type ListingCardProps = {
+function BusyOverlay({ busy }: { busy: boolean }) {
+    return (
+        <AnimatePresence>
+            {busy && (
+                <motion.div
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute inset-0 z-40 flex items-center justify-center rounded-3xl bg-white/70 backdrop-blur-sm"
+                    role="status"
+                    aria-label="Updating listing"
+                >
+                    <LoaderCircle
+                        size={24}
+                        className="animate-spin text-[#1491FF]"
+                    />
+                </motion.div>
+            )}
+        </AnimatePresence>
+    );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Listing menu                                                               */
+/* -------------------------------------------------------------------------- */
+
+type ListingActionProps = {
     item: SellerListingItem;
+    index: number;
     busy: boolean;
     menuOpen: boolean;
     onToggleMenu: () => void;
@@ -270,7 +406,7 @@ type ListingCardProps = {
     onDelete: (item: SellerListingItem) => void;
 };
 
-function ListingCard({
+function ListingMenu({
     item,
     busy,
     menuOpen,
@@ -278,306 +414,268 @@ function ListingCard({
     onCloseMenu,
     onAction,
     onDelete,
-}: ListingCardProps) {
+}: ListingActionProps) {
     const { listing } = item;
+    const status = listing.status;
+    const approved = status === "APPROVED";
 
-    const vehicleName = getVehicleName(item);
-    const location = getListingLocation(item);
-    const coverImage =
-        item.coverImage?.thumbnailUrl || item.coverImage?.url;
+    const hasLifecycle =
+        canEdit(status) ||
+        canSubmit(status) ||
+        canMarkSold(status) ||
+        canReactivate(status);
 
-    const editHref = getEditHref(listing.id);
-    const isApproved = listing.status === "APPROVED";
-
-    const hasPrimaryActions =
-        canEdit(listing.status) ||
-        canSubmit(listing.status) ||
-        canMarkSold(listing.status) ||
-        canReactivate(listing.status) ||
-        isApproved;
-
-    const showDivider =
-        hasPrimaryActions && canDelete(listing.status);
+    const hasDelete = canDelete(status);
 
     return (
-        <article
-            className={`group relative flex min-w-0 flex-col overflow-visible rounded-2xl border bg-white transition-all duration-200 ${
-                menuOpen
-                    ? "z-30 border-blue-200 shadow-lg shadow-blue-950/[0.06]"
-                    : "z-0 border-zinc-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-lg hover:shadow-zinc-950/[0.05]"
-            }`}
-        >
-            {/* Vehicle image */}
-            <div className="relative aspect-[16/10] overflow-hidden rounded-t-2xl bg-zinc-100">
-                {coverImage ? (
-                    <Image
-                        src={coverImage}
-                        alt={`${listing.title} vehicle`}
-                        fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                        className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                        unoptimized
-                    />
-                ) : (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-zinc-50 to-zinc-100 text-zinc-400">
-                        <div className="flex size-14 items-center justify-center rounded-2xl border border-zinc-200 bg-white shadow-sm">
-                            <Car size={27} strokeWidth={1.5} />
-                        </div>
-
-                        <span className="text-xs font-medium">
-                            No photo added
-                        </span>
-                    </div>
-                )}
-
-                {/* Image contrast */}
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/25 to-transparent" />
-
-                {/* Listing status */}
-                <div className="absolute left-3 top-3 z-[1]">
-                    <span
-                        className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold shadow-sm backdrop-blur-md ${STATUS_STYLES[listing.status]}`}
-                    >
-                        <StatusIcon status={listing.status} />
-                        {formatStatus(listing.status)}
-                    </span>
-                </div>
-
-                {/* Live indicator */}
-                {isApproved && (
-                    <div className="absolute bottom-3 left-3 z-[1]">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-white/70 bg-white/95 px-2.5 py-1.5 text-xs font-semibold text-emerald-700 shadow-sm backdrop-blur-md">
-                            <CheckCircle2 size={13} />
-                            Live on marketplace
-                        </span>
-                    </div>
-                )}
-            </div>
-
-            {/* Actions menu */}
-            <div
-                data-listing-menu
-                className="absolute right-3 top-3 z-20"
+        <div data-listing-menu className="relative">
+            <button
+                type="button"
+                aria-label={`Actions for ${listing.title}`}
+                aria-expanded={menuOpen}
+                aria-haspopup="menu"
+                onClick={onToggleMenu}
+                className={`flex size-9 items-center justify-center rounded-xl border bg-white/80 text-zinc-600 shadow-sm backdrop-blur-md transition hover:bg-white hover:text-[#0877D9] ${FOCUS} ${
+                    menuOpen
+                        ? "border-[#1491FF]/30 text-[#0877D9]"
+                        : "border-white/80"
+                }`}
             >
-                <button
-                    type="button"
-                    aria-label={`Actions for ${listing.title}`}
-                    aria-expanded={menuOpen}
-                    aria-haspopup="menu"
-                    onClick={onToggleMenu}
-                    className={`flex size-9 items-center justify-center rounded-xl border bg-white/95 text-zinc-600 shadow-sm backdrop-blur-md transition-all hover:border-blue-200 hover:bg-white hover:text-[#0877D9] ${BLUE_FOCUS} ${
-                        menuOpen
-                            ? "border-blue-200 text-[#0877D9] shadow-md"
-                            : "border-white/80"
-                    }`}
-                >
-                    <MoreHorizontal size={19} />
-                </button>
+                <MoreHorizontal size={18} />
+            </button>
 
-                <AnimatePresence>
-                    {menuOpen && (
-                        <motion.div
-                            role="menu"
-                            variants={menuVariants}
-                            initial="hidden"
-                            animate="visible"
-                            exit="exit"
-                            className="absolute right-0 top-11 z-30 w-56 origin-top-right rounded-xl border border-zinc-200 bg-white p-1.5 shadow-xl shadow-zinc-950/10"
-                        >
-                            {canEdit(listing.status) && (
+            <AnimatePresence>
+                {menuOpen && (
+                    <motion.div
+                        role="menu"
+                        variants={menuVariants}
+                        initial="hidden"
+                        animate="visible"
+                        exit="exit"
+                        className="absolute right-0 top-11 z-30 w-60 origin-top-right rounded-2xl border border-white/80 bg-white/95 p-1.5 shadow-[0_24px_60px_-16px_rgba(15,45,80,0.35)] backdrop-blur-2xl"
+                    >
+                        {canEdit(status) && (
+                            <Link
+                                href={getEditHref(listing.id)}
+                                role="menuitem"
+                                onClick={onCloseMenu}
+                                className={MENU_ITEM}
+                            >
+                                <Pencil size={15} className="text-zinc-400" />
+                                Edit listing
+                            </Link>
+                        )}
+
+                        {canSubmit(status) && (
+                            <button
+                                type="button"
+                                role="menuitem"
+                                disabled={busy}
+                                onClick={() => onAction(item, "submit")}
+                                className={MENU_ITEM}
+                            >
+                                <CheckCircle2
+                                    size={15}
+                                    className="text-zinc-400"
+                                />
+                                Submit for review
+                            </button>
+                        )}
+
+                        {canMarkSold(status) && (
+                            <button
+                                type="button"
+                                role="menuitem"
+                                disabled={busy}
+                                onClick={() => onAction(item, "sold")}
+                                className={MENU_ITEM}
+                            >
+                                <Check size={15} className="text-zinc-400" />
+                                Mark as sold
+                            </button>
+                        )}
+
+                        {canReactivate(status) && (
+                            <button
+                                type="button"
+                                role="menuitem"
+                                disabled={busy}
+                                onClick={() => onAction(item, "reactivate")}
+                                className={MENU_ITEM}
+                            >
+                                <RotateCcw
+                                    size={15}
+                                    className="text-zinc-400"
+                                />
+                                Reactivate listing
+                            </button>
+                        )}
+
+                        {approved && (
+                            <>
+                                {hasLifecycle && (
+                                    <div className="my-1.5 border-t border-zinc-200/60" />
+                                )}
+
                                 <Link
-                                    href={editHref}
+                                    href={getPublicHref(listing.id)}
                                     role="menuitem"
                                     onClick={onCloseMenu}
                                     className={MENU_ITEM}
                                 >
-                                    <Pencil
+                                    <ExternalLink
                                         size={15}
                                         className="text-zinc-400"
                                     />
-                                    Edit listing
+                                    View live listing
                                 </Link>
-                            )}
 
-                            {canSubmit(listing.status) && (
-                                <button
-                                    type="button"
+                                <Link
+                                    href={getBoostHref(listing.id)}
                                     role="menuitem"
-                                    disabled={busy}
-                                    onClick={() =>
-                                        onAction(item, "submit")
-                                    }
-                                    className={MENU_ITEM}
+                                    onClick={onCloseMenu}
+                                    className={`${MENU_ITEM} font-medium text-[#0877D9]`}
                                 >
-                                    <CheckCircle2
-                                        size={15}
-                                        className="text-zinc-400"
-                                    />
-                                    Submit for review
-                                </button>
-                            )}
+                                    <Rocket size={15} />
+                                    Boost this vehicle
+                                </Link>
+                            </>
+                        )}
 
-                            {canMarkSold(listing.status) && (
-                                <button
-                                    type="button"
-                                    role="menuitem"
-                                    disabled={busy}
-                                    onClick={() =>
-                                        onAction(item, "sold")
-                                    }
-                                    className={MENU_ITEM}
-                                >
-                                    <Check
-                                        size={15}
-                                        className="text-zinc-400"
-                                    />
-                                    Mark as sold
-                                </button>
-                            )}
+                        {hasDelete && (
+                            <>
+                                {(hasLifecycle || approved) && (
+                                    <div className="my-1.5 border-t border-zinc-200/60" />
+                                )}
 
-                            {canReactivate(listing.status) && (
-                                <button
-                                    type="button"
-                                    role="menuitem"
-                                    disabled={busy}
-                                    onClick={() =>
-                                        onAction(item, "reactivate")
-                                    }
-                                    className={MENU_ITEM}
-                                >
-                                    <RotateCcw
-                                        size={15}
-                                        className="text-zinc-400"
-                                    />
-                                    Reactivate listing
-                                </button>
-                            )}
-
-                            {isApproved && (
-                                <>
-                                    {(canEdit(listing.status) ||
-                                        canMarkSold(listing.status)) && (
-                                        <div className="my-1.5 border-t border-zinc-100" />
-                                    )}
-
-                                    <Link
-                                        href={getBoostHref(listing.id)}
-                                        role="menuitem"
-                                        onClick={onCloseMenu}
-                                        className={`${MENU_ITEM} font-medium text-[#0877D9] hover:bg-blue-50`}
-                                    >
-                                        <Rocket size={15} />
-                                        Boost this vehicle
-                                    </Link>
-                                </>
-                            )}
-
-                            {showDivider && (
-                                <div className="my-1.5 border-t border-zinc-100" />
-                            )}
-
-                            {canDelete(listing.status) && (
                                 <button
                                     type="button"
                                     role="menuitem"
                                     disabled={busy}
                                     onClick={() => onDelete(item)}
-                                    className={`${MENU_ITEM} text-red-600 hover:bg-red-50`}
+                                    className={`${MENU_ITEM} text-rose-600 hover:bg-rose-50 hover:text-rose-700`}
                                 >
                                     <Trash2 size={15} />
                                     Delete listing
                                 </button>
-                            )}
-                        </motion.div>
+                            </>
+                        )}
+                    </motion.div>
+                )}
+            </AnimatePresence>
+        </div>
+    );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Grid card                                                                  */
+/* -------------------------------------------------------------------------- */
+
+function ListingCard(props: ListingActionProps) {
+    const reduced = useReducedMotion();
+    const { item, index, busy, menuOpen } = props;
+    const { listing } = item;
+
+    const vehicleName = getVehicleName(item);
+    const location = getListingLocation(item);
+    const coverImage = item.coverImage?.thumbnailUrl || item.coverImage?.url;
+
+    const editHref = getEditHref(listing.id);
+    const approved = listing.status === "APPROVED";
+
+    return (
+        <motion.article
+            initial={reduced ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={reduced || menuOpen ? undefined : { y: -3 }}
+            transition={{
+                duration: 0.35,
+                delay: reduced ? 0 : Math.min(index, 11) * 0.04,
+                ease: "easeOut",
+            }}
+            className={`group relative flex min-w-0 flex-col rounded-3xl p-2 transition-[border-color,box-shadow] duration-300 ${GLASS_CARD} ${
+                menuOpen
+                    ? "z-30 !border-[#1491FF]/30"
+                    : "z-0 hover:border-[#1491FF]/25 hover:shadow-[0_22px_44px_-20px_rgba(20,100,200,0.4),inset_0_1px_0_rgba(255,255,255,0.9)]"
+            }`}
+        >
+            {/* Photo */}
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-zinc-100">
+                <Link
+                    href={editHref}
+                    aria-label={`Open ${listing.title}`}
+                    className="absolute inset-0"
+                >
+                    {coverImage ? (
+                        <Image
+                            src={coverImage}
+                            alt={listing.title}
+                            fill
+                            sizes="(max-width: 1536px) 33vw, 25vw"
+                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                            unoptimized
+                        />
+                    ) : (
+                        <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-zinc-50 to-zinc-100 text-zinc-300">
+                            <Car size={44} strokeWidth={1.4} />
+                        </span>
                     )}
-                </AnimatePresence>
+                </Link>
+
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/30 to-transparent" />
+
+                <div className="absolute left-3 top-3">
+                    <StatusChip status={listing.status} />
+                </div>
             </div>
 
-            {/* Listing details */}
-            <div className="flex flex-1 flex-col p-4 sm:p-5">
-                {/* Title */}
-                <div className="min-w-0">
-                    <h3
-                        className="truncate text-[15px] font-semibold tracking-tight text-zinc-900 transition-colors group-hover:text-[#0877D9] sm:text-base"
-                        title={listing.title}
-                    >
-                        {listing.title}
-                    </h3>
+            <div className="absolute right-5 top-5 z-20">
+                <ListingMenu {...props} />
+            </div>
 
-                    {vehicleName && vehicleName !== listing.title && (
-                        <p className="mt-1 truncate text-sm text-zinc-500">
-                            {vehicleName}
-                        </p>
-                    )}
-                </div>
+            {/* Details */}
+            <div className="flex flex-1 flex-col px-3.5 pb-3 pt-4">
+                <h3
+                    className="truncate text-[15px] font-semibold text-zinc-900"
+                    title={listing.title}
+                >
+                    {listing.title}
+                </h3>
 
-                {/* Price */}
-                <div className="mt-4">
-                    <p className="text-[22px] font-bold leading-none tracking-tight text-zinc-950 tabular-nums sm:text-2xl">
-                        {formatPrice(listing.price, listing.currency)}
+                {vehicleName && vehicleName !== listing.title && (
+                    <p className="mt-0.5 truncate text-sm text-zinc-500">
+                        {vehicleName}
                     </p>
-                </div>
-
-                {/* Location */}
-                <div className="mt-3 flex min-w-0 items-center gap-1.5">
-                    <MapPin
-                        size={14}
-                        className="shrink-0 text-[#1491FF]"
-                    />
-
-                    <span className="truncate text-[13px] text-zinc-500">
-                        {location || "Location not provided"}
-                    </span>
-                </div>
-
-                {/* Listing dates */}
-                <dl className="mt-5 grid grid-cols-2 gap-3 border-t border-zinc-100 pt-4">
-                    <div className="min-w-0">
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
-                            <Clock3 size={12} />
-                            Created
-                        </dt>
-
-                        <dd className="mt-1.5 truncate text-xs font-semibold text-zinc-700">
-                            {formatDate(listing.createdAt)}
-                        </dd>
-                    </div>
-
-                    <div className="min-w-0">
-                        <dt className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-zinc-400">
-                            <RefreshCw size={12} />
-                            Updated
-                        </dt>
-
-                        <dd className="mt-1.5 truncate text-xs font-semibold text-zinc-700">
-                            {formatDate(listing.updatedAt)}
-                        </dd>
-                    </div>
-                </dl>
-
-                {/* Review feedback */}
-                {listing.rejectionReason && (
-                    <div className="mt-4 rounded-xl border border-red-100 bg-red-50/70 p-3.5">
-                        <p className="flex items-center gap-1.5 text-xs font-semibold text-red-800">
-                            <AlertCircle size={14} />
-                            Review feedback
-                        </p>
-
-                        <p className="mt-1.5 line-clamp-3 text-xs leading-5 text-red-700">
-                            {listing.rejectionReason}
-                        </p>
-                    </div>
                 )}
 
-                {/* Card actions */}
-                <div className="mt-auto flex items-center gap-2 pt-5">
+                <p className="mt-3 text-2xl font-semibold leading-none tracking-tight text-zinc-950 tabular-nums">
+                    {formatPrice(listing.price, listing.currency)}
+                </p>
+
+                <p className="mt-3 flex min-w-0 items-center gap-1.5 text-[13px] text-zinc-500">
+                    <MapPin size={14} className="shrink-0 text-[#1491FF]" />
+                    <span className="truncate">
+                        {location || "Location not provided"}
+                    </span>
+                </p>
+
+                {listing.rejectionReason && (
+                    <p className="mt-3 flex items-start gap-2 rounded-xl bg-rose-50/80 p-2.5 text-xs leading-5 text-rose-700">
+                        <AlertCircle size={14} className="mt-0.5 shrink-0" />
+                        <span className="line-clamp-2">
+                            {listing.rejectionReason}
+                        </span>
+                    </p>
+                )}
+
+                <div className="mt-auto flex items-center gap-2 pt-4">
                     {canEdit(listing.status) ? (
                         <Link
                             href={editHref}
                             className={`${PRIMARY_BUTTON} min-h-10 flex-1`}
                         >
                             <Pencil size={14} />
-                            Manage listing
+                            Manage
                         </Link>
                     ) : (
                         <Link
@@ -585,61 +683,167 @@ function ListingCard({
                             className={`${SECONDARY_BUTTON} min-h-10 flex-1`}
                         >
                             <Eye size={15} />
-                            View details
+                            View
                         </Link>
                     )}
 
-                    {isApproved && (
-                        <>
-                            <Link
-                                href={getBoostHref(listing.id)}
-                                title="Boost this vehicle"
-                                aria-label="Boost this vehicle"
-                                className={`${BUTTON_BASE} min-h-10 border border-blue-200 bg-[#EAF5FF] px-3 text-[#0877D9] transition-colors hover:border-blue-300 hover:bg-blue-100`}
-                            >
-                                <Rocket size={15} />
-                                <span className="hidden sm:inline">
-                                    Boost
-                                </span>
-                            </Link>
-
-                            <Link
-                                href={getPublicHref(listing.id)}
-                                aria-label="View live listing"
-                                title="View live listing"
-                                className={`${SECONDARY_BUTTON} min-h-10 px-3`}
-                            >
-                                <ExternalLink size={15} />
-                            </Link>
-                        </>
+                    {approved && (
+                        <Link
+                            href={getBoostHref(listing.id)}
+                            className={`${BUTTON_BASE} min-h-10 border border-[#1491FF]/20 bg-[#EAF5FF]/80 text-[#0877D9] hover:border-[#1491FF]/40 hover:bg-[#DCEEFF]`}
+                        >
+                            <Rocket size={15} />
+                            Boost
+                        </Link>
                     )}
                 </div>
             </div>
 
-            {/* Busy overlay */}
-            <AnimatePresence>
-                {busy && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute inset-0 z-40 flex items-center justify-center rounded-2xl bg-white/80 backdrop-blur-[3px]"
-                    >
-                        <span className="flex items-center gap-2.5 rounded-xl border border-blue-100 bg-white px-4 py-3 text-xs font-semibold text-zinc-700 shadow-lg shadow-blue-950/[0.06]">
-                            <LoaderCircle
-                                size={16}
-                                className="animate-spin text-[#1491FF]"
-                            />
-                            Updating listing...
-                        </span>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </article>
+            <BusyOverlay busy={busy} />
+        </motion.article>
     );
 }
 
-// Delete dialog
+/* -------------------------------------------------------------------------- */
+/* List row                                                                   */
+/* -------------------------------------------------------------------------- */
+
+function ListingHeaderRow() {
+    return (
+        <div
+            aria-hidden="true"
+            className={`grid gap-4 px-[15px] pb-1 text-xs font-medium text-zinc-400 ${LIST_COLUMNS}`}
+        >
+            <span>Vehicle</span>
+            <span>Price</span>
+            <span>Status</span>
+            <span>Updated</span>
+            <span />
+        </div>
+    );
+}
+
+function ListingRow(props: ListingActionProps) {
+    const reduced = useReducedMotion();
+    const { item, index, busy, menuOpen } = props;
+    const { listing } = item;
+
+    const vehicleName = getVehicleName(item);
+    const location = getListingLocation(item);
+    const coverImage = item.coverImage?.thumbnailUrl || item.coverImage?.url;
+
+    const editHref = getEditHref(listing.id);
+    const approved = listing.status === "APPROVED";
+    const price = formatPrice(listing.price, listing.currency);
+
+    return (
+        <motion.article
+            initial={reduced ? false : { opacity: 0, x: -10 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{
+                duration: 0.3,
+                delay: reduced ? 0 : Math.min(index, 11) * 0.035,
+                ease: "easeOut",
+            }}
+            className={`relative grid items-center gap-4 rounded-3xl p-3.5 transition-[border-color,box-shadow] duration-300 ${LIST_COLUMNS} ${GLASS_CARD} ${
+                menuOpen
+                    ? "z-30 !border-[#1491FF]/30"
+                    : "z-0 hover:border-[#1491FF]/25 hover:shadow-[0_18px_38px_-20px_rgba(20,100,200,0.4),inset_0_1px_0_rgba(255,255,255,0.9)]"
+            }`}
+        >
+            {/* Vehicle */}
+            <div className="flex min-w-0 items-center gap-4">
+                <Link
+                    href={editHref}
+                    aria-label={`Open ${listing.title}`}
+                    className="relative h-[4.5rem] w-28 shrink-0 overflow-hidden rounded-2xl bg-zinc-100"
+                >
+                    {coverImage ? (
+                        <Image
+                            src={coverImage}
+                            alt=""
+                            fill
+                            sizes="112px"
+                            className="object-cover"
+                            unoptimized
+                        />
+                    ) : (
+                        <span className="absolute inset-0 flex items-center justify-center text-zinc-300">
+                            <Car size={26} strokeWidth={1.5} />
+                        </span>
+                    )}
+                </Link>
+
+                <div className="min-w-0 flex-1">
+                    <Link
+                        href={editHref}
+                        title={listing.title}
+                        className={`block truncate rounded text-sm font-semibold text-zinc-900 transition-colors hover:text-[#0877D9] ${FOCUS}`}
+                    >
+                        {listing.title}
+                    </Link>
+
+                    <p className="mt-0.5 truncate text-[13px] text-zinc-500">
+                        {vehicleName && vehicleName !== listing.title
+                            ? vehicleName
+                            : location || "Location not provided"}
+                    </p>
+
+                    {vehicleName &&
+                        vehicleName !== listing.title &&
+                        location && (
+                            <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-zinc-400">
+                                <MapPin size={12} className="shrink-0" />
+                                <span className="truncate">{location}</span>
+                            </p>
+                        )}
+
+                    {listing.rejectionReason && (
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-rose-700">
+                            <AlertCircle size={13} className="shrink-0" />
+                            <span className="line-clamp-1">
+                                {listing.rejectionReason}
+                            </span>
+                        </p>
+                    )}
+                </div>
+            </div>
+
+            <p className="text-sm font-semibold text-zinc-950 tabular-nums">
+                {price}
+            </p>
+
+            <div>
+                <StatusChip status={listing.status} />
+            </div>
+
+            <p className="text-[13px] text-zinc-500">
+                {formatDate(listing.updatedAt)}
+            </p>
+
+            <div className="flex items-center justify-end gap-2">
+                {approved && (
+                    <Link
+                        href={getBoostHref(listing.id)}
+                        className={`${BUTTON_BASE} min-h-9 border border-[#1491FF]/20 bg-[#EAF5FF]/80 px-3 py-1.5 text-[#0877D9] hover:border-[#1491FF]/40 hover:bg-[#DCEEFF]`}
+                    >
+                        <Rocket size={14} />
+                        Boost
+                    </Link>
+                )}
+
+                <ListingMenu {...props} />
+            </div>
+
+            <BusyOverlay busy={busy} />
+        </motion.article>
+    );
+}
+
+/* -------------------------------------------------------------------------- */
+/* Delete dialog                                                              */
+/* -------------------------------------------------------------------------- */
+
 function DeleteDialog({
     target,
     isDeleting,
@@ -651,77 +855,128 @@ function DeleteDialog({
     onCancel: () => void;
     onConfirm: () => void;
 }) {
+    const reduced = useReducedMotion();
+
     useEffect(() => {
-        if (!target || isDeleting) {
-            return;
-        }
+        if (!target) return;
+
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
 
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === "Escape") {
-                onCancel();
-            }
+            if (event.key === "Escape" && !isDeleting) onCancel();
         };
 
         document.addEventListener("keydown", handleKeyDown);
 
-        return () =>
+        return () => {
+            document.body.style.overflow = previousOverflow;
             document.removeEventListener("keydown", handleKeyDown);
+        };
     }, [target, isDeleting, onCancel]);
+
+    const thumbnail = target?.coverImage?.thumbnailUrl || target?.coverImage?.url;
 
     return (
         <AnimatePresence>
             {target && (
                 <motion.div
+                    key="delete-backdrop"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/45 p-4 backdrop-blur-[2px]"
+                    transition={{ duration: 0.2 }}
+                    className={`fixed inset-0 flex items-center justify-center bg-slate-950/40 p-6 backdrop-blur-md ${Z_MODAL}`}
                     role="presentation"
                     onMouseDown={(event) => {
-                        if (
-                            event.target === event.currentTarget &&
-                            !isDeleting
-                        ) {
+                        if (event.target === event.currentTarget && !isDeleting) {
                             onCancel();
                         }
                     }}
                 >
                     <motion.section
-                        initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                        initial={
+                            reduced
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 18, scale: 0.96 }
+                        }
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.18, ease: "easeOut" }}
-                        role="dialog"
+                        exit={
+                            reduced
+                                ? { opacity: 0 }
+                                : { opacity: 0, y: 10, scale: 0.97 }
+                        }
+                        transition={reduced ? { duration: 0 } : SPRING}
+                        role="alertdialog"
                         aria-modal="true"
                         aria-labelledby="delete-listing-title"
-                        className="w-full max-w-md rounded-2xl border border-zinc-100 bg-white p-6 shadow-2xl shadow-black/15"
+                        aria-describedby="delete-listing-description"
+                        className="relative w-full max-w-md overflow-hidden rounded-[28px] border border-white/80 bg-white/80 p-7 shadow-[0_40px_100px_-24px_rgba(15,23,42,0.5),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-3xl"
                     >
-                        <div className="flex size-11 items-center justify-center rounded-xl bg-red-50 text-red-600">
-                            <Trash2 size={20} />
+                        <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute -top-16 left-1/2 size-48 -translate-x-1/2 rounded-full bg-rose-300/30 blur-3xl"
+                        />
+
+                        <div className="relative flex flex-col items-center text-center">
+                            <span className="flex size-14 items-center justify-center rounded-2xl bg-gradient-to-b from-rose-50 to-rose-100 text-rose-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_10px_24px_-10px_rgba(225,29,72,0.45)] ring-1 ring-rose-200/70">
+                                <Trash2 size={24} />
+                            </span>
+
+                            <h2
+                                id="delete-listing-title"
+                                className="mt-5 text-xl font-semibold tracking-tight text-zinc-900"
+                            >
+                                Delete this listing?
+                            </h2>
+
+                            <p
+                                id="delete-listing-description"
+                                className="mt-2 max-w-xs text-sm leading-6 text-zinc-600"
+                            >
+                                It will be taken off the marketplace. You may be
+                                able to restore it later from Recently deleted.
+                            </p>
                         </div>
 
-                        <h2
-                            id="delete-listing-title"
-                            className="mt-4 text-lg font-semibold tracking-tight text-zinc-900"
-                        >
-                            Delete this listing?
-                        </h2>
+                        <div className="relative mt-5 flex items-center gap-3 rounded-2xl border border-white/80 bg-white/70 p-2.5 shadow-sm">
+                            <div className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-zinc-100">
+                                {thumbnail ? (
+                                    <Image
+                                        src={thumbnail}
+                                        alt=""
+                                        fill
+                                        sizes="56px"
+                                        className="object-cover"
+                                        unoptimized
+                                    />
+                                ) : (
+                                    <span className="absolute inset-0 flex items-center justify-center text-zinc-300">
+                                        <Car size={20} strokeWidth={1.5} />
+                                    </span>
+                                )}
+                            </div>
 
-                        <p className="mt-2 text-sm leading-6 text-zinc-600">
-                            <span className="font-medium text-zinc-900">
-                                {target.listing.title}
-                            </span>{" "}
-                            will be taken off the marketplace. You may be
-                            able to restore it later from Recently deleted.
-                        </p>
+                            <div className="min-w-0 flex-1">
+                                <p className="truncate text-sm font-semibold text-zinc-900">
+                                    {target.listing.title}
+                                </p>
+                                <p className="mt-0.5 text-[13px] text-zinc-500 tabular-nums">
+                                    {formatPrice(
+                                        target.listing.price,
+                                        target.listing.currency,
+                                    )}
+                                </p>
+                            </div>
+                        </div>
 
-                        <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                        <div className="relative mt-6 grid grid-cols-2 gap-2.5">
                             <button
                                 type="button"
                                 onClick={onCancel}
                                 disabled={isDeleting}
-                                className={SECONDARY_BUTTON}
+                                autoFocus
+                                className={`${SECONDARY_BUTTON} min-h-11`}
                             >
                                 Keep listing
                             </button>
@@ -730,7 +985,7 @@ function DeleteDialog({
                                 type="button"
                                 onClick={onConfirm}
                                 disabled={isDeleting}
-                                className={`${BUTTON_BASE} bg-red-600 text-white hover:bg-red-700`}
+                                className={`${BUTTON_BASE} min-h-11 bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_10px_24px_-10px_rgba(225,29,72,0.8),inset_0_1px_0_rgba(255,255,255,0.3)] hover:from-rose-600 hover:to-rose-700 active:scale-[0.98]`}
                             >
                                 {isDeleting ? (
                                     <LoaderCircle
@@ -741,9 +996,7 @@ function DeleteDialog({
                                     <Trash2 size={15} />
                                 )}
 
-                                {isDeleting
-                                    ? "Deleting..."
-                                    : "Delete listing"}
+                                {isDeleting ? "Deleting..." : "Delete listing"}
                             </button>
                         </div>
                     </motion.section>
@@ -753,125 +1006,73 @@ function DeleteDialog({
     );
 }
 
-// Page
+/* -------------------------------------------------------------------------- */
+/* Page                                                                       */
+/* -------------------------------------------------------------------------- */
+
 export default function MyListingsDashboard() {
     const shouldReduceMotion = useReducedMotion();
 
-    /* Data and filters */
+    // This state belongs to the desktop presentation, not the shared logic.
+    const [view, setView] = useState<ViewMode>("grid");
 
-    const [data, setData] = useState<DashboardData>(INITIAL_DATA);
-    const [activeFilter, setActiveFilter] =
-        useState<DashboardFilter>("ALL");
-    const [searchQuery, setSearchQuery] = useState("");
-    const [page, setPage] = useState(1);
+    // Shared dashboard functionality.
+    const dashboard = useSharedMyListingsDashboard();
 
-    /* Loading */
+    const {
+        data,
 
-    const [isLoading, setIsLoading] = useState(true);
-    const [isRefreshing, setIsRefreshing] = useState(false);
+        activeFilter,
+        activeCategory,
 
-    /* Feedback */
+        searchQuery,
+        setSearchQuery,
 
-    const [error, setError] = useState<string | null>(null);
-    const [notice, setNotice] = useState<string | null>(null);
+        page,
+        setPage,
 
-    /* Listing actions */
+        isLoading,
+        isRefreshing,
 
-    const [busyListingId, setBusyListingId] =
-        useState<string | null>(null);
-    const [menuListingId, setMenuListingId] =
-        useState<string | null>(null);
+        error,
+        setError,
 
-    /* Delete dialog */
+        notice,
+        setNotice,
 
-    const [deleteTarget, setDeleteTarget] =
-        useState<SellerListingItem | null>(null);
-    const [isDeleting, setIsDeleting] = useState(false);
+        busyListingId,
 
-    /* Request tracking */
+        menuListingId,
+        setMenuListingId,
 
-    const requestIdRef = useRef(0);
+        deleteTarget,
+        isDeleting,
+
+        loadListings,
+        changeFilter,
+        changeCategory,
+
+        handleLifecycleAction,
+        handleDelete,
+
+        openDelete,
+        cancelDelete,
+
+        toggleMenu,
+
+        filteredItems,
+        summaryCards,
+        emptyState,
+        deletedCount,
+        getStatusCount,
+    } = dashboard;
 
     /* ---------------------------------------------------------------------- */
-    /* Load listings                                                          */
+    /* Close menu on outside click / Escape                                   */
     /* ---------------------------------------------------------------------- */
 
-    const loadListings = useCallback(
-        async (options?: { silent?: boolean }) => {
-            const silent = options?.silent ?? false;
-            const requestId = ++requestIdRef.current;
-
-            if (silent) {
-                setIsRefreshing(true);
-            } else {
-                setIsLoading(true);
-            }
-
-            try {
-                const response = await getSellerListings({
-                    page,
-                    limit: PAGE_SIZE,
-                    ...(activeFilter !== "ALL"
-                        ? { status: activeFilter }
-                        : {}),
-                });
-
-                if (requestId !== requestIdRef.current) {
-                    return;
-                }
-
-                setData({
-                    summary: response.data.summary,
-                    items: response.data.items,
-                    pagination: response.data.pagination,
-                });
-
-                setError(null);
-            } catch (requestError) {
-                if (requestId !== requestIdRef.current) {
-                    return;
-                }
-
-                setError(
-                    getErrorMessage(
-                        requestError,
-                        "Unable to load your listings. Please try again.",
-                    ),
-                );
-            } finally {
-                if (requestId === requestIdRef.current) {
-                    setIsLoading(false);
-                    setIsRefreshing(false);
-                }
-            }
-        },
-        [activeFilter, page],
-    );
-
     useEffect(() => {
-        void loadListings();
-    }, [loadListings]);
-
-    /* Poll while image analysis is pending */
-
-    useEffect(() => {
-        if (!hasPendingImageAnalysis(data.items)) {
-            return;
-        }
-
-        const timeout = window.setTimeout(() => {
-            void loadListings({ silent: true });
-        }, POLL_INTERVAL_MS);
-
-        return () => window.clearTimeout(timeout);
-    }, [data.items, loadListings]);
-
-    /* Close menu on outside click / Escape */
-
-    useEffect(() => {
-        if (!menuListingId) {
-            return;
-        }
+        if (!menuListingId) return;
 
         const handlePointerDown = (event: MouseEvent) => {
             const target = event.target as Element | null;
@@ -891,281 +1092,171 @@ export default function MyListingsDashboard() {
         document.addEventListener("keydown", handleKeyDown);
 
         return () => {
-            document.removeEventListener(
-                "mousedown",
-                handlePointerDown,
-            );
-            document.removeEventListener(
-                "keydown",
-                handleKeyDown,
-            );
+            document.removeEventListener("mousedown", handlePointerDown);
+            document.removeEventListener("keydown", handleKeyDown);
         };
-    }, [menuListingId]);
+    }, [menuListingId, setMenuListingId]);
 
-    // Handlers
-    const resetFeedback = () => {
-        setError(null);
-        setNotice(null);
+    /* ---------------------------------------------------------------------- */
+    /* Shared dashboard actions                                               */
+    /* ---------------------------------------------------------------------- */
+
+    const handleFilterChange = (filter: DashboardFilter) => {
+        changeFilter(filter);
     };
 
-    const handleFilterChange = useCallback(
-        (filter: DashboardFilter) => {
-            setActiveFilter(filter);
-            setPage(1);
-            setNotice(null);
-            setMenuListingId(null);
-        },
-        [],
-    );
+    const handleOpenDelete = (item: SellerListingItem) => {
+        openDelete(item);
+    };
 
-    const handleLifecycleAction = useCallback(
-        async (
-            item: SellerListingItem,
-            action: LifecycleAction,
-        ) => {
-            if (busyListingId) {
-                return;
-            }
+    const handleCancelDelete = () => {
+        cancelDelete();
+    };
 
-            setBusyListingId(item.listing.id);
-            resetFeedback();
-            setMenuListingId(null);
+    /* ---------------------------------------------------------------------- */
+    /* Listing presentation                                                   */
+    /* ---------------------------------------------------------------------- */
 
-            try {
-                const response = await performSellerListingAction(
-                    item.listing.id,
-                    action,
-                );
+    const renderItem = (item: SellerListingItem, index: number) => {
+        const shared: ListingActionProps = {
+            item,
+            index,
 
-                setNotice(
-                    response.message ??
-                        "Your listing has been updated.",
-                );
+            busy: busyListingId === item.listing.id,
 
-                await loadListings({ silent: true });
-            } catch (requestError) {
-                setError(
-                    getErrorMessage(
-                        requestError,
-                        "The listing action could not be completed.",
-                    ),
-                );
-            } finally {
-                setBusyListingId(null);
-            }
-        },
-        [busyListingId, loadListings],
-    );
+            menuOpen: menuListingId === item.listing.id,
 
-    const handleDelete = useCallback(async () => {
-        if (!deleteTarget || isDeleting) {
-            return;
-        }
+            onToggleMenu: () => toggleMenu(item.listing.id),
 
-        setIsDeleting(true);
-        resetFeedback();
+            onCloseMenu: () => setMenuListingId(null),
 
-        try {
-            const response = await deleteSellerListing(
-                deleteTarget.listing.id,
-            );
+            onAction: (target, action) =>
+                void handleLifecycleAction(target, action),
 
-            setNotice(
-                response.message ?? "Your listing was deleted.",
-            );
+            onDelete: handleOpenDelete,
+        };
 
-            setDeleteTarget(null);
+        return view === "grid" ? (
+            <ListingCard key={item.listing.id} {...shared} />
+        ) : (
+            <ListingRow key={item.listing.id} {...shared} />
+        );
+    };
 
-            await loadListings({ silent: true });
-        } catch (requestError) {
-            setError(
-                getErrorMessage(
-                    requestError,
-                    "Unable to delete this listing.",
-                ),
-            );
-        } finally {
-            setIsDeleting(false);
-        }
-    }, [deleteTarget, isDeleting, loadListings]);
+    /* ---------------------------------------------------------------------- */
+    /* Render                                                                 */
+    /* ---------------------------------------------------------------------- */
 
-    const handleOpenDelete = useCallback(
-        (item: SellerListingItem) => {
-            setDeleteTarget(item);
-            setMenuListingId(null);
-        },
-        [],
-    );
-
-    const handleCancelDelete = useCallback(() => {
-        setDeleteTarget(null);
-    }, []);
-
-    // Derived values
-    const filteredItems = data.items.filter((item) =>
-        matchesSearch(item, searchQuery),
-    );
-
-    const summaryCards = getSummaryCards(data.summary);
-    const emptyState = getEmptyStateCopy(
-        searchQuery,
-        activeFilter,
-    );
-
-    const totalListings = data.pagination.total;
-
-    const deletedCount =
-        data.summary.deleted ?? data.summary.DELETED ?? 0;
-
-    // Render
     return (
-        <main className="min-h-screen overflow-x-hidden bg-[#F7F9FC] px-4 py-6 text-zinc-900 px-6 sm:py-8 md:px-12">
-            <motion.div
-                initial={
-                    shouldReduceMotion
-                        ? false
-                        : { opacity: 0, y: 5 }
-                }
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25 }}
-                className="mx-auto max-w-[1440px]"
-            >
+        <main className="relative isolate hidden min-h-screen overflow-x-hidden bg-white px-10 py-8 text-zinc-900 lg:block">
+            <div className="mx-auto max-w-[1440px] space-y-6">
                 {/* Header */}
+                <motion.header
+                    initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, ease: "easeOut" }}
+                    className={`flex items-center justify-between gap-6 rounded-[28px] p-6 ${GLASS_PANEL}`}
+                >
+                    <div>
+                        <h1 className="text-3xl font-semibold tracking-tight text-zinc-950">
+                            My listings
+                        </h1>
 
-                <header>
-                    <Link
-                        href="/dashboard"
-                        className={`inline-flex items-center gap-1.5 rounded-md text-sm text-zinc-500 transition-colors hover:text-[#0877D9] ${BLUE_FOCUS}`}
-                    >
-                        <ArrowLeft size={14} />
-                        Dashboard
-                    </Link>
-
-                    <div className="mt-5 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <div className="flex items-center gap-2">
-                                <span className="h-6 w-1 rounded-full bg-[#1491FF]" />
-
-                                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[#0877D9]">
-                                    Inventory
-                                </span>
-                            </div>
-
-                            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-zinc-950 sm:text-3xl">
-                                My listings
-                            </h1>
-
-                            <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-500">
-                                Keep track of your vehicles, manage
-                                their status and see how they appear
-                                to buyers.
-                            </p>
-                        </div>
-
-                        <div className="flex flex-wrap items-center gap-2">
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    void loadListings({
-                                        silent: true,
-                                    })
-                                }
-                                disabled={isLoading || isRefreshing}
-                                className={SECONDARY_BUTTON}
-                            >
-                                {isRefreshing ? (
-                                    <LoaderCircle
-                                        size={15}
-                                        className="animate-spin"
-                                    />
-                                ) : (
-                                    <RefreshCw size={15} />
-                                )}
-
-                                {isRefreshing
-                                    ? "Refreshing..."
-                                    : "Refresh"}
-                            </button>
-
-                            <Link
-                                href="/dashboard/my-listings/create"
-                                className={PRIMARY_BUTTON}
-                            >
-                                <FilePlus2 size={16} />
-                                Add a vehicle
-                            </Link>
-                        </div>
+                        <p className="mt-1 text-sm text-zinc-500">
+                            Manage, boost and track every product you have listed.
+                        </p>
                     </div>
-                </header>
 
-                {/* Feedback */}
+                    <div className="flex items-center gap-2.5">
+                        <Link
+                            href="/dashboard/boost-history"
+                            title="Boost history"
+                            className={ICON_BUTTON}
+                        >
+                            <History size={17} />
+                            Boost history
+                        </Link>
 
-                <AnimatePresence mode="wait">
-                    {(error || notice) && (
-                        <div className="mt-5">
-                            {error ? (
-                                <FeedbackBanner
-                                    key="error"
-                                    type="error"
-                                    message={error}
-                                    onDismiss={() => setError(null)}
+                        <Link
+                            href="/dashboard/my-listings/recently-deleted"
+                            aria-label={`Recently deleted, ${deletedCount}`}
+                            title="Recently deleted"
+                            className={ICON_BUTTON}
+                        >
+                            <Trash2 size={17} />
+                            Recently deleted
+                            {deletedCount > 0 && (
+                                <span className="rounded-full bg-zinc-900/[0.07] px-1.5 text-xs font-semibold leading-5 text-zinc-600 tabular-nums">
+                                    {deletedCount}
+                                </span>
+                            )}
+                        </Link>
+
+                        <button
+                            type="button"
+                            onClick={() => void loadListings({ silent: true })}
+                            disabled={isLoading || isRefreshing}
+                            aria-label="Refresh listings"
+                            title="Refresh"
+                            className={ICON_BUTTON}
+                        >
+                            {isRefreshing ? (
+                                <LoaderCircle
+                                    size={17}
+                                    className="animate-spin"
                                 />
                             ) : (
-                                notice && (
-                                    <FeedbackBanner
-                                        key="notice"
-                                        type="success"
-                                        message={notice}
-                                        onDismiss={() =>
-                                            setNotice(null)
-                                        }
-                                    />
-                                )
+                                <RefreshCw size={17} />
                             )}
-                        </div>
-                    )}
-                </AnimatePresence>
+                        </button>
 
-                {/* Summary */}
+                        <Link
+                            href="/dashboard/my-listings/create"
+                            className={`${PRIMARY_BUTTON} min-h-10`}
+                        >
+                            <FilePlus2 size={16} />
+                            Create a listing
+                        </Link>
+                    </div>
+                </motion.header>
 
                 <StatsStrip cards={summaryCards} />
 
-                {/* Listings toolbar */}
+                {/* Toolbar */}
+                <section
+                    aria-label="Filters"
+                    className={`sticky top-4 z-40 space-y-3 rounded-[28px] p-4 ${GLASS_PANEL}`}
+                >
+                    <CategoryFilterPicker
+                        categories={data.categorySummaries}
+                        selected={activeCategory}
+                        total={data.summary.total}
+                        onChange={changeCategory}
+                    />
 
-                <section className="mt-10">
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-                        <div>
-                            <h2 className="text-lg font-semibold tracking-tight text-zinc-900">
-                                Your vehicles
-                            </h2>
-
-                            <p className="mt-1 text-sm text-zinc-500">
-                                All the vehicles you have listed on
-                                KARMASS.
-                            </p>
+                    <div className="flex items-center justify-between gap-4">
+                        <div
+                            role="tablist"
+                            aria-label="Filter listings by status"
+                            className="flex gap-1 overflow-x-auto rounded-full border border-white/70 bg-white/40 p-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+                        >
+                            {STATUS_FILTERS.map((filter) => (
+                                <FilterChip
+                                    key={filter.value}
+                                    variant="solid"
+                                    layoutId="status-pill"
+                                    selected={activeFilter === filter.value}
+                                    onClick={() =>
+                                        handleFilterChange(filter.value)
+                                    }
+                                    label={filter.label}
+                                    count={getStatusCount(filter.value)}
+                                />
+                            ))}
                         </div>
 
-                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                            <Link
-                                href="/dashboard/boost-history"
-                                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:border-[#1491FF] hover:text-[#1491FF]"
-                            >
-                                <History size={16} />
-                                Boost history
-                            </Link>
-
-                            <Link
-                                href="/dashboard/my-listings/recently-deleted"
-                                className={`inline-flex items-center gap-2 text-sm text-zinc-500 transition-colors hover:text-[#0877D9] ${BLUE_FOCUS}`}
-                            >
-                                <Trash2 size={14} />
-                                Recently deleted
-                                <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-xs tabular-nums text-zinc-600">
-                                    {deletedCount}
-                                </span>
-                            </Link>
-
-                            <div className="relative w-full sm:w-[340px]">
+                        <div className="flex items-center gap-2.5">
+                            <div className="relative w-80">
                                 <Search
                                     size={16}
                                     className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400"
@@ -1175,137 +1266,100 @@ export default function MyListingsDashboard() {
                                     type="search"
                                     value={searchQuery}
                                     onChange={(event) =>
-                                        setSearchQuery(
-                                            event.target.value,
-                                        )
+                                        setSearchQuery(event.target.value)
                                     }
-                                    placeholder="Search your vehicles..."
+                                    placeholder="Search listings"
                                     aria-label="Search your listings"
-                                    className="w-full rounded-lg border border-zinc-200 bg-white py-2.5 pl-10 pr-10 text-sm text-zinc-900 outline-none transition placeholder:text-zinc-400 hover:border-zinc-300 focus:border-[#1491FF] focus:ring-2 focus:ring-[#1491FF]/15"
+                                    className="h-11 w-full rounded-xl border border-white/80 bg-white/70 pl-10 pr-9 text-sm text-zinc-900 shadow-sm outline-none backdrop-blur-md transition placeholder:text-zinc-400 hover:bg-white/90 focus:border-[#1491FF] focus:bg-white focus:ring-4 focus:ring-[#1491FF]/10"
                                 />
 
                                 {searchQuery && (
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setSearchQuery("")
-                                        }
+                                        onClick={() => setSearchQuery("")}
                                         aria-label="Clear search"
-                                        className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
+                                        className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1 text-zinc-400 transition hover:bg-zinc-100 hover:text-zinc-700"
                                     >
                                         <X size={14} />
                                     </button>
                                 )}
                             </div>
-                        </div>
-                    </div>
 
-                    {/* Status tabs */}
-
-                    <div
-                        role="tablist"
-                        aria-label="Filter listings by status"
-                        className="mt-6 flex gap-1 overflow-x-auto border-b border-zinc-200 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                    >
-                        {STATUS_FILTERS.map((filter) => {
-                            const selected =
-                                activeFilter === filter.value;
-
-                            const count = getStatusCount(
-                                data.summary,
-                                filter.value,
-                            );
-
-                            return (
-                                <button
-                                    key={filter.value}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={selected}
-                                    onClick={() =>
-                                        handleFilterChange(
-                                            filter.value,
-                                        )
-                                    }
-                                    className={`relative inline-flex shrink-0 items-center gap-2 px-3.5 py-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#1491FF] ${
-                                        selected
-                                            ? "text-[#0877D9]"
-                                            : "text-zinc-500 hover:text-zinc-900"
-                                    }`}
-                                >
-                                    {filter.label}
-
-                                    <span
-                                        className={`rounded-md px-1.5 py-0.5 text-xs tabular-nums ${
-                                            selected
-                                                ? "bg-blue-50 text-[#0877D9]"
-                                                : "bg-zinc-100 text-zinc-500"
+                            <div
+                                role="group"
+                                aria-label="Layout"
+                                className="flex shrink-0 gap-0.5 rounded-xl border border-white/70 bg-white/40 p-1"
+                            >
+                                {(
+                                    [
+                                        {
+                                            value: "grid",
+                                            label: "Grid view",
+                                            icon: LayoutGrid,
+                                        },
+                                        {
+                                            value: "list",
+                                            label: "List view",
+                                            icon: List,
+                                        },
+                                    ] as const
+                                ).map(({ value, label, icon: Icon }) => (
+                                    <button
+                                        key={value}
+                                        type="button"
+                                        onClick={() => setView(value)}
+                                        aria-pressed={view === value}
+                                        aria-label={label}
+                                        title={label}
+                                        className={`relative flex size-9 items-center justify-center rounded-lg transition-colors ${CHIP_FOCUS} ${
+                                            view === value
+                                                ? "text-[#0877D9]"
+                                                : "text-zinc-500 hover:text-zinc-900"
                                         }`}
                                     >
-                                        {count}
-                                    </span>
-
-                                    {selected && (
-                                        <motion.span
-                                            layoutId="active-listing-tab"
-                                            className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[#1491FF]"
-                                            transition={
-                                                shouldReduceMotion
-                                                    ? { duration: 0 }
-                                                    : { duration: 0.2 }
-                                            }
-                                        />
-                                    )}
-                                </button>
-                            );
-                        })}
-                    </div>
-
-                    {/* Results count */}
-
-                    <div className="mt-4 flex items-center justify-between gap-3 text-sm text-zinc-500">
-                        <p>
-                            Showing{" "}
-                            <span className="font-semibold text-zinc-800">
-                                {filteredItems.length}
-                            </span>{" "}
-                            of{" "}
-                            <span className="font-semibold text-zinc-800">
-                                {totalListings}
-                            </span>{" "}
-                            {totalListings === 1
-                                ? "listing"
-                                : "listings"}
-                        </p>
-
-                        {isRefreshing && (
-                            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0877D9]">
-                                <LoaderCircle
-                                    size={13}
-                                    className="animate-spin"
-                                />
-                                Updating...
-                            </span>
-                        )}
+                                        {view === value && (
+                                            <motion.span
+                                                layoutId="view-pill"
+                                                transition={
+                                                    shouldReduceMotion
+                                                        ? { duration: 0 }
+                                                        : SPRING
+                                                }
+                                                className="absolute inset-0 rounded-lg bg-white shadow-[0_4px_12px_-6px_rgba(20,100,200,0.4)] ring-1 ring-[#1491FF]/20"
+                                            />
+                                        )}
+                                        <Icon size={16} className="relative" />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
                     </div>
                 </section>
 
                 {/* Listings */}
-
-                <section className="mt-5">
+                <section aria-label="Listings" className="space-y-5 pb-6">
                     {isLoading ? (
-                        <ListingSkeleton />
+                        <ListingSkeleton view={view} />
                     ) : filteredItems.length === 0 ? (
-                        <div className="rounded-xl border border-dashed border-zinc-300 bg-white px-6 py-16 text-center">
-                            <div className="mx-auto flex size-12 items-center justify-center rounded-xl bg-blue-50 text-[#1491FF]">
+                        <motion.div
+                            initial={
+                                shouldReduceMotion
+                                    ? false
+                                    : { opacity: 0, scale: 0.98 }
+                            }
+                            animate={{ opacity: 1, scale: 1 }}
+                            transition={{ duration: 0.25, ease: "easeOut" }}
+                            className="rounded-[28px] border border-dashed border-[#1491FF]/25 bg-white/55 px-6 py-20 text-center backdrop-blur-xl"
+                        >
+                            <div className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-[#EAF5FF] to-white text-[#1491FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_8px_18px_-10px_rgba(20,145,255,0.5)] ring-1 ring-[#1491FF]/10">
                                 {searchQuery ? (
-                                    <Search size={21} />
+                                    <Search size={23} />
                                 ) : (
-                                    <Car size={22} />
+                                    <Car size={24} />
                                 )}
                             </div>
 
-                            <h3 className="mt-4 text-base font-semibold text-zinc-900">
+                            <h3 className="mt-5 text-base font-semibold text-zinc-900">
                                 {emptyState.title}
                             </h3>
 
@@ -1317,9 +1371,7 @@ export default function MyListingsDashboard() {
                                 {searchQuery ? (
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            setSearchQuery("")
-                                        }
+                                        onClick={() => setSearchQuery("")}
                                         className={SECONDARY_BUTTON}
                                     >
                                         <X size={15} />
@@ -1336,78 +1388,40 @@ export default function MyListingsDashboard() {
                                 ) : (
                                     <button
                                         type="button"
-                                        onClick={() =>
-                                            handleFilterChange("ALL")
-                                        }
+                                        onClick={() => handleFilterChange("ALL")}
                                         className={SECONDARY_BUTTON}
                                     >
                                         View all listings
                                     </button>
                                 )}
                             </div>
-                        </div>
+                        </motion.div>
                     ) : (
                         <>
-                            <motion.div
-                                key={`listings-${activeFilter}-${page}`}
-                                initial={
-                                    shouldReduceMotion
-                                        ? false
-                                        : { opacity: 0 }
+                            <div
+                                key={`listings-${view}-${activeCategory}-${activeFilter}-${page}`}
+                                className={
+                                    view === "grid"
+                                        ? "grid grid-cols-3 gap-5 2xl:grid-cols-4"
+                                        : "space-y-3"
                                 }
-                                animate={{ opacity: 1 }}
-                                transition={{ duration: 0.2 }}
-                                className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
                             >
-                                {filteredItems.map((item) => (
-                                    <ListingCard
-                                        key={item.listing.id}
-                                        item={item}
-                                        busy={
-                                            busyListingId ===
-                                            item.listing.id
-                                        }
-                                        menuOpen={
-                                            menuListingId ===
-                                            item.listing.id
-                                        }
-                                        onToggleMenu={() =>
-                                            setMenuListingId(
-                                                (current) =>
-                                                    current ===
-                                                    item.listing.id
-                                                        ? null
-                                                        : item.listing.id,
-                                            )
-                                        }
-                                        onCloseMenu={() =>
-                                            setMenuListingId(null)
-                                        }
-                                        onAction={(target, action) =>
-                                            void handleLifecycleAction(
-                                                target,
-                                                action,
-                                            )
-                                        }
-                                        onDelete={handleOpenDelete}
-                                    />
-                                ))}
-                            </motion.div>
+                                {view === "list" && <ListingHeaderRow />}
 
-                            {/* Pagination */}
+                                {filteredItems.map(renderItem)}
+                            </div>
 
                             {data.pagination.totalPages > 1 && (
                                 <nav
                                     aria-label="Listing pagination"
-                                    className="mt-8 flex flex-col gap-3 border-t border-zinc-200 pt-5 sm:flex-row sm:items-center sm:justify-between"
+                                    className={`flex items-center justify-between gap-3 rounded-2xl px-5 py-3 ${GLASS_CARD}`}
                                 >
                                     <p className="text-sm text-zinc-500">
                                         Page{" "}
                                         <span className="font-semibold text-zinc-900">
                                             {data.pagination.page}
                                         </span>{" "}
-                                        of{" "}
-                                        {data.pagination.totalPages}
+                                        of {data.pagination.totalPages}
                                     </p>
 
                                     <div className="flex gap-2">
@@ -1415,10 +1429,7 @@ export default function MyListingsDashboard() {
                                             type="button"
                                             onClick={() =>
                                                 setPage((current) =>
-                                                    Math.max(
-                                                        1,
-                                                        current - 1,
-                                                    ),
+                                                    Math.max(1, current - 1),
                                                 )
                                             }
                                             disabled={
@@ -1435,14 +1446,10 @@ export default function MyListingsDashboard() {
                                         <button
                                             type="button"
                                             onClick={() =>
-                                                setPage(
-                                                    (current) =>
-                                                        current + 1,
-                                                )
+                                                setPage((current) => current + 1)
                                             }
                                             disabled={
-                                                !data.pagination
-                                                    .hasNextPage ||
+                                                !data.pagination.hasNextPage ||
                                                 isLoading
                                             }
                                             className={SECONDARY_BUTTON}
@@ -1456,9 +1463,26 @@ export default function MyListingsDashboard() {
                         </>
                     )}
                 </section>
-            </motion.div>
+            </div>
 
-            {/* Delete dialog */}
+            {/* Feedback */}
+            <AnimatePresence>
+                {error ? (
+                    <Toast
+                        key="error"
+                        type="error"
+                        message={error}
+                        onDismiss={() => setError(null)}
+                    />
+                ) : notice ? (
+                    <Toast
+                        key="notice"
+                        type="success"
+                        message={notice}
+                        onDismiss={() => setNotice(null)}
+                    />
+                ) : null}
+            </AnimatePresence>
 
             <DeleteDialog
                 target={deleteTarget}

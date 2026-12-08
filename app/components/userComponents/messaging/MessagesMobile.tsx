@@ -5,7 +5,7 @@ import { ArrowLeft, CheckCheck, MessageCircle, RefreshCw, Send, ShieldCheck } fr
 
 function displayName(conversation: MessagesViewProps["conversations"][number], userId: string | null) {
     const person = conversation.participants.find((participant) => participant.userId !== userId) ?? conversation.participants[0];
-    return [person?.firstName, person?.lastName].filter(Boolean).join(" ") || (conversation.type === "SUPPORT" ? "KARMASS Support" : "Conversation");
+    return [person?.firstName, person?.lastName].filter(Boolean).join(" ") || (conversation.type === "SUPPORT" ? "EMEVEND Support" : "Conversation");
 }
 
 function shortTime(value?: string) {
@@ -78,7 +78,7 @@ export function MessagesMobile(props: MessagesViewProps) {
                             const name = displayName(selectedConversation, currentUserId);
                             return <>
                                 {person?.avatarUrl ? <img src={person.avatarUrl} alt="" className="size-10 rounded-full object-cover" /> : <span className="grid size-10 place-items-center rounded-full bg-blue-50 text-xs font-bold text-[#0B5CAD]">{name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase()}</span>}
-                                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-slate-900">{name}</span><span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-500">{selectedConversation.type === "SUPPORT" ? <><ShieldCheck size={11} className="text-emerald-600" /> KARMASS Support</> : "KARMASS messages"}</span></span>
+                                <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-slate-900">{name}</span><span className="mt-0.5 flex items-center gap-1 text-[10px] text-slate-500">{selectedConversation.type === "SUPPORT" ? <><ShieldCheck size={11} className="text-emerald-600" /> EMEVEND Support</> : "EMEVEND messages"}</span></span>
                             </>;
                         })()}
                     </header>

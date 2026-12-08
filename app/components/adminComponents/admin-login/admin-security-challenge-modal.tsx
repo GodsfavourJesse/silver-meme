@@ -712,7 +712,7 @@ export function AdminSecurityChallengeModal({
 
                                 <p className="text-[11px] leading-5 text-slate-500">
                                     Your answers are verified by the
-                                    KARMASS server. This additional check
+                                    EMEVEND server. This additional check
                                     does not replace your administrator
                                     password or any required multi-factor
                                     authentication.

@@ -9,7 +9,7 @@ import {
     Home,
 } from "lucide-react";
 
-export function VehicleBreadcrumb({ title }: { title: string }) {
+export function VehicleBreadcrumb({ title, category = "Marketplace" }: { title: string; category?: string }) {
     const shouldReduceMotion = useReducedMotion();
 
     return (
@@ -31,7 +31,7 @@ export function VehicleBreadcrumb({ title }: { title: string }) {
                 className="inline-flex shrink-0 items-center gap-2 font-medium text-slate-500 transition-colors hover:text-[#1491FF]"
             >
                 <Home size={15} />
-                <span>Marketplace</span>
+                <span>{category}</span>
             </Link>
 
             <ChevronRight

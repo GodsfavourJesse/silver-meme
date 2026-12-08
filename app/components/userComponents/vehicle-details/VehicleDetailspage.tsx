@@ -78,6 +78,7 @@ export function VehicleDetailsPage({
         () => (details ? getVehicleTitle(details) : ""),
         [details],
     );
+    const categoryName = details?.category?.name ?? "Products";
 
     const currentListingId = details?.listing.id ?? null;
 
@@ -168,7 +169,7 @@ export function VehicleDetailsPage({
                     transition={{ duration: 0.35 }}
                     className="mb-5 sm:mb-7"
                 >
-                    <VehicleBreadcrumb title={title} />
+                    <VehicleBreadcrumb title={title} category={categoryName} />
                 </motion.div>
 
                 {/* Main content */}
@@ -281,7 +282,7 @@ export function VehicleDetailsPage({
                                     </p>
 
                                     <p className="mt-0.5 text-[11px] text-slate-500">
-                                        Help us keep KARMASS safe.
+                                        Help us keep EMEVEND safe.
                                     </p>
                                 </div>
                             </div>

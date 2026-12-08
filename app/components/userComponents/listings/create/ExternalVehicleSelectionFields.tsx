@@ -187,10 +187,10 @@ export function ExternalVehicleSelectionFields({
     };
 
     /**
-     * Clear the internal KARMASS vehicle variant relation.
+     * Clear the internal EMEVEND vehicle variant relation.
      *
      * Auto.dev values are external catalogue values,
-     * not KARMASS database UUIDs.
+     * not EMEVEND database UUIDs.
      */
     const clearSelection = () => {
         onChange("");

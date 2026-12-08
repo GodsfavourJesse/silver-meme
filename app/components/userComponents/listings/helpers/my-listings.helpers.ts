@@ -106,7 +106,7 @@ export function getVehicleName(item: SellerListingItem): string {
             item.vehicleVariant?.name,
         ],
         " ",
-    );
+    ) || item.listing.title;
 }
 
 export function matchesSearch(item: SellerListingItem, query: string): boolean {
@@ -178,7 +178,7 @@ export function getSummaryCards(summary: ListingSummary) {
         {
             label: "Live listings",
             value: summary.APPROVED,
-            description: "Approved by KARMASS",
+            description: "Approved by EMEVEND",
             className: "text-emerald-700",
         },
         {

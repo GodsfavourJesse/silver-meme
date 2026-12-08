@@ -73,6 +73,8 @@ export const BODY_STYLE_OPTIONS = [
  */
 
 export type MarketplaceFilterState = {
+    category: string;
+    attributes: Record<string, string>;
     make: string;
     model: string;
     variant: string;
@@ -99,6 +101,8 @@ export type MarketplaceFilterState = {
 };
 
 export const INITIAL_FILTERS: MarketplaceFilterState = {
+    category: "",
+    attributes: {},
     make: "",
     model: "",
     variant: "",
@@ -141,6 +145,7 @@ export function countActiveFilters(
     filters: MarketplaceFilterState,
 ): number {
     return Object.entries(filters).filter(([key, value]) => {
+        if (key === "attributes") return Object.values(value as Record<string, string>).some((item) => item.trim());
         if (
             key === "dealerOnly" ||
             key === "verifiedDealerOnly"
@@ -253,6 +258,9 @@ export function getActiveMarketplaceFilters(
     if (filters.make) {
         activeFilters.push({ key: "make", label: filters.make });
     }
+
+    if (filters.category) activeFilters.push({ key: "category", label: filters.category });
+    if (Object.values(filters.attributes).some(Boolean)) activeFilters.push({ key: "attributes", label: "Category details" });
 
     if (filters.model) {
         activeFilters.push({ key: "model", label: filters.model });
@@ -445,6 +453,9 @@ export function buildSearchParams(
         sort,
     };
 
+    if (filters.category) params.category = filters.category;
+    if (Object.keys(filters.attributes).length) params.attributes = Object.fromEntries(Object.entries(filters.attributes).filter(([, value]) => value.trim()));
+
     const trimmedQuery = query.trim();
 
     if (trimmedQuery) {
@@ -577,6 +588,8 @@ export function readFiltersFromUrl(): {
             : "";
 
     const filters: MarketplaceFilterState = {
+        category: params.get("category") ?? "",
+        attributes: Object.fromEntries([...params.entries()].filter(([key]) => key.startsWith("attr_")).map(([key, value]) => [key.slice(5), value])),
         make: params.get("make") ?? "",
         model: params.get("model") ?? "",
         variant: params.get("variant") ?? "",

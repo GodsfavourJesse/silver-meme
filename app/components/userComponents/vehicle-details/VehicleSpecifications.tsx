@@ -8,6 +8,7 @@ import {
     Gauge,
     Settings2,
     Users,
+    Tag,
 } from "lucide-react";
 
 import type { ReactNode } from "react";
@@ -104,6 +105,15 @@ function buildSpecifications(
               }
             : null,
     ];
+
+    for (const [key, value] of Object.entries(listing.specifications ?? {})) {
+        if (value === null || value === "" || typeof value === "boolean") continue;
+        specifications.push({
+            label: key.replace(/([A-Z])/g, " $1").replaceAll("_", " ").replace(/^./, (letter) => letter.toUpperCase()),
+            value: String(value),
+            icon: <Tag size={18} />,
+        });
+    }
 
     return specifications.filter(
         (item): item is SpecificationItem => item !== null,

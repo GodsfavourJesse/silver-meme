@@ -3,17 +3,17 @@ import type { Metadata } from "next";
 import { MarketplaceHomeClient } from "../components/userComponents/public/MarketplaceHomeClient";
 
 export const metadata: Metadata = {
-    title: "KARMASS | Discover, Buy and Sell Cars",
+    title: "EMEVEND | Buy and Sell in Every Category",
     description:
-        "Discover cars, compare vehicles, and connect with sellers and verified dealers on KARMASS, your vehicle marketplace.",
+        "Discover products across every category and connect with trusted sellers on EMEVEND.",
 
-    applicationName: "KARMASS",
+    applicationName: "EMEVEND",
 
     openGraph: {
-        title: "KARMASS | Discover, Buy and Sell Cars",
+        title: "EMEVEND | Buy and Sell in Every Category",
         description:
-            "Find your next car or connect with buyers for your vehicle on KARMASS.",
-        siteName: "KARMASS",
+            "Find what you need or reach buyers for your products on EMEVEND.",
+        siteName: "EMEVEND",
         type: "website",
     },
 };

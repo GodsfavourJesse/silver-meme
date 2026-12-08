@@ -4,9 +4,9 @@ import type { Metadata } from "next";
 import { VehicleDetailsPage } from "@/app/components/userComponents/vehicle-details/VehicleDetailspage";
 
 export const metadata: Metadata = {
-    title: "Vehicle Details | KARMASS",
+    title: "Product Details | EMEVEND",
     description:
-        "Explore vehicle specifications, photos, seller information, and buying safety guidance on KARMASS.",
+        "Explore product details, photos, seller information, and buying safety guidance on EMEVEND.",
 };
 
 interface VehicleDetailsRouteProps {
@@ -19,7 +19,7 @@ function VehicleDetailsFallback() {
     return (
         <main
             aria-busy="true"
-            aria-label="Loading vehicle details"
+            aria-label="Loading product details"
             className="min-h-screen bg-[#F7F9FC] px-4 pb-12 pt-6 sm:px-6 lg:px-10"
         >
             <div className="mx-auto max-w-[1440px]">

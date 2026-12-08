@@ -28,7 +28,7 @@ export function PushNotificationCard() {
                     <div>
                         <h2 className="text-sm font-bold text-slate-900">Phone notifications</h2>
                         <p className="mt-1 text-xs leading-5 text-slate-500">
-                            Get important KARMASS updates in your device notification panel, even when the site is closed.
+                            Get important EMEVEND updates in your device notification panel, even when the site is closed.
                         </p>
                     </div>
                 </div>
@@ -46,7 +46,7 @@ export function PushNotificationCard() {
                         <div className="flex gap-2 text-[#0B5FA5]">
                             <Smartphone size={16} className="mt-0.5 shrink-0" />
                             <p className="text-xs leading-5">
-                                On iPhone or iPad, first use Share → Add to Home Screen, then open the KARMASS app from your Home Screen to enable push.
+                                On iPhone or iPad, first use Share → Add to Home Screen, then open the EMEVEND app from your Home Screen to enable push.
                             </p>
                         </div>
                     </div>
@@ -65,8 +65,8 @@ export function PushNotificationCard() {
                                     {subscribed
                                         ? "You can turn off push for this browser at any time."
                                         : permission === "denied"
-                                          ? "Allow notifications for KARMASS in your browser settings first."
-                                          : "You choose whether KARMASS can send push alerts."}
+                                          ? "Allow notifications for EMEVEND in your browser settings first."
+                                          : "You choose whether EMEVEND can send push alerts."}
                                 </p>
                             </div>
 

@@ -237,7 +237,7 @@ export function ContactSellerModal({
                                 </span>
 
                                 <span className="mt-1 block text-xs text-slate-500">
-                                    Chat privately through KARMASS.
+                                    Chat privately through EMEVEND.
                                 </span>
                             </span>
 
@@ -358,7 +358,7 @@ export function ContactSellerModal({
                                     </p>
 
                                     <p className="mt-2 text-xs leading-5 text-emerald-700/80">
-                                        You can continue your discussion with the seller through KARMASS messaging.
+                                        You can continue your discussion with the seller through EMEVEND messaging.
                                     </p>
                                 </motion.div>
                             )}

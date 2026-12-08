@@ -218,7 +218,7 @@ export function MobileMarketplace() {
 
                     <Link
                         href="/"
-                        aria-label="KARMASS home"
+                        aria-label="EMEVEND home"
                         className="group flex min-w-0 items-center gap-2.5"
                     >
                         <span className="
@@ -230,12 +230,12 @@ export function MobileMarketplace() {
                             shadow-[0_5px_14px_rgba(0,65,130,0.16)]
                             transition-transform group-hover:scale-[1.03]
                         ">
-                            K.
+                            E.
                         </span>
 
                         <span className="min-w-0">
                             <span className="block text-[14px] font-extrabold leading-5 tracking-[0.13em] text-white">
-                                KARMASS
+                                EMEVEND
                             </span>
 
                             <span className="mt-0.5 block text-[8px] font-semibold uppercase tracking-[0.16em] text-white/75">
@@ -255,7 +255,7 @@ export function MobileMarketplace() {
                             active:scale-[0.98]
                         "
                     >
-                        Sell a car
+                            Sell an item
                     </PublicAccountLink>
                 </div>
 
@@ -270,7 +270,7 @@ export function MobileMarketplace() {
                         aria-label={
                             activeFilterCount > 0
                                 ? `Open filters, ${activeFilterCount} active`
-                                : "Open vehicle filters"
+                                : "Open marketplace filters"
                         }
                         aria-haspopup="dialog"
                         aria-expanded={filtersOpen}
@@ -325,7 +325,7 @@ export function MobileMarketplace() {
                             value={query}
                             onChange={(event) => setQuery(event.target.value)}
                             placeholder="Make, model or location"
-                            aria-label="Search vehicles"
+                                aria-label="Search marketplace listings"
                             autoComplete="off"
                             enterKeyHint="search"
                             className="
